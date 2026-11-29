@@ -311,7 +311,7 @@ class RecipeBrowserTile : public tessera::Tile {
   }
 
   static constexpr size_t MAX_VISIBLE_RECIPES = 20;
-  static constexpr int FOOTER_HEIGHT_PX = 56;
+  static constexpr int FOOTER_HEIGHT_PX = 60;   //60
   MealieRecipeBrowser *plugin_;
   int width_ = 0;
   int height_ = 0;
