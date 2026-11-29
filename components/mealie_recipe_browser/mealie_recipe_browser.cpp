@@ -60,7 +60,7 @@ class RecipeBrowserTile : public tessera::Tile {
 
 class RecipeBrowserCard : public tessera::Card {
  public:
-  explicit RecipeBrowserTile(MealieRecipeBrowser *plugin) : plugin_(plugin) {}
+  explicit RecipeBrowserCard(MealieRecipeBrowser *plugin) : plugin_(plugin) {}
   void open(const tessera::CardContext &c) override {
     width_ = c.width;
     height_ = c.height;
