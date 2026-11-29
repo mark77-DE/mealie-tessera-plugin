@@ -197,22 +197,32 @@ class RecipeBrowserCard : public tessera::Card {
     // tap_point() is relative to the card's drawing area.
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
     const int nav_y = footer_y_ + (footer_height_ - nav_size) / 2;
+    // Keep the visible buttons unchanged, but make their touch targets 3x wider
+    // and 25% taller. The enlarged targets stay inside the card bounds.
+    const int nav_hit_width = nav_size * 3;
+    const int nav_hit_height = nav_size * 5 / 4;
+    const int nav_hit_y = std::max(0, height_ - nav_hit_height);
+    const int previous_hit_x = 0;
+    const int next_hit_x = std::max(0, width_ - nav_hit_width);
     ESP_LOGI(TAG,
              "Tap geometry: card=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
-             "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] page=%u/%u",
+             "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] "
+             "hit_prev=[%d..%d,%d..%d] hit_next=[%d..%d,%d..%d] page=%u/%u",
              p.x, p.y, width_, height_, footer_y_, footer_height_,
              previous_x_, previous_x_ + nav_size, nav_y, nav_y + nav_size,
              next_x_, next_x_ + nav_size, nav_y, nav_y + nav_size,
+             previous_hit_x, previous_hit_x + nav_hit_width, nav_hit_y, nav_hit_y + nav_hit_height,
+             next_hit_x, next_hit_x + nav_hit_width, nav_hit_y, nav_hit_y + nav_hit_height,
              static_cast<unsigned>(plugin_->current_page_),
              static_cast<unsigned>(plugin_->total_pages_));
-    if (p.y >= nav_y && p.y < nav_y + nav_size) {
-      if (p.x >= previous_x_ && p.x < previous_x_ + nav_size) {
+    if (p.y >= nav_hit_y && p.y < nav_hit_y + nav_hit_height) {
+      if (p.x >= previous_hit_x && p.x < previous_hit_x + nav_hit_width) {
         ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
                  plugin_->current_page_ > 1 ? "enabled" : "disabled");
         if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
         return;
       }
-      if (p.x >= next_x_ && p.x < next_x_ + nav_size) {
+      if (p.x >= next_hit_x && p.x < next_hit_x + nav_hit_width) {
         ESP_LOGI(TAG, "Tap result: NEXT %s",
                  plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
         if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
