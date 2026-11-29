@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5 - 2026-11-29
+- Detaillierte Tile-relative Touchkoordinaten, Footer-Grenzen, Navigations-Trefferflächen und Rezeptkarten-Geometrie im Laufzeitprotokoll ausgeben.
+- Eindeutige Ergebnisse PREVIOUS, NEXT, FOOTER_MISS und RECIPE_MISS protokollieren.
+
 ## 0.5.4 - 2026-11-28
 - Richtung der Zurück-/Weiter-Pfeile korrigiert.
 - Für die Trefferprüfung die von Tessera dokumentierten Tile-relativen Touchkoordinaten direkt verwenden, ohne Bildschirmkoordinaten-Offset.
