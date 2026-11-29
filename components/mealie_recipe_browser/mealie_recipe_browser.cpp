@@ -137,32 +137,34 @@ class RecipeBrowserCard : public tessera::Card {
     }
 
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
-    const int nav_y = footer_y_ + (footer_height_ - nav_size) / 2;
+    const int nav_width = nav_size * 3;
+    const int nav_height = nav_size * 5 / 4;
+    const int nav_y = footer_y_ + (footer_height_ - nav_height) / 2;
     previous_x_ = ui::px(st::NAV_BUTTON_INSET_PX);
-    next_x_ = width_ - ui::px(st::NAV_BUTTON_INSET_PX) - nav_size;
+    next_x_ = width_ - ui::px(st::NAV_BUTTON_INSET_PX) - nav_width;
     previous_ = lv_obj_create(c.parent);
     lv_obj_set_pos(previous_, previous_x_, nav_y);
-    lv_obj_set_size(previous_, nav_size, nav_size);
+    lv_obj_set_size(previous_, nav_width, nav_height);
     style_nav_button(previous_);
     previous_icon_ = lv_line_create(previous_);
-    lv_obj_set_pos(previous_icon_, 0, 0);
+    lv_obj_set_pos(previous_icon_, (nav_width - nav_size) / 2, (nav_height - nav_size) / 2);
     lv_obj_set_size(previous_icon_, nav_size, nav_size);
     lv_line_set_points(previous_icon_, previous_points_, 3);
     style_nav_icon(previous_icon_);
 
     page_status_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(page_status_, nav_size + ui::px(st::NAV_BUTTON_INSET_PX),
+    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX),
                    footer_y_ + (footer_height_ - ui::line_height(st::LIST_STATUS_FONT)) / 2);
-    lv_obj_set_size(page_status_, width_ - 2 * (nav_size + ui::px(st::NAV_BUTTON_INSET_PX)),
+    lv_obj_set_size(page_status_, width_ - 2 * (nav_width + ui::px(st::NAV_BUTTON_INSET_PX)),
                     ui::line_height(st::LIST_STATUS_FONT));
     lv_obj_set_style_text_align(page_status_, LV_TEXT_ALIGN_CENTER, 0);
 
     next_ = lv_obj_create(c.parent);
     lv_obj_set_pos(next_, next_x_, nav_y);
-    lv_obj_set_size(next_, nav_size, nav_size);
+    lv_obj_set_size(next_, nav_width, nav_height);
     style_nav_button(next_);
     next_icon_ = lv_line_create(next_);
-    lv_obj_set_pos(next_icon_, 0, 0);
+    lv_obj_set_pos(next_icon_, (nav_width - nav_size) / 2, (nav_height - nav_size) / 2);
     lv_obj_set_size(next_icon_, nav_size, nav_size);
     lv_line_set_points(next_icon_, next_points_, 3);
     style_nav_icon(next_icon_);
@@ -196,38 +198,29 @@ class RecipeBrowserCard : public tessera::Card {
     }
     // tap_point() is relative to the card's drawing area.
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
-    const int nav_y = footer_y_ + (footer_height_ - nav_size) / 2;
-    // Keep the visible buttons unchanged, but make their touch targets 3x wider
-    // and 25% taller. The enlarged targets stay inside the card bounds.
-    const int nav_hit_width = nav_size * 3;
-    const int nav_hit_height = nav_size * 5 / 4;
-    const int nav_hit_y = std::max(0, height_ - nav_hit_height);
-    const int previous_hit_x = 0;
-    const int next_hit_x = std::max(0, width_ - nav_hit_width);
+    const int nav_width = nav_size * 3;
+    const int nav_height = nav_size * 5 / 4;
+    const int nav_y = footer_y_ + (footer_height_ - nav_height) / 2;
     ESP_LOGI(TAG,
              "Tap geometry: card=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
-             "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] "
-             "hit_prev=[%d..%d,%d..%d] hit_next=[%d..%d,%d..%d] page=%u/%u",
+             "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] page=%u/%u",
              p.x, p.y, width_, height_, footer_y_, footer_height_,
-             previous_x_, previous_x_ + nav_size, nav_y, nav_y + nav_size,
-             next_x_, next_x_ + nav_size, nav_y, nav_y + nav_size,
-             previous_hit_x, previous_hit_x + nav_hit_width, nav_hit_y, nav_hit_y + nav_hit_height,
-             next_hit_x, next_hit_x + nav_hit_width, nav_hit_y, nav_hit_y + nav_hit_height,
+             previous_x_, previous_x_ + nav_width, nav_y, nav_y + nav_height,
+             next_x_, next_x_ + nav_width, nav_y, nav_y + nav_height,
              static_cast<unsigned>(plugin_->current_page_),
              static_cast<unsigned>(plugin_->total_pages_));
-    if (p.y >= nav_hit_y && p.y < nav_hit_y + nav_hit_height) {
-      if (p.x >= previous_hit_x && p.x < previous_hit_x + nav_hit_width) {
+    if (inside(p, previous_x_, nav_y, nav_width, nav_height)) {
         ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
                  plugin_->current_page_ > 1 ? "enabled" : "disabled");
         if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
         return;
       }
-      if (p.x >= next_hit_x && p.x < next_hit_x + nav_hit_width) {
-        ESP_LOGI(TAG, "Tap result: NEXT %s",
-                 plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
-        if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
-        return;
-      }
+    }
+    if (inside(p, next_x_, nav_y, nav_width, nav_height)) {
+      ESP_LOGI(TAG, "Tap result: NEXT %s",
+               plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
+      if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
+      return;
     }
     if (p.y >= footer_y_) {
       ESP_LOGI(TAG, "Tap result: FOOTER_MISS at (%d,%d)", p.x, p.y);
@@ -586,10 +579,19 @@ class RecipeDetailCard : public tessera::Card {
       const size_t last = (col.page + 1 < col.starts.size()) ? col.starts[col.page + 1] : col.heights.size();
       const int slack = ui::px(st::DETAIL_ROW_GAP_PX) / 2;
       for (size_t i = first; i < last && i < col.ys.size(); ++i) {
-        if (!inside(p, col.x, col.ys[i] - slack, col.width, col.heights[i] + 2 * slack)) continue;
+        const int hit_y = col.ys[i] - slack;
+        const int hit_h = col.heights[i] + 2 * slack;
+        if (!inside(p, col.x, hit_y, col.width, hit_h)) continue;
+        ESP_LOGI(TAG, "Detail tap: column=%s item=%u point=(%d,%d) hit=[%d..%d,%d..%d]",
+                 k == 0 ? "ingredients" : "instructions", static_cast<unsigned>(i),
+                 p.x, p.y, col.x, col.x + col.width, hit_y, hit_y + hit_h);
         toggle(k, i);
         return;
       }
+      ESP_LOGI(TAG, "Detail tap miss: column=%s point=(%d,%d) rows=%u page=%u/%u",
+               k == 0 ? "ingredients" : "instructions", p.x, p.y,
+               static_cast<unsigned>(col.items.size()), static_cast<unsigned>(col.page + 1),
+               static_cast<unsigned>(std::max<size_t>(1, col.starts.size())));
     }
   }
 
