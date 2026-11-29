@@ -45,7 +45,7 @@ constexpr int CARD_META_Y_PX = 46;  //42 metadata baseline relative to the card 
 constexpr int CARD_META_HEIGHT_PX = 18;  //20
 
 // Footer navigation: square, unambiguous touch targets; chevrons are drawn as LVGL lines.
-constexpr int NAV_BUTTON_SIZE_PX = 56;
+constexpr int NAV_BUTTON_SIZE_PX = 60;   //56
 constexpr int NAV_BUTTON_INSET_PX = 8;
 constexpr int NAV_BUTTON_RADIUS_PX = 10;
 constexpr int NAV_ICON_WIDTH_PX = 3;
