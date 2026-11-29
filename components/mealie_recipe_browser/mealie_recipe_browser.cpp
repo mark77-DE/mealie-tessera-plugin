@@ -38,7 +38,30 @@ static std::string printable(const std::string &in) {
 class RecipeBrowserTile : public tessera::Tile {
  public:
   explicit RecipeBrowserTile(MealieRecipeBrowser *plugin) : plugin_(plugin) {}
+
   void create(const tessera::TileContext &c) override {
+    tile_ = c.tile;
+    const int title_h = ui::line_height(st::LIST_TITLE_FONT);
+    lv_obj_t *title = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
+    ui::set_text(title, plugin_->text("screen_title"));
+    lv_obj_set_pos(title, 0, (c.height - title_h) / 2);
+    lv_obj_set_size(title, c.width, title_h);
+    lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+  }
+
+  void on_tap() override {
+    tessera::open_card(plugin_->plugin_id(), "browser", "", tile_, plugin_->text("screen_title"));
+  }
+
+ private:
+  MealieRecipeBrowser *plugin_;
+  int tile_ = -1;
+};
+
+class RecipeBrowserCard : public tessera::Card {
+ public:
+  explicit RecipeBrowserTile(MealieRecipeBrowser *plugin) : plugin_(plugin) {}
+  void open(const tessera::CardContext &c) override {
     width_ = c.width;
     height_ = c.height;
     tile_ = c.tile;
@@ -168,15 +191,14 @@ class RecipeBrowserTile : public tessera::Tile {
   void on_tap() override {
     const tessera::Point p = tessera::tap_point();
     if (p.x < 0 || p.y < 0) {
-      ESP_LOGW(TAG, "Tap without valid tile coordinates");
+      ESP_LOGW(TAG, "Tap without valid card coordinates");
       return;
     }
-    // tap_point() is relative to the tile parent. Log the full geometry to compare
-    // with the screen controller's "screen=x,y" diagnostics.
+    // tap_point() is relative to the card's drawing area.
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
     const int nav_y = footer_y_ + (footer_height_ - nav_size) / 2;
     ESP_LOGI(TAG,
-             "Tap geometry: tile=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
+             "Tap geometry: card=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
              "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] page=%u/%u",
              p.x, p.y, width_, height_, footer_y_, footer_height_,
              previous_x_, previous_x_ + nav_size, nav_y, nav_y + nav_size,
@@ -217,7 +239,7 @@ class RecipeBrowserTile : public tessera::Tile {
       tessera::open_card(plugin_->plugin_id(), "recipe", "", tile_, recipes[i].name);
       return;
     }
-    ESP_LOGI(TAG, "Tap result: RECIPE_MISS at tile=(%d,%d), list_top=%d card=%dx%d gap=%d",
+    ESP_LOGI(TAG, "Tap result: RECIPE_MISS at card=(%d,%d), list_top=%d card=%dx%d gap=%d",
              p.x, p.y, list_top_, card_width_, card_height_, gap);
   }
 
@@ -352,6 +374,7 @@ class RecipeDetailCard : public tessera::Card {
     parent_ = c.parent;
     width_ = c.width;
     height_ = c.height;
+    tile_ = c.tile;
     plugin_->open_card_ = this;
     chunk_ = 0;
     pending_text_.clear();
@@ -524,6 +547,12 @@ class RecipeDetailCard : public tessera::Card {
       style_pager_button(col.next, col.next_icon);
       for (size_t i = 0; i < col.rows.size(); ++i) style_row(k, i);
     }
+  }
+
+  bool on_back() override {
+    // The recipe list is another card; opening it replaces this detail card.
+    tessera::open_card(plugin_->plugin_id(), "browser", "", tile_, plugin_->text("screen_title"));
+    return true;
   }
 
   // A tap ticks an item off (or on again) or turns a column's page.
@@ -712,6 +741,7 @@ class RecipeDetailCard : public tessera::Card {
   unsigned chunk_ = 0;
   int width_ = 0;
   int height_ = 0;
+  int tile_ = -1;
   int check_px_ = 0;
   lv_point_precise_t mark_points_[3] = {{0, 0}, {0, 0}, {0, 0}};
   lv_point_precise_t previous_points_[3] = {{29, 14}, {19, 24}, {29, 34}};
@@ -720,7 +750,8 @@ class RecipeDetailCard : public tessera::Card {
 
 void MealieRecipeBrowser::setup() {
   add_tile("browser", [this]() { return new RecipeBrowserTile(this); });
-  add_card("recipe", [this]() { return new RecipeDetailCard(this); });
+  add_card("browser", [this]() { return new RecipeBrowserCard(this); }, true);
+  add_card("recipe", [this]() { return new RecipeDetailCard(this); }, true);
 }
 
 bool MealieRecipeBrowser::load_recipes() {
