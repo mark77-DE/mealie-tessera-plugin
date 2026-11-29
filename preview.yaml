@@ -47,12 +47,14 @@ commands:
   "call_service:mealie_tessera_bridge.get_recipe":
     time: 1800
     serv: 4
-    i0: "400 g Spaghetti"
-    i1: "1 Dose gehackte Tomaten"
-    i2: "1 Zwiebel"
-    i3: "2 Knoblauchzehen"
-    i4: "2 EL Olivenöl"
-    i5: "Salz und Pfeffer"
-    s0: "Zwiebel und Knoblauch fein würfeln."
-    s1: "Olivenöl erhitzen und Zwiebel sowie Knoblauch glasig dünsten."
-    s2: "Tomaten hinzufügen und 15 Minuten köcheln lassen."
+    parts:
+      - { kind: i, index: 0, text: "400 g Spaghetti", last: true }
+      - { kind: i, index: 1, text: "1 Dose gehackte Tomaten", last: true }
+      - { kind: i, index: 2, text: "1 Zwiebel", last: true }
+      - { kind: i, index: 3, text: "2 Knoblauchzehen", last: true }
+      - { kind: i, index: 4, text: "2 EL Olivenöl", last: true }
+      - { kind: i, index: 5, text: "Salz und Pfeffer", last: true }
+      - { kind: s, index: 0, text: "Zwiebel und Knoblauch fein würfeln.", last: true }
+      - { kind: s, index: 1, text: "Olivenöl erhitzen und Zwiebel sowie", last: false }
+      - { kind: s, index: 1, text: " Knoblauch glasig dünsten.", last: true }
+      - { kind: s, index: 2, text: "Tomaten hinzufügen und 15 Minuten köcheln lassen.", last: true }
