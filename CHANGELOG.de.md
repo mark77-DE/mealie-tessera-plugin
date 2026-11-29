@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.7 - 2026-11-29
+- Alle Zutaten und Zubereitungsschritte in kompakten, aufeinanderfolgenden Datenpaketen laden; vollständige Eintragstexte beibehalten.
+- Die tatsächlichen Mealie-Antwortfelder `ingredients` und `instructions` auslesen.
+
+
 ## 0.5.5 - 2026-11-29
 - Detaillierte Tile-relative Touchkoordinaten, Footer-Grenzen, Navigations-Trefferflächen und Rezeptkarten-Geometrie im Laufzeitprotokoll ausgeben.
 - Eindeutige Ergebnisse PREVIOUS, NEXT, FOOTER_MISS und RECIPE_MISS protokollieren.
