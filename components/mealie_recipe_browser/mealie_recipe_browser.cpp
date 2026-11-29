@@ -339,8 +339,12 @@ class RecipeDetailCard : public tessera::Card {
     height_ = c.height;
     plugin_->open_card_ = this;
     chunk_ = 0;
+    step_count_ = 0;
     ingredients_text_.clear();
     instructions_text_.clear();
+    pending_item_text_.clear();
+    pending_kind_.clear();
+    pending_index_ = 0;
 
     meta_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
     lv_obj_set_pos(meta_, 0, 0);
@@ -405,26 +409,36 @@ class RecipeDetailCard : public tessera::Card {
       snprintf(meta, sizeof(meta), "%.1f %s", servings, plugin_->text("servings"));
     ui::set_text(meta_, meta);
 
-    for (int i = 0; i < 3; ++i) {
-      char key[8];
-      snprintf(key, sizeof(key), "i%d", i);
-      const char *line = r[key] | "";
-      if (!*line) continue;
-      if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
-      ingredients_text_ += st::INGREDIENT_BULLET;
-      ingredients_text_ += printable(line);
-    }
+    JsonArrayConst parts = r["parts"].as<JsonArrayConst>();
+    for (JsonObjectConst part : parts) {
+      const char *kind = part["kind"] | "";
+      const unsigned index = part["index"] | 0u;
+      const char *fragment = part["text"] | "";
+      if (!pending_kind_.empty() &&
+          (pending_kind_ != kind || pending_index_ != index)) {
+        ESP_LOGW(TAG, "Recipe fragment sequence changed before item completion");
+        pending_item_text_.clear();
+      }
+      pending_kind_ = kind;
+      pending_index_ = index;
+      pending_item_text_ += printable(fragment);
 
-    for (int i = 0; i < 2; ++i) {
-      char key[8];
-      snprintf(key, sizeof(key), "s%d", i);
-      const char *txt = r[key] | "";
-      if (!*txt) continue;
-      if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
-      char number[16];
-      snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
-      instructions_text_ += number;
-      instructions_text_ += printable(txt);
+      if (!(part["last"] | false)) continue;
+
+      if (pending_kind_ == "i") {
+        if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
+        ingredients_text_ += st::INGREDIENT_BULLET;
+        ingredients_text_ += pending_item_text_;
+      } else if (pending_kind_ == "s") {
+        if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
+        char number[16];
+        snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
+        instructions_text_ += number;
+        instructions_text_ += pending_item_text_;
+      }
+      pending_item_text_.clear();
+      pending_kind_.clear();
+      pending_index_ = 0;
     }
 
     ui::set_text(ingredients_, ingredients_text_.empty() ? plugin_->text("no_ingredients") : ingredients_text_);
@@ -455,6 +469,9 @@ class RecipeDetailCard : public tessera::Card {
   lv_obj_t *instructions_ = nullptr;
   std::string ingredients_text_;
   std::string instructions_text_;
+  std::string pending_item_text_;
+  std::string pending_kind_;
+  unsigned pending_index_ = 0;
   unsigned chunk_ = 0;
   unsigned step_count_ = 0;
   int width_ = 0;
