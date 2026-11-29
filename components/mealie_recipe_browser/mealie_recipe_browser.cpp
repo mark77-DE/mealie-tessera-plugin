@@ -93,10 +93,8 @@ class RecipeBrowserTile : public tessera::Tile {
       lv_obj_set_pos(cards_[i].panel, (static_cast<int>(i) % cols) * (card_width_ + gap),
                      (static_cast<int>(i) / cols) * (card_height_ + gap));
       lv_obj_set_style_radius(cards_[i].panel, ui::px(st::CARD_RADIUS_PX), 0);
-      lv_obj_set_style_bg_color(cards_[i].panel, ui::color(st::CARD_BG_COLOR), 0);
       lv_obj_set_style_bg_opa(cards_[i].panel, LV_OPA_COVER, 0);
       lv_obj_set_style_border_width(cards_[i].panel, st::CARD_BORDER_WIDTH, 0);
-      lv_obj_set_style_border_color(cards_[i].panel, ui::color(st::CARD_BORDER_COLOR), 0);
       lv_obj_set_style_pad_all(cards_[i].panel, ui::px(st::CARD_PADDING_PX), 0);
       lv_obj_clear_flag(cards_[i].panel, LV_OBJ_FLAG_SCROLLABLE);
       lv_obj_remove_flag(cards_[i].panel, LV_OBJ_FLAG_CLICKABLE);
@@ -111,6 +109,8 @@ class RecipeBrowserTile : public tessera::Tile {
       lv_obj_set_pos(cards_[i].meta, 0, ui::px(st::CARD_META_Y_PX));
       lv_obj_set_size(cards_[i].meta, card_width_ - 2 * ui::px(st::CARD_PADDING_PX),
                       ui::px(st::CARD_META_HEIGHT_PX));
+
+      apply_card_colors(cards_[i]);
     }
 
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
@@ -246,6 +246,18 @@ class RecipeBrowserTile : public tessera::Tile {
     lv_obj_set_style_line_color(line, ui::color(st::LIST_TITLE_COLOR), 0);
     lv_obj_set_style_line_rounded(line, true, 0);
   }
+
+  void apply_card_colors(RecipeCard &card) {
+  if (!card.panel) return;
+  const theme::Role bg_role = st::CARD_USE_ACCENT_BG ? st::CARD_ACCENT_BG_COLOR : st::CARD_BG_COLOR;
+  const theme::Role name_role = st::CARD_USE_ACCENT_BG ? st::CARD_ACCENT_NAME_COLOR : st::CARD_NAME_COLOR;
+  const theme::Role meta_role = st::CARD_USE_ACCENT_BG ? st::CARD_ACCENT_META_COLOR : st::CARD_META_COLOR;
+
+  lv_obj_set_style_bg_color(card.panel, ui::color(bg_role), 0);
+  lv_obj_set_style_border_color(card.panel, ui::color(st::CARD_BORDER_COLOR), 0);
+  if (card.name) ui::set_color(card.name, name_role);
+  if (card.meta) ui::set_color(card.meta, meta_role);
+}
 
   void update_cards() {
     const auto &recipes = plugin_->recipes();
