@@ -262,11 +262,14 @@ class RecipeDetailCard : public tessera::Card {
       return;
     }
 
+    // Tessera services may expose the returned fields directly or under
+    // "result". Accept both shapes; some bridge adapters also wrap the
+    // Mealie payload once more as "recipe".
     JsonObjectConst r = m["result"].as<JsonObjectConst>();
-    if (r.isNull()) {
-      ui::set_text(meta_, plugin_->text("detail_failed"));
-      return;
-    }
+    if (r.isNull()) r = m["data"].as<JsonObjectConst>();
+    if (r.isNull()) r = m;
+    JsonObjectConst recipe = r["recipe"].as<JsonObjectConst>();
+    if (!recipe.isNull()) r = recipe;
 
     const uint32_t seconds = r["time"] | 0u;
     const uint32_t minutes = (seconds + 59) / 60;
