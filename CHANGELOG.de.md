@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.8 - 2026-11-29
+- Vollständige Zutaten- und Schritttexte aus UTF-8-sicheren Fragmenten zusammensetzen, um Tesseras 48-Byte-Grenze je Textfeld einzuhalten.
+
 ## 0.5.7 - 2026-11-29
 - Alle Zutaten und Zubereitungsschritte in kompakten, aufeinanderfolgenden Datenpaketen laden; vollständige Eintragstexte beibehalten.
 - Die tatsächlichen Mealie-Antwortfelder `ingredients` und `instructions` auslesen.
