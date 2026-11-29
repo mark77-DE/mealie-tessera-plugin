@@ -22,6 +22,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   bool ensure_loaded();
   bool load_page(size_t page);
   bool load_recipe(const std::string &slug);
+  bool load_recipe_chunk(size_t chunk);
   const std::vector<RecipeSummary> &recipes() const { return recipes_; }
   const std::string &status() const { return status_; }
   void on_message(JsonObjectConst message) override;
