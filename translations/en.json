@@ -33,6 +33,7 @@
     "summary": "Browse up to 20 recipes from Mealie on a large Tessera display.",
     "tile_browser": "Recipe browser",
     "tile_example": "A three-column overview of recipes from Mealie.",
-    "card_recipe": "Recipe details"
+    "card_recipe": "Recipe details",
+    "card_browser": "Recipe selection"
   }
 }
