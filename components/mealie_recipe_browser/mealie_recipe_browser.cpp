@@ -209,12 +209,12 @@ class RecipeBrowserCard : public tessera::Card {
              next_x_, next_x_ + nav_width, nav_y, nav_y + nav_height,
              static_cast<unsigned>(plugin_->current_page_),
              static_cast<unsigned>(plugin_->total_pages_));
-    if (inside(p, previous_x_, nav_y, nav_width, nav_height)) {
-        ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
-                 plugin_->current_page_ > 1 ? "enabled" : "disabled");
-        if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
-        return;
-      }
+    if (p.x >= previous_x_ && p.x < previous_x_ + nav_width &&
+        p.y >= nav_y && p.y < nav_y + nav_height) {
+      ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
+               plugin_->current_page_ > 1 ? "enabled" : "disabled");
+      if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
+      return;
     }
     if (inside(p, next_x_, nav_y, nav_width, nav_height)) {
       ESP_LOGI(TAG, "Tap result: NEXT %s",
