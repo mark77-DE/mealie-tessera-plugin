@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.8 - 2026-11-29
+- Reassemble full ingredient and instruction text from UTF-8-safe fragments within Tessera's 48-byte text-field limit.
+
 ## 0.5.7 - 2026-11-29
 - Load every ingredient and instruction step in compact sequential chunks; preserve full item text.
 - Read Mealie's actual `ingredients` and `instructions` response fields.
