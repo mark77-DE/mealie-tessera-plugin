@@ -29,6 +29,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   void on_interval(uint32_t now_ms) override;
  private:
   friend class RecipeDetailCard;
+  friend class RecipeBrowserCard;
   friend class RecipeBrowserTile;
   static constexpr size_t MEALIE_PAGES_PER_VIEW = 5;
   static constexpr size_t MAX_RECIPES = 20;
