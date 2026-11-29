@@ -216,7 +216,8 @@ class RecipeBrowserCard : public tessera::Card {
       if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
       return;
     }
-    if (inside(p, next_x_, nav_y, nav_width, nav_height)) {
+    if (p.x >= next_x_ && p.x < next_x_ + nav_width &&
+        p.y >= nav_y && p.y < nav_y + nav_height) {
       ESP_LOGI(TAG, "Tap result: NEXT %s",
                plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
       if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
