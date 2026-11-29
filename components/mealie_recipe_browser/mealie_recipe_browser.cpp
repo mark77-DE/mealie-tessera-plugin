@@ -441,6 +441,31 @@ class RecipeDetailCard : public tessera::Card {
       pending_index_ = 0;
     }
 
+    // Compatibility with earlier bridge responses that exposed i0..i5 and
+    // s0..s2 instead of the newer "parts" array.
+    if (parts.isNull() || parts.size() == 0) {
+      for (unsigned i = 0; i < 6; ++i) {
+        char key[8];
+        snprintf(key, sizeof(key), "i%u", i);
+        const char *line = r[key] | "";
+        if (!*line) continue;
+        if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
+        ingredients_text_ += st::INGREDIENT_BULLET;
+        ingredients_text_ += printable(line);
+      }
+      for (unsigned i = 0; i < 3; ++i) {
+        char key[8];
+        snprintf(key, sizeof(key), "s%u", i);
+        const char *line = r[key] | "";
+        if (!*line) continue;
+        if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
+        char number[16];
+        snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
+        instructions_text_ += number;
+        instructions_text_ += printable(line);
+      }
+    }
+
     ui::set_text(ingredients_, ingredients_text_.empty() ? plugin_->text("no_ingredients") : ingredients_text_);
     ui::set_text(instructions_, instructions_text_.empty() ? plugin_->text("no_instructions") : instructions_text_);
 
