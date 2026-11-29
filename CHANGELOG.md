@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.16 - 2026-11-29
+- Enlarge visible page-navigation buttons to 3x the original width and 25% taller; center the arrows and align hit testing with the visible button areas.
+- Log tap hits and misses in ingredient and instruction lists for touch diagnostics.
+
 ## 0.5.8 - 2026-11-29
 - Reassemble full ingredient and instruction text from UTF-8-safe fragments within Tessera's 48-byte text-field limit.
 
