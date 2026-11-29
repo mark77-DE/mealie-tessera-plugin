@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5 - 2026-11-29
+- Add detailed tile-relative tap coordinates, footer bounds, navigation hitboxes and recipe-card geometry to runtime logs.
+- Log explicit PREVIOUS, NEXT, FOOTER_MISS and RECIPE_MISS outcomes for touch diagnosis.
+
 ## 0.5.4 - 2026-11-28
 - Correct the previous/next chevron directions.
 - Use Tessera's documented tile-relative tap coordinates directly for recipe and navigation hit testing, avoiding screen-coordinate offsets.
