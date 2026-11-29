@@ -338,6 +338,9 @@ class RecipeDetailCard : public tessera::Card {
     width_ = c.width;
     height_ = c.height;
     plugin_->open_card_ = this;
+    chunk_ = 0;
+    ingredients_text_.clear();
+    instructions_text_.clear();
 
     meta_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
     lv_obj_set_pos(meta_, 0, 0);
@@ -402,33 +405,36 @@ class RecipeDetailCard : public tessera::Card {
       snprintf(meta, sizeof(meta), "%.1f %s", servings, plugin_->text("servings"));
     ui::set_text(meta_, meta);
 
-    std::string ing;
-    for (int i = 0; i < st::DETAIL_INGREDIENT_LINES; ++i) {
+    for (int i = 0; i < 3; ++i) {
       char key[8];
       snprintf(key, sizeof(key), "i%d", i);
       const char *line = r[key] | "";
       if (!*line) continue;
-      if (!ing.empty()) ing += st::INGREDIENT_SEPARATOR;
-      ing += st::INGREDIENT_BULLET;
-      ing += printable(line);
+      if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
+      ingredients_text_ += st::INGREDIENT_BULLET;
+      ingredients_text_ += printable(line);
     }
 
-    std::string steps;
-    int n = 0;
-    for (int i = 0; i < st::DETAIL_STEPS; ++i) {
+    for (int i = 0; i < 2; ++i) {
       char key[8];
       snprintf(key, sizeof(key), "s%d", i);
       const char *txt = r[key] | "";
       if (!*txt) continue;
-      if (!steps.empty()) steps += st::STEP_SEPARATOR;
-      char number[12];
-      snprintf(number, sizeof(number), "%d. ", ++n);
-      steps += number;
-      steps += printable(txt);
+      if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
+      char number[16];
+      snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
+      instructions_text_ += number;
+      instructions_text_ += printable(txt);
     }
 
-    ui::set_text(ingredients_, ing.empty() ? plugin_->text("no_ingredients") : ing);
-    ui::set_text(instructions_, steps.empty() ? plugin_->text("no_instructions") : steps);
+    ui::set_text(ingredients_, ingredients_text_.empty() ? plugin_->text("no_ingredients") : ingredients_text_);
+    ui::set_text(instructions_, instructions_text_.empty() ? plugin_->text("no_instructions") : instructions_text_);
+
+    if (r["more"] | false) {
+      ++chunk_;
+      if (!plugin_->load_recipe_chunk(chunk_))
+        ui::set_text(meta_, plugin_->text("detail_failed"));
+    }
   }
 
   void on_theme() override {
@@ -447,6 +453,10 @@ class RecipeDetailCard : public tessera::Card {
   lv_obj_t *instructions_title_ = nullptr;
   lv_obj_t *ingredients_ = nullptr;
   lv_obj_t *instructions_ = nullptr;
+  std::string ingredients_text_;
+  std::string instructions_text_;
+  unsigned chunk_ = 0;
+  unsigned step_count_ = 0;
   int width_ = 0;
   int height_ = 0;
 };
@@ -539,16 +549,26 @@ void MealieRecipeBrowser::publish_recipe_pages() {
 
 bool MealieRecipeBrowser::load_recipe(const std::string &slug) {
   if (slug.empty()) return false;
+  selected_recipe_id_ = slug;
+  return load_recipe_chunk(0);
+}
+
+bool MealieRecipeBrowser::load_recipe_chunk(size_t chunk) {
+  if (selected_recipe_id_.empty()) return false;
   JsonDocument request;
   request["ask"] = "call_service:mealie_tessera_bridge.get_recipe";
-  request["data"]["slug"] = slug;
+  request["data"]["slug"] = selected_recipe_id_;
+  request["data"]["chunk"] = static_cast<unsigned>(chunk);
   detail_request_id_ = tessera::send(this, request.as<JsonObjectConst>());
   return detail_request_id_ != 0;
 }
 
 void MealieRecipeBrowser::on_message(JsonObjectConst message) {
   const uint32_t received_id = message["re"] | 0u;
-  if (open_card_) open_card_->answer(message);
+  if (received_id != 0 && received_id == detail_request_id_) {
+    if (open_card_) open_card_->answer(message);
+    return;
+  }
 
   size_t page_index = MEALIE_PAGES_PER_VIEW;
   for (size_t i = 0; i < MEALIE_PAGES_PER_VIEW; ++i) {
