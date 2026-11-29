@@ -49,21 +49,35 @@ constexpr int NAV_ICON_WIDTH_PX = 3;
 // ---------------------------------------------------------------------------------------------------------------
 // Recipe card (the detail view; its title bar is set by Tessera and cannot be changed here)
 // ---------------------------------------------------------------------------------------------------------------
-constexpr tessera::Font DETAIL_META_FONT = tessera::Font::BODY;
+constexpr tessera::Font DETAIL_META_FONT = tessera::Font::BODY_LARGE;     // time and servings, loading text
 constexpr theme::Role DETAIL_META_COLOR = theme::MUTED;
-constexpr tessera::Font DETAIL_HEADING_FONT = tessera::Font::HEADLINE;
+constexpr tessera::Font DETAIL_HEADING_FONT = tessera::Font::HEADLINE;    // "Zutaten" / "Zubereitung"
 constexpr theme::Role DETAIL_HEADING_COLOR = theme::INK;
-constexpr tessera::Font DETAIL_TEXT_FONT = tessera::Font::BODY;
+constexpr tessera::Font DETAIL_TEXT_FONT = tessera::Font::BODY_LARGE;     // ingredient lines and steps
 constexpr theme::Role DETAIL_TEXT_COLOR = theme::INK;
-constexpr int DETAIL_META_GAP_PX = 20;
-constexpr int DETAIL_COLUMN_GAP_PX = 24;
-constexpr int DETAIL_HEADING_GAP_PX = 8;
+constexpr theme::Role DETAIL_DONE_COLOR = theme::MUTED;                   // text of a ticked item (also struck through)
+constexpr int DETAIL_META_GAP_PX = 16;      // meta line -> headings
+constexpr int DETAIL_COLUMN_GAP_PX = 32;    // between the two columns
+constexpr int DETAIL_HEADING_GAP_PX = 10;   // heading -> first row
+constexpr int DETAIL_INGREDIENT_SHARE = 40; // percent of the width for the ingredient column
+constexpr int DETAIL_ROW_GAP_PX = 10;       // between two rows
 
-constexpr const char *INGREDIENT_BULLET = "• ";
-constexpr const char *INGREDIENT_SEPARATOR = "\n";
-constexpr const char *STEP_SEPARATOR = "\n\n";
+// Tick boxes
+constexpr int CHECK_SIZE_PX = 32;
+constexpr int CHECK_GAP_PX = 14;            // box -> text
+constexpr int CHECK_RADIUS_PX = 8;
+constexpr int CHECK_BORDER_WIDTH = 2;       // real pixels
+constexpr theme::Role CHECK_BORDER_COLOR = theme::MUTED;
+constexpr theme::Role CHECK_FILL_COLOR = theme::ACCENT;      // box of a ticked item
+constexpr theme::Role CHECK_MARK_COLOR = theme::ON_ACCENT;   // the tick inside it
 
-// Each compact response carries three ingredients and two instruction steps.
-// Additional chunks are requested until Mealie has returned the complete recipe.
+// A column with more rows than fit is shown in pages (a card cannot scroll)
+constexpr int PAGER_BUTTON_PX = 48;
+constexpr int PAGER_GAP_PX = 8;             // rows -> pager
+constexpr tessera::Font PAGER_FONT = tessera::Font::BODY_LARGE;
+
+// Rows the card holds (objects are made once when the card opens). More items of a recipe are left out.
+constexpr size_t DETAIL_MAX_INGREDIENTS = 24;
+constexpr size_t DETAIL_MAX_STEPS = 14;
 
 }  // namespace esphome::mealie_recipe_browser::style

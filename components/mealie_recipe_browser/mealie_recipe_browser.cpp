@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "mealie_recipe_browser.h"
 #include "mealie_style.h"
 #include "esphome/core/log.h"
@@ -333,18 +334,29 @@ class RecipeDetailCard : public tessera::Card {
     if (plugin_->open_card_ == this) plugin_->open_card_ = nullptr;
   }
 
+  // All objects are made here once (a card must not create or delete objects later):
+  // a fixed pool of rows per column, shown, hidden and filled as the recipe arrives.
   void open(const tessera::CardContext &c) override {
     parent_ = c.parent;
     width_ = c.width;
     height_ = c.height;
     plugin_->open_card_ = this;
     chunk_ = 0;
-    step_count_ = 0;
-    ingredients_text_.clear();
-    instructions_text_.clear();
-    pending_item_text_.clear();
+    pending_text_.clear();
     pending_kind_.clear();
     pending_index_ = 0;
+    if (plugin_->done_slug_ != plugin_->selected_recipe_id_) {
+      plugin_->done_slug_ = plugin_->selected_recipe_id_;
+      plugin_->done_[0].clear();
+      plugin_->done_[1].clear();
+    }
+
+    check_px_ = ui::px(st::CHECK_SIZE_PX);
+    const int mark[3][2] = {{22, 52}, {42, 74}, {78, 28}};
+    for (int i = 0; i < 3; ++i) {
+      mark_points_[i].x = check_px_ * mark[i][0] / 100;
+      mark_points_[i].y = check_px_ * mark[i][1] / 100;
+    }
 
     meta_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
     lv_obj_set_pos(meta_, 0, 0);
@@ -353,30 +365,66 @@ class RecipeDetailCard : public tessera::Card {
 
     const int top = ui::line_height(st::DETAIL_META_FONT) + ui::px(st::DETAIL_META_GAP_PX);
     const int gap = ui::px(st::DETAIL_COLUMN_GAP_PX);
-    const int col = (width_ - gap) / 2;
+    const int ingredient_width = (width_ - gap) * st::DETAIL_INGREDIENT_SHARE / 100;
+    const int heading_h = ui::line_height(st::DETAIL_HEADING_FONT);
+    const int rows_top = top + heading_h + ui::px(st::DETAIL_HEADING_GAP_PX);
+    const int pager_h = ui::px(st::PAGER_BUTTON_PX);
+    const int rows_h = height_ - rows_top - pager_h - ui::px(st::PAGER_GAP_PX);
+    const char *titles[2] = {"ingredients", "instructions"};
+    const size_t pool[2] = {st::DETAIL_MAX_INGREDIENTS, st::DETAIL_MAX_STEPS};
 
-    ingredients_title_ = ui::label(parent_, st::DETAIL_HEADING_FONT, st::DETAIL_HEADING_COLOR);
-    lv_obj_set_pos(ingredients_title_, 0, top);
-    lv_obj_set_size(ingredients_title_, col, ui::line_height(st::DETAIL_HEADING_FONT));
-    ui::set_text(ingredients_title_, plugin_->text("ingredients"));
+    for (int k = 0; k < 2; ++k) {
+      Column &col = columns_[k];
+      col.x = k == 0 ? 0 : ingredient_width + gap;
+      col.width = k == 0 ? ingredient_width : width_ - gap - ingredient_width;
+      col.top = rows_top;
+      col.area_h = rows_h;
+      col.pager_y = height_ - pager_h;
+      col.title = ui::label(parent_, st::DETAIL_HEADING_FONT, st::DETAIL_HEADING_COLOR);
+      lv_obj_set_pos(col.title, col.x, top);
+      lv_obj_set_size(col.title, col.width, heading_h);
+      ui::set_text(col.title, plugin_->text(titles[k]));
 
-    instructions_title_ = ui::label(parent_, st::DETAIL_HEADING_FONT, st::DETAIL_HEADING_COLOR);
-    lv_obj_set_pos(instructions_title_, col + gap, top);
-    lv_obj_set_size(instructions_title_, col, ui::line_height(st::DETAIL_HEADING_FONT));
-    ui::set_text(instructions_title_, plugin_->text("instructions"));
+      const int text_x = col.x + check_px_ + ui::px(st::CHECK_GAP_PX);
+      const int text_w = col.width - check_px_ - ui::px(st::CHECK_GAP_PX);
+      col.rows.resize(pool[k]);
+      for (auto &row : col.rows) {
+        row.box = lv_obj_create(parent_);
+        lv_obj_set_size(row.box, check_px_, check_px_);
+        lv_obj_set_style_radius(row.box, ui::px(st::CHECK_RADIUS_PX), 0);
+        lv_obj_set_style_border_width(row.box, st::CHECK_BORDER_WIDTH, 0);
+        lv_obj_set_style_pad_all(row.box, 0, 0);
+        lv_obj_remove_flag(row.box, LV_OBJ_FLAG_CLICKABLE);  // taps reach on_tap()
+        lv_obj_clear_flag(row.box, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_add_flag(row.box, LV_OBJ_FLAG_HIDDEN);
 
-    const int body_y = top + ui::line_height(st::DETAIL_HEADING_FONT) +
-                       ui::px(st::DETAIL_HEADING_GAP_PX);
-    const int body_h = height_ - body_y;
-    ingredients_ = ui::label(parent_, st::DETAIL_TEXT_FONT, st::DETAIL_TEXT_COLOR);
-    lv_obj_set_pos(ingredients_, 0, body_y);
-    lv_obj_set_size(ingredients_, col, body_h);
-    lv_label_set_long_mode(ingredients_, LV_LABEL_LONG_WRAP);
+        row.mark = lv_line_create(row.box);
+        lv_obj_set_pos(row.mark, 0, 0);
+        lv_obj_set_size(row.mark, check_px_, check_px_);
+        lv_line_set_points(row.mark, mark_points_, 3);
+        lv_obj_set_style_line_width(row.mark, ui::px(3), 0);
+        lv_obj_set_style_line_rounded(row.mark, true, 0);
+        lv_obj_add_flag(row.mark, LV_OBJ_FLAG_HIDDEN);
 
-    instructions_ = ui::label(parent_, st::DETAIL_TEXT_FONT, st::DETAIL_TEXT_COLOR);
-    lv_obj_set_pos(instructions_, col + gap, body_y);
-    lv_obj_set_size(instructions_, col, body_h);
-    lv_label_set_long_mode(instructions_, LV_LABEL_LONG_WRAP);
+        row.label = ui::label(parent_, st::DETAIL_TEXT_FONT, st::DETAIL_TEXT_COLOR);
+        lv_obj_set_pos(row.label, text_x, rows_top);
+        lv_obj_set_size(row.label, text_w, LV_SIZE_CONTENT);
+        lv_label_set_long_mode(row.label, LV_LABEL_LONG_WRAP);
+        lv_obj_add_flag(row.label, LV_OBJ_FLAG_HIDDEN);
+      }
+
+      // Pager of the column: previous, "1/2", next (only shown when the column has more than one page)
+      const int pager = ui::px(st::PAGER_BUTTON_PX);
+      col.prev_x = col.x;
+      col.next_x = col.x + col.width - pager;
+      col.prev = make_pager_button(col.prev_x, col.pager_y, pager, true, &col.prev_icon);
+      col.next = make_pager_button(col.next_x, col.pager_y, pager, false, &col.next_icon);
+      col.page_label = ui::label(parent_, st::PAGER_FONT, st::DETAIL_META_COLOR);
+      lv_obj_set_pos(col.page_label, col.x + pager, col.pager_y + (pager - ui::line_height(st::PAGER_FONT)) / 2);
+      lv_obj_set_size(col.page_label, col.width - 2 * pager, ui::line_height(st::PAGER_FONT));
+      lv_obj_set_style_text_align(col.page_label, LV_TEXT_ALIGN_CENTER, 0);
+      lv_obj_add_flag(col.page_label, LV_OBJ_FLAG_HIDDEN);
+    }
 
     if (!plugin_->load_recipe(plugin_->selected_recipe_id_))
       ui::set_text(meta_, plugin_->text("detail_failed"));
@@ -414,60 +462,38 @@ class RecipeDetailCard : public tessera::Card {
       const char *kind = part["kind"] | "";
       const unsigned index = part["index"] | 0u;
       const char *fragment = part["text"] | "";
-      if (!pending_kind_.empty() &&
-          (pending_kind_ != kind || pending_index_ != index)) {
+      if (!pending_kind_.empty() && (pending_kind_ != kind || pending_index_ != index)) {
         ESP_LOGW(TAG, "Recipe fragment sequence changed before item completion");
-        pending_item_text_.clear();
+        pending_text_.clear();
       }
       pending_kind_ = kind;
       pending_index_ = index;
-      pending_item_text_ += printable(fragment);
-
+      pending_text_ += printable(fragment);
       if (!(part["last"] | false)) continue;
-
-      if (pending_kind_ == "i") {
-        if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
-        ingredients_text_ += st::INGREDIENT_BULLET;
-        ingredients_text_ += pending_item_text_;
-      } else if (pending_kind_ == "s") {
-        if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
-        char number[16];
-        snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
-        instructions_text_ += number;
-        instructions_text_ += pending_item_text_;
-      }
-      pending_item_text_.clear();
+      if (pending_kind_ == "i") add_item(0, pending_text_);
+      else if (pending_kind_ == "s") add_item(1, pending_text_);
+      pending_text_.clear();
       pending_kind_.clear();
       pending_index_ = 0;
     }
 
-    // Compatibility with earlier bridge responses that exposed i0..i5 and
-    // s0..s2 instead of the newer "parts" array.
+    // Compatibility with earlier bridge responses that exposed i0..i5 and s0..s2 instead of "parts".
     if (parts.isNull() || parts.size() == 0) {
       for (unsigned i = 0; i < 6; ++i) {
         char key[8];
         snprintf(key, sizeof(key), "i%u", i);
         const char *line = r[key] | "";
-        if (!*line) continue;
-        if (!ingredients_text_.empty()) ingredients_text_ += st::INGREDIENT_SEPARATOR;
-        ingredients_text_ += st::INGREDIENT_BULLET;
-        ingredients_text_ += printable(line);
+        if (*line) add_item(0, printable(line));
       }
       for (unsigned i = 0; i < 3; ++i) {
         char key[8];
         snprintf(key, sizeof(key), "s%u", i);
         const char *line = r[key] | "";
-        if (!*line) continue;
-        if (!instructions_text_.empty()) instructions_text_ += st::STEP_SEPARATOR;
-        char number[16];
-        snprintf(number, sizeof(number), "%u. ", static_cast<unsigned>(++step_count_));
-        instructions_text_ += number;
-        instructions_text_ += printable(line);
+        if (*line) add_item(1, printable(line));
       }
     }
 
-    ui::set_text(ingredients_, ingredients_text_.empty() ? plugin_->text("no_ingredients") : ingredients_text_);
-    ui::set_text(instructions_, instructions_text_.empty() ? plugin_->text("no_instructions") : instructions_text_);
+    for (auto &col : columns_) measure(col);
 
     if (r["more"] | false) {
       ++chunk_;
@@ -478,29 +504,206 @@ class RecipeDetailCard : public tessera::Card {
 
   void on_theme() override {
     ui::set_color(meta_, st::DETAIL_META_COLOR);
-    ui::set_color(ingredients_title_, st::DETAIL_HEADING_COLOR);
-    ui::set_color(instructions_title_, st::DETAIL_HEADING_COLOR);
-    ui::set_color(ingredients_, st::DETAIL_TEXT_COLOR);
-    ui::set_color(instructions_, st::DETAIL_TEXT_COLOR);
+    for (int k = 0; k < 2; ++k) {
+      Column &col = columns_[k];
+      ui::set_color(col.title, st::DETAIL_HEADING_COLOR);
+      ui::set_color(col.page_label, st::DETAIL_META_COLOR);
+      style_pager_button(col.prev, col.prev_icon);
+      style_pager_button(col.next, col.next_icon);
+      for (size_t i = 0; i < col.rows.size(); ++i) style_row(k, i);
+    }
+  }
+
+  // A tap ticks an item off (or on again) or turns a column's page.
+  void on_tap() override {
+    const tessera::Point p = tessera::tap_point();
+    if (p.x < 0 || p.y < 0) return;
+    const int pager = ui::px(st::PAGER_BUTTON_PX);
+    for (int k = 0; k < 2; ++k) {
+      Column &col = columns_[k];
+      if (col.starts.size() > 1) {
+        if (inside(p, col.prev_x, col.pager_y, pager, pager)) {
+          if (col.page > 0) { --col.page; place(col); }
+          return;
+        }
+        if (inside(p, col.next_x, col.pager_y, pager, pager)) {
+          if (col.page + 1 < col.starts.size()) { ++col.page; place(col); }
+          return;
+        }
+      }
+      const size_t first = col.starts.empty() ? 0 : col.starts[col.page];
+      const size_t last = (col.page + 1 < col.starts.size()) ? col.starts[col.page + 1] : col.heights.size();
+      const int slack = ui::px(st::DETAIL_ROW_GAP_PX) / 2;
+      for (size_t i = first; i < last && i < col.ys.size(); ++i) {
+        if (!inside(p, col.x, col.ys[i] - slack, col.width, col.heights[i] + 2 * slack)) continue;
+        toggle(k, i);
+        return;
+      }
+    }
   }
 
  private:
+  struct Row {
+    lv_obj_t *box = nullptr;
+    lv_obj_t *mark = nullptr;
+    lv_obj_t *label = nullptr;
+  };
+  struct Column {
+    lv_obj_t *title = nullptr;
+    lv_obj_t *prev = nullptr, *prev_icon = nullptr, *next = nullptr, *next_icon = nullptr, *page_label = nullptr;
+    int x = 0, width = 0, top = 0, area_h = 0, pager_y = 0, prev_x = 0, next_x = 0;
+    std::vector<std::string> items;
+    std::vector<int> heights;   // measured height of each item
+    std::vector<int> ys;        // top of each item on the card (items of the shown page)
+    std::vector<size_t> starts; // first item of each page
+    size_t page = 0;
+    std::vector<Row> rows;      // row i always shows item i
+  };
+
+  static bool inside(const tessera::Point &p, int x, int y, int w, int h) {
+    return p.x >= x && p.x < x + w && p.y >= y && p.y < y + h;
+  }
+
+  static void set_hidden(lv_obj_t *object, bool hidden) {
+    if (!object) return;
+    if (hidden) lv_obj_add_flag(object, LV_OBJ_FLAG_HIDDEN);
+    else lv_obj_remove_flag(object, LV_OBJ_FLAG_HIDDEN);
+  }
+
+  lv_obj_t *make_pager_button(int x, int y, int size, bool previous, lv_obj_t **icon) {
+    lv_obj_t *button = lv_obj_create(parent_);
+    lv_obj_set_pos(button, x, y);
+    lv_obj_set_size(button, size, size);
+    lv_obj_remove_flag(button, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(button, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_pad_all(button, 0, 0);
+    *icon = lv_line_create(button);
+    lv_obj_set_pos(*icon, 0, 0);
+    lv_obj_set_size(*icon, size, size);
+    lv_line_set_points(*icon, previous ? previous_points_ : next_points_, 3);
+    style_pager_button(button, *icon);
+    lv_obj_add_flag(button, LV_OBJ_FLAG_HIDDEN);
+    return button;
+  }
+
+  void style_pager_button(lv_obj_t *button, lv_obj_t *icon) {
+    if (!button) return;
+    lv_obj_set_style_radius(button, ui::px(st::NAV_BUTTON_RADIUS_PX), 0);
+    lv_obj_set_style_bg_color(button, ui::color(st::CARD_BG_COLOR), 0);
+    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(button, st::CARD_BORDER_WIDTH, 0);
+    lv_obj_set_style_border_color(button, ui::color(st::CARD_BORDER_COLOR), 0);
+    lv_obj_set_style_line_width(icon, ui::px(st::NAV_ICON_WIDTH_PX), 0);
+    lv_obj_set_style_line_color(icon, ui::color(st::LIST_TITLE_COLOR), 0);
+    lv_obj_set_style_line_rounded(icon, true, 0);
+  }
+
+  bool is_done(int k, size_t i) const {
+    const auto &done = plugin_->done_[k];
+    return i < done.size() && done[i];
+  }
+
+  // Colours, tick and strike-through of one row, from its ticked state.
+  void style_row(int k, size_t i) {
+    Row &row = columns_[k].rows[i];
+    const bool done = is_done(k, i);
+    lv_obj_set_style_bg_color(row.box, ui::color(st::CHECK_FILL_COLOR), 0);
+    lv_obj_set_style_bg_opa(row.box, done ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_color(row.box, ui::color(done ? st::CHECK_FILL_COLOR : st::CHECK_BORDER_COLOR), 0);
+    lv_obj_set_style_line_color(row.mark, ui::color(st::CHECK_MARK_COLOR), 0);
+    set_hidden(row.mark, !done);
+    ui::set_color(row.label, done ? st::DETAIL_DONE_COLOR : st::DETAIL_TEXT_COLOR);
+    lv_obj_set_style_text_decor(row.label, done ? LV_TEXT_DECOR_STRIKETHROUGH : LV_TEXT_DECOR_NONE, 0);
+  }
+
+  void toggle(int k, size_t i) {
+    auto &done = plugin_->done_[k];
+    if (done.size() <= i) done.resize(i + 1, false);
+    done[i] = !done[i];
+    style_row(k, i);
+  }
+
+  void add_item(int k, const std::string &text) {
+    Column &col = columns_[k];
+    if (text.empty() || col.items.size() >= col.rows.size()) return;  // the pool is full: the rest is left out
+    if (k == 1) col.items.push_back(std::to_string(col.items.size() + 1) + ". " + text);
+    else col.items.push_back(text);
+  }
+
+  // Fills the rows with the items, measures their heights (the labels wrap) and builds the pages.
+  void measure(Column &col) {
+    const int k = &col == &columns_[0] ? 0 : 1;
+    const size_t n = col.items.size();
+    const int line = ui::line_height(st::DETAIL_TEXT_FONT);
+    const int lead = std::max(line, check_px_);
+    col.heights.assign(n, 0);
+    for (size_t i = 0; i < n; ++i) {
+      ui::set_text(col.rows[i].label, col.items[i]);
+      set_hidden(col.rows[i].label, false);  // a hidden label may not be measured; place() hides it again
+      lv_obj_update_layout(col.rows[i].label);
+      const int text_h = lv_obj_get_height(col.rows[i].label);
+      col.heights[i] = std::max(lead, (lead - line) / 2 + text_h);
+      style_row(k, i);
+    }
+    col.starts.assign(1, 0);
+    int y = 0;
+    for (size_t i = 0; i < n; ++i) {
+      if (y > 0 && y + col.heights[i] > col.area_h) {
+        col.starts.push_back(i);
+        y = 0;
+      }
+      y += col.heights[i] + ui::px(st::DETAIL_ROW_GAP_PX);
+    }
+    if (col.page >= col.starts.size()) col.page = col.starts.size() - 1;
+    place(col);
+  }
+
+  // Puts the rows of the shown page in a stack and hides the others.
+  void place(Column &col) {
+    const size_t n = col.heights.size();
+    const size_t first = col.starts.empty() ? 0 : col.starts[col.page];
+    const size_t last = (col.page + 1 < col.starts.size()) ? col.starts[col.page + 1] : n;
+    const int line = ui::line_height(st::DETAIL_TEXT_FONT);
+    const int lead = std::max(line, check_px_);
+    const int text_x = col.x + check_px_ + ui::px(st::CHECK_GAP_PX);
+    col.ys.assign(n, 0);
+    int y = col.top;
+    for (size_t i = 0; i < col.rows.size(); ++i) {
+      Row &row = col.rows[i];
+      const bool shown = i < n && i >= first && i < last;
+      set_hidden(row.box, !shown);
+      set_hidden(row.label, !shown);
+      if (!shown) continue;
+      col.ys[i] = y;
+      lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
+      lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
+      y += col.heights[i] + ui::px(st::DETAIL_ROW_GAP_PX);
+    }
+    const bool paged = col.starts.size() > 1;
+    set_hidden(col.prev, !paged || col.page == 0);
+    set_hidden(col.next, !paged || col.page + 1 >= col.starts.size());
+    set_hidden(col.page_label, !paged);
+    if (paged) {
+      char text[24];
+      snprintf(text, sizeof(text), "%u/%u", static_cast<unsigned>(col.page + 1), static_cast<unsigned>(col.starts.size()));
+      ui::set_text(col.page_label, text);
+    }
+  }
+
   MealieRecipeBrowser *plugin_;
   lv_obj_t *parent_ = nullptr;
   lv_obj_t *meta_ = nullptr;
-  lv_obj_t *ingredients_title_ = nullptr;
-  lv_obj_t *instructions_title_ = nullptr;
-  lv_obj_t *ingredients_ = nullptr;
-  lv_obj_t *instructions_ = nullptr;
-  std::string ingredients_text_;
-  std::string instructions_text_;
-  std::string pending_item_text_;
+  Column columns_[2];  // 0 ingredients, 1 steps
+  std::string pending_text_;
   std::string pending_kind_;
   unsigned pending_index_ = 0;
   unsigned chunk_ = 0;
-  unsigned step_count_ = 0;
   int width_ = 0;
   int height_ = 0;
+  int check_px_ = 0;
+  lv_point_precise_t mark_points_[3] = {{0, 0}, {0, 0}, {0, 0}};
+  lv_point_precise_t previous_points_[3] = {{29, 14}, {19, 24}, {29, 34}};
+  lv_point_precise_t next_points_[3] = {{19, 14}, {29, 24}, {19, 34}};
 };
 
 void MealieRecipeBrowser::setup() {
