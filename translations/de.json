@@ -33,6 +33,7 @@
     "summary": "Bis zu 20 Mealie-Rezepte auf einem großen Tessera-Display anzeigen.",
     "tile_browser": "Rezeptbrowser",
     "tile_example": "Dreispaltige Rezeptübersicht aus Mealie.",
-    "card_recipe": "Rezeptdetails"
+    "card_recipe": "Rezeptdetails",
+    "card_browser": "Rezeptauswahl"
   }
 }
