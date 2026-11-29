@@ -24,6 +24,10 @@ constexpr int LIST_TOP_GAP_PX = 18;  // breathing room between status line and f
 
 // 20 recipes: three columns, seven rows (the last row contains two cards).
 // Keep three columns so long German recipe names retain useful width.
+constexpr bool CARD_USE_ACCENT_BG = true;
+constexpr theme::Role CARD_ACCENT_BG_COLOR = theme::ACCENT;
+constexpr theme::Role CARD_ACCENT_NAME_COLOR = theme::ON_ACCENT;
+constexpr theme::Role CARD_ACCENT_META_COLOR = theme::ON_ACCENT;
 constexpr int CARD_COLUMNS = 3;
 constexpr int CARD_GAP_PX = 8;  // horizontal and vertical gap between neighboring cards
 constexpr int CARD_HEIGHT_PX = 76;
