@@ -41,8 +41,8 @@ constexpr theme::Role CARD_NAME_COLOR = theme::INK;
 constexpr int CARD_NAME_HEIGHT_PX = 46;   //42
 constexpr tessera::Font CARD_META_FONT = tessera::Font::BODY;
 constexpr theme::Role CARD_META_COLOR = theme::MUTED;
-constexpr int CARD_META_Y_PX = 42;  //42 metadata baseline relative to the card top; reduced from 50 px
-constexpr int CARD_META_HEIGHT_PX = 20;  //20
+constexpr int CARD_META_Y_PX = 46;  //42 metadata baseline relative to the card top; reduced from 50 px
+constexpr int CARD_META_HEIGHT_PX = 18;  //20
 
 // Footer navigation: square, unambiguous touch targets; chevrons are drawn as LVGL lines.
 constexpr int NAV_BUTTON_SIZE_PX = 56;
