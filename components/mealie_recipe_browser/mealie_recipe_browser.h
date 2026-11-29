@@ -17,6 +17,9 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
   bool load_recipes();
+  // Called whenever the tile is created again (page change, card closed): keeps the list and the page that are
+  // shown and fetches only when nothing is there yet or the list is older than RECIPE_REFRESH_MS.
+  bool ensure_loaded();
   bool load_page(size_t page);
   bool load_recipe(const std::string &slug);
   const std::vector<RecipeSummary> &recipes() const { return recipes_; }
@@ -28,6 +31,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   friend class RecipeBrowserTile;
   static constexpr size_t MEALIE_PAGES_PER_VIEW = 5;
   static constexpr size_t MAX_RECIPES = 20;
+  static constexpr uint32_t RECIPE_REFRESH_MS = 5 * 60 * 1000;
   std::string status_ = "not_loaded";
   std::string selected_recipe_id_;
   std::vector<RecipeSummary> recipes_;
@@ -37,6 +41,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   size_t recipe_pages_received_ = 0;
   size_t recipe_page_failures_ = 0;
   size_t next_mealie_page_index_ = 0;
+  uint32_t loaded_at_ = 0;
   uint32_t request_started_ms_ = 0;
   void send_next_recipe_page();
   void publish_recipe_pages();

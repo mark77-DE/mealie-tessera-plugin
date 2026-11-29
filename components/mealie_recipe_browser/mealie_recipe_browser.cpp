@@ -144,7 +144,7 @@ class RecipeBrowserTile : public tessera::Tile {
     style_nav_icon(next_icon_);
 
     update_cards();
-    plugin_->load_recipes();
+    plugin_->ensure_loaded();
   }
 
   void on_tick(uint32_t) override { update_cards(); }
@@ -461,11 +461,17 @@ bool MealieRecipeBrowser::load_recipes() {
   return load_page(1);
 }
 
+bool MealieRecipeBrowser::ensure_loaded() {
+  if (status_ == "loading") return true;  // a load is already running
+  if (!recipes_.empty() && millis() - loaded_at_ < RECIPE_REFRESH_MS) return true;  // keep what is shown
+  return load_page(recipes_.empty() ? 1 : current_page_);
+}
+
 bool MealieRecipeBrowser::load_page(size_t page) {
   if (page < 1) page = 1;
   if (total_pages_ > 0 && page > total_pages_) page = total_pages_;
   current_page_ = page;
-  recipes_.clear();
+  // recipes_ is not cleared: the list on the glass stays until the new page is complete (no blank tile).
   recipe_pages_received_ = 0;
   recipe_page_failures_ = 0;
   next_mealie_page_index_ = 0;
@@ -515,12 +521,17 @@ void MealieRecipeBrowser::send_next_recipe_page() {
 }
 
 void MealieRecipeBrowser::publish_recipe_pages() {
-  recipes_.clear();
+  std::vector<RecipeSummary> fresh;
   for (size_t i = 0; i < MEALIE_PAGES_PER_VIEW; ++i) {
     for (const auto &recipe : recipe_page_items_[i]) {
-      if (recipes_.size() >= MAX_RECIPES) break;
-      recipes_.push_back(recipe);
+      if (fresh.size() >= MAX_RECIPES) break;
+      fresh.push_back(recipe);
     }
+  }
+  // A reload that brought nothing leaves the list on the glass as it is.
+  if (!fresh.empty()) {
+    recipes_ = std::move(fresh);
+    loaded_at_ = millis();
   }
   if (total_recipes_ > 0)
     total_pages_ = (total_recipes_ + MAX_RECIPES - 1) / MAX_RECIPES;
@@ -575,7 +586,6 @@ void MealieRecipeBrowser::on_message(JsonObjectConst message) {
         recipe.servings = item["servings"] | 0.0f;
         recipe_page_items_[page_index].push_back(std::move(recipe));
       }
-      publish_recipe_pages();
     }
   }
 
