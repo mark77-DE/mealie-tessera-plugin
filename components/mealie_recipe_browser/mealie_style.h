@@ -63,8 +63,7 @@ constexpr const char *INGREDIENT_BULLET = "• ";
 constexpr const char *INGREDIENT_SEPARATOR = "\n";
 constexpr const char *STEP_SEPARATOR = "\n\n";
 
-// These counts match the 12 fields in the direct Mealie detail fetch.
-constexpr int DETAIL_INGREDIENT_LINES = 6;
-constexpr int DETAIL_STEPS = 3;
+// Each compact response carries three ingredients and two instruction steps.
+// Additional chunks are requested until Mealie has returned the complete recipe.
 
 }  // namespace esphome::mealie_recipe_browser::style
