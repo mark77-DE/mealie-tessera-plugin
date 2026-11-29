@@ -1,5 +1,5 @@
 id: mealie_recipe_browser
-version: 0.5.13
+version: 0.5.14
 api: "0.28"
 icon: chef-hat
 maintainer: mark77-DE
@@ -21,7 +21,7 @@ tiles:
   - id: browser
     name: tile_browser
     icon: chef-hat
-    sizes: { min: 3x2, max: 3x3, full: true }
+    sizes: { min: 1x1, max: 3x3, full: false }
     memory: 8000
     example: tile_example
 
