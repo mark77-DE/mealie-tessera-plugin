@@ -170,20 +170,36 @@ class RecipeBrowserTile : public tessera::Tile {
       ESP_LOGW(TAG, "Tap without valid tile coordinates");
       return;
     }
-    // tap_point() is already relative to TileContext::parent (0,0), not screen coordinates.
+    // tap_point() is relative to the tile parent. Log the full geometry to compare
+    // with the screen controller's "screen=x,y" diagnostics.
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
     const int nav_y = footer_y_ + (footer_height_ - nav_size) / 2;
+    ESP_LOGI(TAG,
+             "Tap geometry: tile=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
+             "prev=[%d..%d,%d..%d] next=[%d..%d,%d..%d] page=%u/%u",
+             p.x, p.y, width_, height_, footer_y_, footer_height_,
+             previous_x_, previous_x_ + nav_size, nav_y, nav_y + nav_size,
+             next_x_, next_x_ + nav_size, nav_y, nav_y + nav_size,
+             static_cast<unsigned>(plugin_->current_page_),
+             static_cast<unsigned>(plugin_->total_pages_));
     if (p.y >= nav_y && p.y < nav_y + nav_size) {
       if (p.x >= previous_x_ && p.x < previous_x_ + nav_size) {
+        ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
+                 plugin_->current_page_ > 1 ? "enabled" : "disabled");
         if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
         return;
       }
       if (p.x >= next_x_ && p.x < next_x_ + nav_size) {
+        ESP_LOGI(TAG, "Tap result: NEXT %s",
+                 plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
         if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
         return;
       }
     }
-    if (p.y >= footer_y_) return;
+    if (p.y >= footer_y_) {
+      ESP_LOGI(TAG, "Tap result: FOOTER_MISS at (%d,%d)", p.x, p.y);
+      return;
+    }
 
     const auto &recipes = plugin_->recipes();
 
@@ -200,7 +216,8 @@ class RecipeBrowserTile : public tessera::Tile {
       tessera::open_card(plugin_->plugin_id(), "recipe", "", tile_, recipes[i].name);
       return;
     }
-    ESP_LOGD(TAG, "Tap missed recipe cards at tile position (%d,%d)", p.x, p.y);
+    ESP_LOGI(TAG, "Tap result: RECIPE_MISS at tile=(%d,%d), list_top=%d card=%dx%d gap=%d",
+             p.x, p.y, list_top_, card_width_, card_height_, gap);
   }
 
  private:
