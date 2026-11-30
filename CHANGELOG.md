@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.20 - 2026-11-30
+- Raise both navigation chevrons by one pixel for improved visual centering.
+
+## 0.5.19 - 2026-11-30
+- Reduce page-navigation buttons to 60 px high while keeping their width unchanged; keep them fully inside the footer to prevent bottom clipping.
+
 ## 0.5.18 - 2026-11-30
 - Refresh the recipe-browser tile title colour when Tessera switches between light and dark themes.
 
