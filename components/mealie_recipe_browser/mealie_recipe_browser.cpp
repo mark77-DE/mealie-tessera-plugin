@@ -143,7 +143,7 @@ class RecipeBrowserCard : public tessera::Card {
 
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
     const int nav_width = nav_size * 3;
-    const int nav_height = nav_size * 5 / 4;
+    const int nav_height = nav_size;  // 60 px: fit completely inside the footer
     const int nav_y = footer_y_ + (footer_height_ - nav_height) / 2;
     previous_x_ = ui::px(st::NAV_BUTTON_INSET_PX);
     next_x_ = width_ - ui::px(st::NAV_BUTTON_INSET_PX) - nav_width;
@@ -204,7 +204,7 @@ class RecipeBrowserCard : public tessera::Card {
     // tap_point() is relative to the card's drawing area.
     const int nav_size = ui::px(st::NAV_BUTTON_SIZE_PX);
     const int nav_width = nav_size * 3;
-    const int nav_height = nav_size * 5 / 4;
+    const int nav_height = nav_size;  // 60 px: fit completely inside the footer
     const int nav_y = footer_y_ + (footer_height_ - nav_height) / 2;
     ESP_LOGI(TAG,
              "Tap geometry: card=(%d,%d) tile_size=%dx%d footer_y=%d footer_h=%d "
