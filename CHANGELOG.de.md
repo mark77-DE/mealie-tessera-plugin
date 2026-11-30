@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.20 - 2026-11-30
+- Beide Navigationspfeile um einen Pixel nach oben verschieben, damit sie optisch besser zentriert sind.
+
 ## 0.5.19 - 2026-11-30
 - Seiten-Navigationsbuttons um 15 px auf 60 px Höhe reduzieren; Breite unverändert lassen und vollständig innerhalb des Footers platzieren, damit die Unterkante nicht mehr abgeschnitten wird.
 
