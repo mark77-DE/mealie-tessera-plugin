@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.19 - 2026-11-30
+- Seiten-Navigationsbuttons um 15 px auf 60 px Höhe reduzieren; Breite unverändert lassen und vollständig innerhalb des Footers platzieren, damit die Unterkante nicht mehr abgeschnitten wird.
+
 ## 0.5.18 - 2026-11-30
 - Textfarbe des Rezeptbrowser-Tiles beim Wechsel zwischen hellem und dunklem Theme aktualisieren.
 
