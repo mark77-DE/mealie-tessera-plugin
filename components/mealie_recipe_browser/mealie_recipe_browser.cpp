@@ -3,6 +3,7 @@
 #include "mealie_style.h"
 #include "esphome/core/log.h"
 #include <cstdio>
+#include <cstring>
 #include <string>
 #include <utility>
 
@@ -502,12 +503,31 @@ class RecipeDetailCard : public tessera::Card {
     ui::set_text(meta_, meta);
 
     JsonArrayConst parts = r["parts"].as<JsonArrayConst>();
+    size_t ingredient_fragments = 0;
+    size_t instruction_fragments = 0;
+    size_t instruction_completed = 0;
+    size_t max_fragment_bytes = 0;
+    const size_t instructions_before = columns_[1].items.size();
+    ESP_LOGI(TAG, "Recipe response: request=%u chunk=%u ok=1 parts=%u more=%s",
+             static_cast<unsigned>(plugin_->detail_request_id_), chunk_,
+             static_cast<unsigned>(parts.size()), (r["more"] | false) ? "true" : "false");
     for (JsonObjectConst part : parts) {
       const char *kind = part["kind"] | "";
       const unsigned index = part["index"] | 0u;
       const char *fragment = part["text"] | "";
+      const size_t fragment_bytes = strlen(fragment);
+      if (fragment_bytes > max_fragment_bytes) max_fragment_bytes = fragment_bytes;
+      if (kind[0] == 'i') ++ingredient_fragments;
+      if (kind[0] == 's') {
+        ++instruction_fragments;
+        ESP_LOGI(TAG, "Instruction fragment: chunk=%u index=%u bytes=%u last=%s",
+                 chunk_, index, static_cast<unsigned>(fragment_bytes),
+                 (part["last"] | false) ? "true" : "false");
+      }
       if (!pending_kind_.empty() && (pending_kind_ != kind || pending_index_ != index)) {
-        ESP_LOGW(TAG, "Recipe fragment sequence changed before item completion");
+        ESP_LOGW(TAG, "Recipe fragment sequence changed: pending_kind=%s pending_index=%u next_kind=%s next_index=%u pending_bytes=%u",
+                 pending_kind_.c_str(), pending_index_, kind, index,
+                 static_cast<unsigned>(pending_text_.size()));
         pending_text_.clear();
       }
       pending_kind_ = kind;
@@ -515,11 +535,20 @@ class RecipeDetailCard : public tessera::Card {
       pending_text_ += printable(fragment);
       if (!(part["last"] | false)) continue;
       if (pending_kind_ == "i") add_item(0, pending_text_);
-      else if (pending_kind_ == "s") add_item(1, pending_text_);
+      else if (pending_kind_ == "s") {
+        add_item(1, pending_text_);
+        ++instruction_completed;
+      }
       pending_text_.clear();
       pending_kind_.clear();
       pending_index_ = 0;
     }
+    ESP_LOGI(TAG, "Recipe chunk parsed: chunk=%u ingredient_fragments=%u instruction_fragments=%u instruction_completed=%u instruction_items_total=%u pending_kind=%s pending_bytes=%u max_fragment_bytes=%u",
+             chunk_, static_cast<unsigned>(ingredient_fragments),
+             static_cast<unsigned>(instruction_fragments), static_cast<unsigned>(instruction_completed),
+             static_cast<unsigned>(columns_[1].items.size() - instructions_before),
+             pending_kind_.c_str(), static_cast<unsigned>(pending_text_.size()),
+             static_cast<unsigned>(max_fragment_bytes));
 
     // Compatibility with earlier bridge responses that exposed i0..i5 and s0..s2 instead of "parts".
     if (parts.isNull() || parts.size() == 0) {
@@ -529,14 +558,24 @@ class RecipeDetailCard : public tessera::Card {
         const char *line = r[key] | "";
         if (*line) add_item(0, printable(line));
       }
+      size_t legacy_instruction_count = 0;
       for (unsigned i = 0; i < 3; ++i) {
         char key[8];
         snprintf(key, sizeof(key), "s%u", i);
         const char *line = r[key] | "";
-        if (*line) add_item(1, printable(line));
+        if (*line) {
+          add_item(1, printable(line));
+          ++legacy_instruction_count;
+        }
       }
+      ESP_LOGI(TAG, "Legacy recipe fields: chunk=%u ingredients=%u instructions=%u",
+               chunk_, static_cast<unsigned>(columns_[0].items.size()),
+               static_cast<unsigned>(legacy_instruction_count));
     }
 
+    ESP_LOGI(TAG, "Recipe detail totals: chunk=%u ingredients=%u instructions=%u",
+             chunk_, static_cast<unsigned>(columns_[0].items.size()),
+             static_cast<unsigned>(columns_[1].items.size()));
     for (auto &col : columns_) measure(col);
 
     if (r["more"] | false) {
