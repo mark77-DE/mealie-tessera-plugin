@@ -478,12 +478,17 @@ class RecipeDetailCard : public tessera::Card {
   void answer(JsonObjectConst m) {
     if ((m["re"] | 0u) != plugin_->detail_request_id_) return;
     if (!(m["ok"] | false)) {
+      ESP_LOGE(TAG, "Recipe detail request failed: request=%u chunk=%u error=%s",
+               static_cast<unsigned>(plugin_->detail_request_id_), chunk_,
+               m["error"] | "unknown");
       ui::set_text(meta_, plugin_->text("detail_failed"));
       return;
     }
 
     JsonObjectConst r = m["result"].as<JsonObjectConst>();
     if (r.isNull()) {
+      ESP_LOGE(TAG, "Recipe detail response has no result object: request=%u chunk=%u",
+               static_cast<unsigned>(plugin_->detail_request_id_), chunk_);
       ui::set_text(meta_, plugin_->text("detail_failed"));
       return;
     }
@@ -905,6 +910,9 @@ bool MealieRecipeBrowser::load_recipe_chunk(size_t chunk) {
   request["data"]["slug"] = selected_recipe_id_;
   request["data"]["chunk"] = static_cast<unsigned>(chunk);
   detail_request_id_ = tessera::send(this, request.as<JsonObjectConst>());
+  ESP_LOGI(TAG, "Requested recipe detail: slug=%s chunk=%u request=%u",
+           selected_recipe_id_.c_str(), static_cast<unsigned>(chunk),
+           static_cast<unsigned>(detail_request_id_));
   return detail_request_id_ != 0;
 }
 
