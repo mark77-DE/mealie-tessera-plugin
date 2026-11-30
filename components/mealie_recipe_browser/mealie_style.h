@@ -15,7 +15,7 @@ namespace esphome::mealie_recipe_browser::style {
 // ---------------------------------------------------------------------------------------------------------------
 // Recipe list (the full-page tile)
 // ---------------------------------------------------------------------------------------------------------------
-constexpr tessera::Font LIST_TITLE_FONT = tessera::Font::TITLE;
+constexpr tessera::Font LIST_TITLE_FONT = tessera::Font::HEADLINE;
 constexpr theme::Role LIST_TITLE_COLOR = theme::INK;
 constexpr tessera::Font LIST_STATUS_FONT = tessera::Font::BODY;
 constexpr theme::Role LIST_STATUS_COLOR = theme::MUTED;
