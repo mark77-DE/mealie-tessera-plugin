@@ -1,34 +1,77 @@
 # Changelog
 
+## 0.5.18 - 2026-11-30
+- Refresh the recipe-browser tile title colour when Tessera switches between light and dark themes.
+
+## 0.5.17 - 2026-11-30
+- Increase the recipe-browser page title to the headline font so it remains clearly legible in dark mode.
+
+## 0.5.16 - 2026-11-29
+- Enlarge visible page-navigation buttons to 3x the original width and 25% taller; center the arrows and align hit testing with the visible button areas.
+- Log tap hits and misses in ingredient and instruction lists for touch diagnostics.
+
+## 0.5.8 - 2026-11-29
+- Reassemble full ingredient and instruction text from UTF-8-safe fragments within Tessera's 48-byte text-field limit.
+
+## 0.5.7 - 2026-11-29
+- Load every ingredient and instruction step in compact sequential chunks; preserve full item text.
+- Read Mealie's actual `ingredients` and `instructions` response fields.
+
+
+## 0.5.5 - 2026-11-29
+- Add detailed tile-relative tap coordinates, footer bounds, navigation hitboxes and recipe-card geometry to runtime logs.
+- Log explicit PREVIOUS, NEXT, FOOTER_MISS and RECIPE_MISS outcomes for touch diagnosis.
+
+## 0.5.4 - 2026-11-28
+- Correct the previous/next chevron directions.
+- Use Tessera's documented tile-relative tap coordinates directly for recipe and navigation hit testing, avoiding screen-coordinate offsets.
+- Add debug logging for valid, missed and matched recipe taps.
+
+## 0.5.3 - 2026-11-28
+- Replace unsupported arrow characters with clearly outlined square navigation buttons and vector-drawn chevrons.
+- Restrict page changes to the visible square touch targets.
+- Keep the total recipe count stable while another page loads; remove transient partial-load counters.
+
+## 0.5.2 - 2026-11-28
+- Display up to 20 recipes per Tessera page and fetch five Mealie pages per view.
+- Tighten recipe card metadata spacing and improve footer pagination arrows.
+- Document layout measurements and spacing in `docs/ui-layout.md` and `mealie_style.h`.
+
+## 0.5.1 - 2026-11-28
+- Add diagnostics for Home Assistant recipe-service requests and responses.
+- Keep partial recipe results visible while additional pages load.
+- Include hidden preview diagnostics in CI artifacts.
+
+
+## 0.5.0 - 2026-11-28
+- Replace direct Mealie HTTP access with native Home Assistant response services.
+- Remove the Mealie API token input, server URL and Tessera network permission.
+- Use the Home Assistant Mealie integration through the Mealie Tessera Bridge.
+- Add native command fixtures for the 24-recipe preview.
+
 ## 0.4.7 - 2026-11-27
-- Mealie-Verbindung auf den produktiven Server `luigi.mahlen.biz` umgestellt.
+- Prepare the direct-fetch implementation that is superseded by the native Home Assistant transport in 0.5.0.
 
 ## 0.4.6 - 2026-11-27
-- Fetch recipe summaries directly from the Mealie API in five-item pages, combining up to 24 results.
-- Store the Mealie API token as a Tessera secret instead of using the Home Assistant Mealie integration.
-- Load recipe details directly by slug and display the list in a three-column, eight-row full-screen grid.
+- Fetch recipe summaries in five-item pages, combining up to 24 results.
+- Add recipe detail loading by slug and a three-column, eight-row full-screen grid.
 
 ## 0.4.5 - 2026-11-27
-- Read the recipe list from Mealie's raw `get_recipes` response instead of unsupported array mappings.
-- Keep the mapped `get_recipe` response for recipe details.
+- Read the recipe list from Mealie's raw response instead of unsupported array mappings.
 
 ## 0.4.4 - 2026-11-26
 - Map Mealie recipe responses to compact fields to stay within the Tessera plugin response limit.
-- Limit the recipe browser to five results and read recipe IDs, names, total time and servings from the mapped response.
-- Keep the live Home Assistant preview response envelope intact and apply the manifest answer mapping.
 
 ## 0.4.3 - 2026-11-22
-- Enable all currently cataloged Tessera touch displays of 7 inches and larger, including hardware revisions and Waveshare, Guition, reTerminal, CrowPanel and Sunton models.
-- Add an automated preview build for every enabled large display.
-- Document board IDs, resolutions and catalog status.
+- Enable large Tessera touch displays and add automated preview builds.
 
 ## 0.4.2 - 2026-11-22
-- Correct the supported board to the 10.1-inch Guition JC8012P4A1 V3.
-- Add representative recipe search and detail responses for the official preview bench.
+- Correct the supported 10.1-inch Guition JC8012P4A1 V3 board.
+- Add representative recipe search and detail responses for the preview bench.
 
 ## 0.4.1 - 2026-11-19
 - Open a recipe from the results and view its ingredients and preparation steps.
-- The recipe detail view shows the total time and servings.
+- Show total time and servings in the recipe detail view.
 
 ## 0.4.0 - 2026-11-18
 - First installable plugin skeleton and recipe search.

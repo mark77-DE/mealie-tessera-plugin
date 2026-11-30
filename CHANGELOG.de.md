@@ -1,17 +1,66 @@
 # Changelog
 
+## 0.5.18 - 2026-11-30
+- Textfarbe des Rezeptbrowser-Tiles beim Wechsel zwischen hellem und dunklem Theme aktualisieren.
+
+## 0.5.17 - 2026-11-30
+- Titel der Rezeptübersicht auf die größere Überschriften-Schrift umstellen, damit er auch im dunklen Modus gut lesbar bleibt.
+
+## 0.5.16 - 2026-11-29
+- Sichtbare Seiten-Navigationstasten 3x breiter und 25 % höher darstellen; Pfeile mittig ausrichten und Touchprüfung an die tatsächlichen Tastenflächen koppeln.
+- Touch-Treffer und Fehltreffer in Zutaten- und Zubereitungslisten zur Diagnose protokollieren.
+
+## 0.5.8 - 2026-11-29
+- Vollständige Zutaten- und Schritttexte aus UTF-8-sicheren Fragmenten zusammensetzen, um Tesseras 48-Byte-Grenze je Textfeld einzuhalten.
+
+## 0.5.7 - 2026-11-29
+- Alle Zutaten und Zubereitungsschritte in kompakten, aufeinanderfolgenden Datenpaketen laden; vollständige Eintragstexte beibehalten.
+- Die tatsächlichen Mealie-Antwortfelder `ingredients` und `instructions` auslesen.
+
+
+## 0.5.5 - 2026-11-29
+- Detaillierte Tile-relative Touchkoordinaten, Footer-Grenzen, Navigations-Trefferflächen und Rezeptkarten-Geometrie im Laufzeitprotokoll ausgeben.
+- Eindeutige Ergebnisse PREVIOUS, NEXT, FOOTER_MISS und RECIPE_MISS protokollieren.
+
+## 0.5.4 - 2026-11-28
+- Richtung der Zurück-/Weiter-Pfeile korrigiert.
+- Für die Trefferprüfung die von Tessera dokumentierten Tile-relativen Touchkoordinaten direkt verwenden, ohne Bildschirmkoordinaten-Offset.
+- Debug-Protokollierung für erkannte und nicht zugeordnete Rezeptberührungen ergänzt.
+
+## 0.5.3 - 2026-11-28
+- Nicht unterstützte Pfeilzeichen durch klar erkennbare quadratische Navigationstasten mit gezeichneten Pfeilen ersetzen.
+- Seitenwechsel nur noch innerhalb der sichtbaren quadratischen Touchflächen auslösen.
+- Gesamtzahl der Rezepte beim Laden einer anderen Seite beibehalten; temporäre Ladezähler entfernen.
+
+## 0.5.0 - 2026-11-28
+- Direkten Mealie-HTTP-Zugriff durch native Home-Assistant-Response-Services ersetzt.
+- Mealie-API-Token, Serveradresse und Tessera-Netzwerkberechtigung entfernt.
+- Bestehende Mealie-Integration in Home Assistant über die Mealie Tessera Bridge verwenden.
+- Native HA-Command-Fixtures für die 24-Rezepte-Vorschau ergänzt.
+
+## 0.4.7 - 2026-11-27
+- Vorbereitende direkte Fetch-Variante; wird in 0.5.0 durch den nativen Home-Assistant-Datenweg ersetzt.
+
+## 0.4.6 - 2026-11-27
+- Rezeptzusammenfassungen in Fünferpaketen laden und bis zu 24 Treffer kombinieren.
+- Rezeptdetails per Slug laden und dreispaltiges Vollbildraster ergänzen.
+
+## 0.4.5 - 2026-11-27
+- Rezeptliste direkt aus der Mealie-Antwort lesen.
+
+## 0.4.4 - 2026-11-26
+- Kompakte Rezeptfelder zur Einhaltung der Tessera-Antwortgrenze verwenden.
+
 ## 0.4.3 - 2026-11-22
-- Alle derzeit im Tessera-Katalog geführten Touchdisplays ab 7 Zoll freigeschaltet, einschließlich Hardware-Revisionen sowie Modellen von Waveshare, Guition, reTerminal, CrowPanel und Sunton.
-- Automatisierten Preview-Build für alle freigeschalteten großen Displays ergänzt.
-- Board-IDs, Auflösungen und Katalogstatus dokumentiert.
+- Große Tessera-Touchdisplays freischalten und automatisierte Preview-Builds ergänzen.
 
 ## 0.4.2 - 2026-11-22
-- Die Board-Kompatibilität auf das 10,1-Zoll-Guition JC8012P4A1 V3 korrigiert.
-- Repräsentative Such- und Rezeptdetaildaten für die offizielle Preview-Bench ergänzt.
+- Unterstütztes 10,1-Zoll-Guition JC8012P4A1 V3 korrigieren.
+- Beispieldaten für Rezeptsuche und Rezeptdetails ergänzen.
 
 ## 0.4.1 - 2026-11-19
-- Rezepte lassen sich aus der Trefferliste öffnen; Zutaten und Zubereitung werden angezeigt.
-- Die Rezeptdetailansicht zeigt Gesamtzeit und Portionen.
+- Rezepte aus der Trefferliste öffnen und Zutaten sowie Zubereitung anzeigen.
+- Gesamtzeit und Portionen in der Detailansicht anzeigen.
 
 ## 0.4.0 - 2026-11-18
 - Erstes installierbares Plugin-Grundgerüst mit Rezeptsuche.
