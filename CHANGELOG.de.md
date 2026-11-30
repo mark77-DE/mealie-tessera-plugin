@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.22 - 2026-11-30
+- Fragment-Indizes innerhalb jedes ursprünglichen Mealie-Zubereitungsschritts beibehalten, damit Tessera den vollständigen Text korrekt zusammensetzen kann.
+
 ## 0.5.20 - 2026-11-30
 - Beide Navigationspfeile um einen Pixel nach oben verschieben, damit sie optisch besser zentriert sind.
 
