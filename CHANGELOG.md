@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.21 - 2026-11-30
+- Add long sample recipe in previey.yaml
+
 ## 0.5.20 - 2026-11-30
 - Raise both navigation chevrons by one pixel for improved visual centering.
 
