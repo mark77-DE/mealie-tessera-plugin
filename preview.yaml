@@ -13,7 +13,7 @@ commands:
     total_pages: 12
     per_page: 4
     items:
-      - { id: fladenbrot, name: "Fladenbrot", seconds: 3600, servings: 2 }
+      - { id: bl-tterteig-pie-mit-hackfleisch-spinatf-llung, name: "Blätterteig-Pie mit Hackfleisch-Spinat-Füllung", seconds: 0, servings: 0 }
       - { id: cremige-knoblauch-pasta, name: "Cremige Knoblauch-Pasta", seconds: 1500, servings: 2 }
       - { id: ofengemuese-mit-kraeutern, name: "Ofengemüse mit Kräutern", seconds: 2700, servings: 3 }
       - { id: mediterraner-nudelsalat, name: "Mediterraner Nudelsalat mit Tomaten und Rucola", seconds: 1200, servings: 4 }
@@ -45,27 +45,46 @@ commands:
       - { id: suppen, name: "Suppen" }
 
   "call_service:mealie_tessera_bridge.get_recipe":
-    # One complete sample response: the card lays out both columns over multiple pages.
-    time: 3600
-    serv: 2
+    # Real ingredient list and preparation supplied for the extensive paging test.
+    # Duration and servings were not included in the supplied recipe text.
+    time: 0
+    serv: 0
     more: false
     parts:
-      - { kind: i, index: 0, text: "500 Gramm Mehl", last: true }
-      - { kind: i, index: 1, text: "300 Milliliter lauwarmes Wasser", last: true }
-      - { kind: i, index: 2, text: "1 Teelöffel Salz", last: true }
-      - { kind: i, index: 3, text: "1/2 Würfel frische Hefe", last: true }
-      - { kind: i, index: 4, text: "1 Teelöffel Zucker", last: true }
-      - { kind: i, index: 5, text: "2 Esslöffel Olivenöl", last: true }
-      - { kind: i, index: 6, text: "1 Esslöffel Sesamkörner", last: true }
-      - { kind: i, index: 7, text: "1 Esslöffel Schwarzkümmel", last: true }
-      - { kind: s, index: 0, text: "Mehl und Salz in einer großen Schüssel vermischen.", last: true }
-      - { kind: s, index: 1, text: "Hefe und Zucker im lauwarmen Wasser auflösen und einige Minuten stehen lassen.", last: true }
-      - { kind: s, index: 2, text: "Hefewasser und Olivenöl zum Mehl geben.", last: true }
-      - { kind: s, index: 3, text: "Alles zu einem glatten, elastischen Teig verkneten.", last: true }
-      - { kind: s, index: 4, text: "Den Teig abgedeckt an einem warmen Ort etwa 40 Minuten gehen lassen.", last: true }
-      - { kind: s, index: 5, text: "Den Teig auf eine bemehlte Arbeitsfläche geben und in Portionen teilen.", last: true }
-      - { kind: s, index: 6, text: "Die Teigstücke zu flachen Fladen ausrollen oder mit den Händen formen.", last: true }
-      - { kind: s, index: 7, text: "Die Oberfläche leicht mit Wasser bestreichen.", last: true }
-      - { kind: s, index: 8, text: "Sesam und Schwarzkümmel gleichmäßig darüberstreuen.", last: true }
-      - { kind: s, index: 9, text: "Im vorgeheizten Ofen bei hoher Temperatur goldbraun backen.", last: true }
-      - { kind: s, index: 10, text: "Kurz auf einem Gitter abkühlen lassen und möglichst frisch servieren.", last: true }
+      - { kind: i, index: 0, text: "10 Blätter Blätterteig", last: true }
+      - { kind: i, index: 1, text: "500 Gramm Hackfleisch", last: true }
+      - { kind: i, index: 2, text: "250 Gramm Champignons", last: true }
+      - { kind: i, index: 3, text: "1 Schalotte", last: true }
+      - { kind: i, index: 4, text: "3 Esslöffel Tomatenmark", last: true }
+      - { kind: i, index: 5, text: "5 Esslöffel Parmesan, gerieben", last: true }
+      - { kind: i, index: 6, text: "Salz", last: true }
+      - { kind: i, index: 7, text: "Pfeffer", last: true }
+      - { kind: i, index: 8, text: "Muskat", last: true }
+      - { kind: i, index: 9, text: "1 Teelöffel Basilikum", last: true }
+      - { kind: i, index: 10, text: "Sambal Olek oder rote Peperoni", last: true }
+      - { kind: i, index: 11, text: "500 Gramm Spinat TK", last: true }
+      - { kind: i, index: 12, text: "150 Gramm Mozzarella, kleingehackt", last: true }
+      - { kind: i, index: 13, text: "1 Esslöffel Butter", last: true }
+      - { kind: i, index: 14, text: "Mehl", last: true }
+      - { kind: i, index: 15, text: "5 Esslöffel Sahne", last: true }
+      - { kind: i, index: 16, text: "3 Esslöffel Parmesan, gerieben", last: true }
+      - { kind: i, index: 17, text: "50 Gramm Pinienkerne", last: true }
+      - { kind: i, index: 18, text: "Pfeffer", last: true }
+      - { kind: i, index: 19, text: "Salz", last: true }
+      - { kind: i, index: 20, text: "Muskat", last: true }
+      - { kind: i, index: 21, text: "1 Teelöffel Majoran", last: true }
+      - { kind: i, index: 22, text: "1 Ei", last: true }
+      - { kind: i, index: 23, text: "1 Eigelb", last: true }
+      - { kind: i, index: 24, text: "2 Esslöffel Sahne", last: true }
+      - { kind: s, index: 0, text: "Hackfüllung: Champignons blättrig schneiden und kräftig anbraten.", last: true }
+      - { kind: s, index: 1, text: "Hackfleisch etwas würzen, dazugeben und braten. Schalotte klein hacken und mitbraten.", last: true }
+      - { kind: s, index: 2, text: "Abgekühlt mit den übrigen Zutaten mischen und kräftig würzen.", last: true }
+      - { kind: s, index: 3, text: "Spinatfüllung: Spinat auftauen und durch ein Sieb trocken drücken.", last: true }
+      - { kind: s, index: 4, text: "In der Butter kurz anschwitzen, mit Mehl vermischen, anschwitzen und mit Sahne abbinden.", last: true }
+      - { kind: s, index: 5, text: "Abgekühlt mit den übrigen Zutaten mischen und würzen.", last: true }
+      - { kind: s, index: 6, text: "Eine Tarte-Form kalt ausspülen und mit 4 angetauten Blätterteigblättern (etwas ausrollen) belegen, am Rand hochbiegen.", last: true }
+      - { kind: s, index: 7, text: "Erst die Hackfleischfüllung darauf verteilen, darüber dann die Spinatfüllung.", last: true }
+      - { kind: s, index: 8, text: "Ränder mit Eigelb-Sahnemischung bestreichen und mit 4 Blätterteigblättern belegen.", last: true }
+      - { kind: s, index: 9, text: "Aus den restlichen Platten Verzierungen schneiden. Alles mit der Eigelb-Sahnemischung einpinseln.", last: true }
+      - { kind: s, index: 10, text: "In der Mitte einen 2-Euro-großen Kamin ausstechen und aufbewahren.", last: true }
+      - { kind: s, index: 11, text: "Bei 200° Umluft zunächst 30 Min. backen. Dann mit dem ausgestochenen Teil den Kamin schließen und weitere 15 Min. bei 150° backen.", last: true }
