@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.22 - 2026-11-30
+- Add runtime diagnostics for recipe-detail chunks, fragment sizes, completed instruction steps and final ingredient/instruction counts.
 - Keep preparation-fragment indexes stable within each original Mealie step so Tessera can reassemble the complete instructions.
 
 ## 0.5.21 - 2026-11-30
