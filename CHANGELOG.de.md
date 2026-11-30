@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.17 - 2026-11-30
+- Titel der Rezeptübersicht auf die größere Überschriften-Schrift umstellen, damit er auch im dunklen Modus gut lesbar bleibt.
+
 ## 0.5.16 - 2026-11-29
 - Sichtbare Seiten-Navigationstasten 3x breiter und 25 % höher darstellen; Pfeile mittig ausrichten und Touchprüfung an die tatsächlichen Tastenflächen koppeln.
 - Touch-Treffer und Fehltreffer in Zutaten- und Zubereitungslisten zur Diagnose protokollieren.
