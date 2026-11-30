@@ -13,7 +13,7 @@ commands:
     total_pages: 12
     per_page: 4
     items:
-      - { id: pasta-mit-tomatensauce, name: "Pasta mit Tomatensauce", seconds: 1800, servings: 4 }
+      - { id: fladenbrot, name: "Fladenbrot", seconds: 3600, servings: 2 }
       - { id: cremige-knoblauch-pasta, name: "Cremige Knoblauch-Pasta", seconds: 1500, servings: 2 }
       - { id: ofengemuese-mit-kraeutern, name: "Ofengemüse mit Kräutern", seconds: 2700, servings: 3 }
       - { id: mediterraner-nudelsalat, name: "Mediterraner Nudelsalat mit Tomaten und Rucola", seconds: 1200, servings: 4 }
@@ -45,16 +45,27 @@ commands:
       - { id: suppen, name: "Suppen" }
 
   "call_service:mealie_tessera_bridge.get_recipe":
-    time: 1800
-    serv: 4
+    # One complete sample response: the card lays out both columns over multiple pages.
+    time: 3600
+    serv: 2
+    more: false
     parts:
-      - { kind: i, index: 0, text: "400 g Spaghetti", last: true }
-      - { kind: i, index: 1, text: "1 Dose gehackte Tomaten", last: true }
-      - { kind: i, index: 2, text: "1 Zwiebel", last: true }
-      - { kind: i, index: 3, text: "2 Knoblauchzehen", last: true }
-      - { kind: i, index: 4, text: "2 EL Olivenöl", last: true }
-      - { kind: i, index: 5, text: "Salz und Pfeffer", last: true }
-      - { kind: s, index: 0, text: "Zwiebel und Knoblauch fein würfeln.", last: true }
-      - { kind: s, index: 1, text: "Olivenöl erhitzen und Zwiebel sowie", last: false }
-      - { kind: s, index: 1, text: " Knoblauch glasig dünsten.", last: true }
-      - { kind: s, index: 2, text: "Tomaten hinzufügen und 15 Minuten köcheln lassen.", last: true }
+      - { kind: i, index: 0, text: "500 Gramm Mehl", last: true }
+      - { kind: i, index: 1, text: "300 Milliliter lauwarmes Wasser", last: true }
+      - { kind: i, index: 2, text: "1 Teelöffel Salz", last: true }
+      - { kind: i, index: 3, text: "1/2 Würfel frische Hefe", last: true }
+      - { kind: i, index: 4, text: "1 Teelöffel Zucker", last: true }
+      - { kind: i, index: 5, text: "2 Esslöffel Olivenöl", last: true }
+      - { kind: i, index: 6, text: "1 Esslöffel Sesamkörner", last: true }
+      - { kind: i, index: 7, text: "1 Esslöffel Schwarzkümmel", last: true }
+      - { kind: s, index: 0, text: "Mehl und Salz in einer großen Schüssel vermischen.", last: true }
+      - { kind: s, index: 1, text: "Hefe und Zucker im lauwarmen Wasser auflösen und einige Minuten stehen lassen.", last: true }
+      - { kind: s, index: 2, text: "Hefewasser und Olivenöl zum Mehl geben.", last: true }
+      - { kind: s, index: 3, text: "Alles zu einem glatten, elastischen Teig verkneten.", last: true }
+      - { kind: s, index: 4, text: "Den Teig abgedeckt an einem warmen Ort etwa 40 Minuten gehen lassen.", last: true }
+      - { kind: s, index: 5, text: "Den Teig auf eine bemehlte Arbeitsfläche geben und in Portionen teilen.", last: true }
+      - { kind: s, index: 6, text: "Die Teigstücke zu flachen Fladen ausrollen oder mit den Händen formen.", last: true }
+      - { kind: s, index: 7, text: "Die Oberfläche leicht mit Wasser bestreichen.", last: true }
+      - { kind: s, index: 8, text: "Sesam und Schwarzkümmel gleichmäßig darüberstreuen.", last: true }
+      - { kind: s, index: 9, text: "Im vorgeheizten Ofen bei hoher Temperatur goldbraun backen.", last: true }
+      - { kind: s, index: 10, text: "Kurz auf einem Gitter abkühlen lassen und möglichst frisch servieren.", last: true }
