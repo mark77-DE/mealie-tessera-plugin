@@ -362,8 +362,8 @@ class RecipeBrowserCard : public tessera::Card {
   lv_obj_t *next_icon_ = nullptr;
   int previous_x_ = 0;
   int next_x_ = 0;
-  lv_point_precise_t previous_points_[3] = {{31, 18}, {21, 28}, {31, 38}};
-  lv_point_precise_t next_points_[3] = {{21, 18}, {31, 28}, {21, 38}};
+  lv_point_precise_t previous_points_[3] = {{31, 17}, {21, 27}, {31, 37}};
+  lv_point_precise_t next_points_[3] = {{21, 17}, {31, 27}, {21, 37}};
   lv_obj_t *list_ = nullptr;
   lv_obj_t *content_ = nullptr;
   lv_obj_t *parent_ = nullptr;
