@@ -76,15 +76,28 @@ commands:
       - { kind: i, index: 22, text: "1 Ei", last: true }
       - { kind: i, index: 23, text: "1 Eigelb", last: true }
       - { kind: i, index: 24, text: "2 Esslöffel Sahne", last: true }
-      - { kind: s, index: 0, text: "Hackfüllung: Champignons blättrig schneiden und kräftig anbraten.", last: true }
-      - { kind: s, index: 1, text: "Hackfleisch etwas würzen, dazugeben und braten. Schalotte klein hacken und mitbraten.", last: true }
-      - { kind: s, index: 2, text: "Abgekühlt mit den übrigen Zutaten mischen und kräftig würzen.", last: true }
-      - { kind: s, index: 3, text: "Spinatfüllung: Spinat auftauen und durch ein Sieb trocken drücken.", last: true }
-      - { kind: s, index: 4, text: "In der Butter kurz anschwitzen, mit Mehl vermischen, anschwitzen und mit Sahne abbinden.", last: true }
-      - { kind: s, index: 5, text: "Abgekühlt mit den übrigen Zutaten mischen und würzen.", last: true }
-      - { kind: s, index: 6, text: "Eine Tarte-Form kalt ausspülen und mit 4 angetauten Blätterteigblättern (etwas ausrollen) belegen, am Rand hochbiegen.", last: true }
-      - { kind: s, index: 7, text: "Erst die Hackfleischfüllung darauf verteilen, darüber dann die Spinatfüllung.", last: true }
-      - { kind: s, index: 8, text: "Ränder mit Eigelb-Sahnemischung bestreichen und mit 4 Blätterteigblättern belegen.", last: true }
-      - { kind: s, index: 9, text: "Aus den restlichen Platten Verzierungen schneiden. Alles mit der Eigelb-Sahnemischung einpinseln.", last: true }
-      - { kind: s, index: 10, text: "In der Mitte einen 2-Euro-großen Kamin ausstechen und aufbewahren.", last: true }
-      - { kind: s, index: 11, text: "Bei 200° Umluft zunächst 30 Min. backen. Dann mit dem ausgestochenen Teil den Kamin schließen und weitere 15 Min. bei 150° backen.", last: true }
+      - { kind: s, index: 0, text: "Hackfüllung Champignons blättrig schneiden und", last: false }
+      - { kind: s, index: 1, text: "anbraten (nicht nur andünsten, sondern", last: false }
+      - { kind: s, index: 2, text: "anbraten). Hackfleisch etwas würzen, dazugeben", last: false }
+      - { kind: s, index: 3, text: "und braten, Schalotte klein hacken und", last: false }
+      - { kind: s, index: 4, text: "mitbraten. Abgekühlt mit den übrigen Zutaten", last: false }
+      - { kind: s, index: 5, text: "mischen und kräftig würzen.", last: true }
+      - { kind: s, index: 6, text: "Spinatfüllung Spinat auftauen und durch ein Sieb", last: false }
+      - { kind: s, index: 7, text: "trocken drücken. In der Butter kurz anschwitzen,", last: false }
+      - { kind: s, index: 8, text: "mit Mehl vermischen, anschwitzen und mit Sahne", last: false }
+      - { kind: s, index: 9, text: "abbinden. Abgekühlt mit den übrigen Zutaten", last: false }
+      - { kind: s, index: 10, text: "mischen und würzen.", last: true }
+      - { kind: s, index: 11, text: "Schritt 3: Eine Tarte-Form kalt ausspülen und", last: false }
+      - { kind: s, index: 12, text: "mit 4 angetauten Blätterteigblättern (etwas", last: false }
+      - { kind: s, index: 13, text: "ausrollen) belegen, am Rand hochbiegen. Erst die", last: false }
+      - { kind: s, index: 14, text: "Hackfleischfüllung darauf verteilen, darüber", last: false }
+      - { kind: s, index: 15, text: "dann die Spinatfüllung. Ränder mit", last: false }
+      - { kind: s, index: 16, text: "Eigelb-Sahnemischung bestreichen und mit 4", last: false }
+      - { kind: s, index: 17, text: "Blätterteigblättern belegen. Aus den restlichen", last: false }
+      - { kind: s, index: 18, text: "Platten Verzierungen schneiden. Alles mit der", last: false }
+      - { kind: s, index: 19, text: "Eigelb-Sahnemischung einpinseln. In der Mitte", last: false }
+      - { kind: s, index: 20, text: "einen 2-Euro-großen Kamin ausstechen und", last: false }
+      - { kind: s, index: 21, text: "aufbewahren. Bei 200° Umluft zunächst 30 Min.", last: false }
+      - { kind: s, index: 22, text: "backen. Dann mit dem ausgestochenen Teil den", last: false }
+      - { kind: s, index: 23, text: "Kamin schließen und weitere 15 Min. bei 150°", last: false }
+      - { kind: s, index: 24, text: "backen.", last: true }
