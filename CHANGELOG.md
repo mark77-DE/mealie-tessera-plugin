@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.17 - 2026-11-30
+- Increase the recipe-browser page title to the headline font so it remains clearly legible in dark mode.
+
 ## 0.5.16 - 2026-11-29
 - Enlarge visible page-navigation buttons to 3x the original width and 25% taller; center the arrows and align hit testing with the visible button areas.
 - Log tap hits and misses in ingredient and instruction lists for touch diagnostics.
