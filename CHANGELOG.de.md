@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.18 - 2026-11-30
+- Textfarbe des Rezeptbrowser-Tiles beim Wechsel zwischen hellem und dunklem Theme aktualisieren.
+
 ## 0.5.17 - 2026-11-30
 - Titel der Rezeptübersicht auf die größere Überschriften-Schrift umstellen, damit er auch im dunklen Modus gut lesbar bleibt.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.18 - 2026-11-30
+- Refresh the recipe-browser tile title colour when Tessera switches between light and dark themes.
+
 ## 0.5.17 - 2026-11-30
 - Increase the recipe-browser page title to the headline font so it remains clearly legible in dark mode.
 

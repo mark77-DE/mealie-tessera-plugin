@@ -42,11 +42,15 @@ class RecipeBrowserTile : public tessera::Tile {
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
     const int title_h = ui::line_height(st::LIST_TITLE_FONT);
-    lv_obj_t *title = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
-    ui::set_text(title, plugin_->text("screen_title"));
-    lv_obj_set_pos(title, 0, (c.height - title_h) / 2);
-    lv_obj_set_size(title, c.width, title_h);
-    lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+    title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
+    ui::set_text(title_, plugin_->text("screen_title"));
+    lv_obj_set_pos(title_, 0, (c.height - title_h) / 2);
+    lv_obj_set_size(title_, c.width, title_h);
+    lv_obj_set_style_text_align(title_, LV_TEXT_ALIGN_CENTER, 0);
+  }
+
+  void on_theme() override {
+    ui::set_color(title_, st::LIST_TITLE_COLOR);
   }
 
   void on_tap() override {
@@ -55,6 +59,7 @@ class RecipeBrowserTile : public tessera::Tile {
 
  private:
   MealieRecipeBrowser *plugin_;
+  lv_obj_t *title_ = nullptr;
   int tile_ = -1;
 };
 
