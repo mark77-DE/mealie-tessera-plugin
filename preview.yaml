@@ -76,28 +76,31 @@ commands:
       - { kind: i, index: 22, text: "1 Ei", last: true }
       - { kind: i, index: 23, text: "1 Eigelb", last: true }
       - { kind: i, index: 24, text: "2 Esslöffel Sahne", last: true }
-      - { kind: s, index: 0, text: "Hackfüllung Champignons blättrig schneiden und", last: false }
-      - { kind: s, index: 1, text: "anbraten (nicht nur andünsten, sondern", last: false }
-      - { kind: s, index: 2, text: "anbraten). Hackfleisch etwas würzen, dazugeben", last: false }
-      - { kind: s, index: 3, text: "und braten, Schalotte klein hacken und", last: false }
-      - { kind: s, index: 4, text: "mitbraten. Abgekühlt mit den übrigen Zutaten", last: false }
-      - { kind: s, index: 5, text: "mischen und kräftig würzen.", last: true }
-      - { kind: s, index: 6, text: "Spinatfüllung Spinat auftauen und durch ein Sieb", last: false }
-      - { kind: s, index: 7, text: "trocken drücken. In der Butter kurz anschwitzen,", last: false }
-      - { kind: s, index: 8, text: "mit Mehl vermischen, anschwitzen und mit Sahne", last: false }
-      - { kind: s, index: 9, text: "abbinden. Abgekühlt mit den übrigen Zutaten", last: false }
-      - { kind: s, index: 10, text: "mischen und würzen.", last: true }
-      - { kind: s, index: 11, text: "Schritt 3: Eine Tarte-Form kalt ausspülen und", last: false }
-      - { kind: s, index: 12, text: "mit 4 angetauten Blätterteigblättern (etwas", last: false }
-      - { kind: s, index: 13, text: "ausrollen) belegen, am Rand hochbiegen. Erst die", last: false }
-      - { kind: s, index: 14, text: "Hackfleischfüllung darauf verteilen, darüber", last: false }
-      - { kind: s, index: 15, text: "dann die Spinatfüllung. Ränder mit", last: false }
-      - { kind: s, index: 16, text: "Eigelb-Sahnemischung bestreichen und mit 4", last: false }
-      - { kind: s, index: 17, text: "Blätterteigblättern belegen. Aus den restlichen", last: false }
-      - { kind: s, index: 18, text: "Platten Verzierungen schneiden. Alles mit der", last: false }
-      - { kind: s, index: 19, text: "Eigelb-Sahnemischung einpinseln. In der Mitte", last: false }
-      - { kind: s, index: 20, text: "einen 2-Euro-großen Kamin ausstechen und", last: false }
-      - { kind: s, index: 21, text: "aufbewahren. Bei 200° Umluft zunächst 30 Min.", last: false }
-      - { kind: s, index: 22, text: "backen. Dann mit dem ausgestochenen Teil den", last: false }
-      - { kind: s, index: 23, text: "Kamin schließen und weitere 15 Min. bei 150°", last: false }
-      - { kind: s, index: 24, text: "backen.", last: true }
+      - { kind: s, index: 0, text: "Hackfüllung", last: false }
+      - { kind: s, index: 1, text: "Champignons blättrig schneiden und anbraten", last: false }
+      - { kind: s, index: 2, text: "(nicht nur andünsten, sondern anbraten).", last: false }
+      - { kind: s, index: 3, text: "Hackfleisch etwas würzen, dazugeben und braten,", last: false }
+      - { kind: s, index: 4, text: "Schalotte klein hacken und mitbraten. Abgekühlt", last: false }
+      - { kind: s, index: 5, text: "mit den übrigen Zutaten mischen und kräftig", last: false }
+      - { kind: s, index: 6, text: "würzen.", last: true }
+      - { kind: s, index: 7, text: "Spinatfüllung", last: false }
+      - { kind: s, index: 8, text: "Spinat auftauen und durch ein Sieb trocken", last: false }
+      - { kind: s, index: 9, text: "drücken. In der Butter kurz anschwitzen, mit", last: false }
+      - { kind: s, index: 10, text: "Mehl vermischen, anschwitzen und mit Sahne", last: false }
+      - { kind: s, index: 11, text: "abbinden. Abgekühlt mit den übrigen Zutaten", last: false }
+      - { kind: s, index: 12, text: "mischen und würzen.", last: true }
+      - { kind: s, index: 13, text: "Schritt 3:", last: false }
+      - { kind: s, index: 14, text: "Eine Tarte-Form kalt ausspülen und mit 4", last: false }
+      - { kind: s, index: 15, text: "angetauten Blätterteigblättern (etwas ausrollen)", last: false }
+      - { kind: s, index: 16, text: "belegen, am Rand hochbiegen. Erst die", last: false }
+      - { kind: s, index: 17, text: "Hackfleischfüllung darauf verteilen, darüber", last: false }
+      - { kind: s, index: 18, text: "dann die Spinatfüllung. Ränder mit", last: false }
+      - { kind: s, index: 19, text: "Eigelb-Sahnemischung bestreichen und mit 4", last: false }
+      - { kind: s, index: 20, text: "Blätterteigblättern belegen. Aus den restlichen", last: false }
+      - { kind: s, index: 21, text: "Platten Verzierungen schneiden. Alles mit der", last: false }
+      - { kind: s, index: 22, text: "Eigelb-Sahnemischung einpinseln. In der Mitte", last: false }
+      - { kind: s, index: 23, text: "einen 2-Euro-großen Kamin ausstechen und", last: false }
+      - { kind: s, index: 24, text: "aufbewahren. Bei 200° Umluft zunächst 30 Min.", last: false }
+      - { kind: s, index: 25, text: "backen. Dann mit dem ausgestochenen Teil den", last: false }
+      - { kind: s, index: 26, text: "Kamin schließen und weitere 15 Min. bei 150°", last: false }
+      - { kind: s, index: 27, text: "backen.", last: true }
