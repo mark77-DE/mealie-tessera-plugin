@@ -456,6 +456,12 @@ class RecipeDetailCard : public tessera::Card {
         lv_obj_set_size(row.label, text_w, LV_SIZE_CONTENT);
         lv_label_set_long_mode(row.label, LV_LABEL_LONG_WRAP);
         lv_obj_add_flag(row.label, LV_OBJ_FLAG_HIDDEN);
+
+        row.section_label = ui::label(parent_, tessera::Font::TITLE, st::DETAIL_TEXT_COLOR);
+        lv_obj_set_pos(row.section_label, col.x, rows_top);
+        lv_obj_set_size(row.section_label, col.width, LV_SIZE_CONTENT);
+        lv_label_set_long_mode(row.section_label, LV_LABEL_LONG_WRAP);
+        lv_obj_add_flag(row.section_label, LV_OBJ_FLAG_HIDDEN);
       }
 
       // Pager of the column: previous, "1/2", next (only shown when the column has more than one page)
@@ -540,6 +546,7 @@ class RecipeDetailCard : public tessera::Card {
       pending_text_ += printable(fragment);
       if (!(part["last"] | false)) continue;
       if (pending_kind_ == "i") add_item(0, pending_text_);
+      else if (pending_kind_ == "g") add_item(0, pending_text_, true);
       else if (pending_kind_ == "s") {
         add_item(1, pending_text_);
         ++instruction_completed;
@@ -635,6 +642,7 @@ class RecipeDetailCard : public tessera::Card {
         ESP_LOGI(TAG, "Detail tap: column=%s item=%u point=(%d,%d) hit=[%d..%d,%d..%d]",
                  k == 0 ? "ingredients" : "instructions", static_cast<unsigned>(i),
                  p.x, p.y, col.x, col.x + col.width, hit_y, hit_y + hit_h);
+        if (col.items[i].section) return;
         toggle(k, i);
         return;
       }
@@ -646,16 +654,21 @@ class RecipeDetailCard : public tessera::Card {
   }
 
  private:
+  struct DetailItem {
+    std::string text;
+    bool section = false;
+  };
   struct Row {
     lv_obj_t *box = nullptr;
     lv_obj_t *mark = nullptr;
     lv_obj_t *label = nullptr;
+    lv_obj_t *section_label = nullptr;
   };
   struct Column {
     lv_obj_t *title = nullptr;
     lv_obj_t *prev = nullptr, *prev_icon = nullptr, *next = nullptr, *next_icon = nullptr, *page_label = nullptr;
     int x = 0, width = 0, top = 0, area_h = 0, pager_y = 0, prev_x = 0, next_x = 0;
-    std::vector<std::string> items;
+    std::vector<DetailItem> items;
     std::vector<int> heights;   // measured height of each item
     std::vector<int> ys;        // top of each item on the card (items of the shown page)
     std::vector<size_t> starts; // first item of each page
@@ -709,6 +722,12 @@ class RecipeDetailCard : public tessera::Card {
   // Colours, tick and strike-through of one row, from its ticked state.
   void style_row(int k, size_t i) {
     Row &row = columns_[k].rows[i];
+    if (columns_[k].items[i].section) {
+      set_hidden(row.box, true);
+      set_hidden(row.mark, true);
+      ui::set_color(row.section_label, st::DETAIL_TEXT_COLOR);
+      return;
+    }
     const bool done = is_done(k, i);
     lv_obj_set_style_bg_color(row.box, ui::color(st::CHECK_FILL_COLOR), 0);
     lv_obj_set_style_bg_opa(row.box, done ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
@@ -726,11 +745,13 @@ class RecipeDetailCard : public tessera::Card {
     style_row(k, i);
   }
 
-  void add_item(int k, const std::string &text) {
+  void add_item(int k, const std::string &text, bool section = false) {
     Column &col = columns_[k];
-    if (text.empty() || col.items.size() >= col.rows.size()) return;  // the pool is full: the rest is left out
-    if (k == 1) col.items.push_back(std::to_string(col.items.size() + 1) + ". " + text);
-    else col.items.push_back(text);
+    if (text.empty() || col.items.size() >= col.rows.size()) return;
+    DetailItem item;
+    item.section = section;
+    item.text = (k == 1) ? std::to_string(col.items.size() + 1) + ". " + text : text;
+    col.items.push_back(std::move(item));
   }
 
   // Fills the rows with the items, measures their heights (the labels wrap) and builds the pages.
@@ -741,11 +762,14 @@ class RecipeDetailCard : public tessera::Card {
     const int lead = std::max(line, check_px_);
     col.heights.assign(n, 0);
     for (size_t i = 0; i < n; ++i) {
-      ui::set_text(col.rows[i].label, col.items[i]);
-      set_hidden(col.rows[i].label, false);  // a hidden label may not be measured; place() hides it again
-      lv_obj_update_layout(col.rows[i].label);
-      const int text_h = lv_obj_get_height(col.rows[i].label);
-      col.heights[i] = std::max(lead, (lead - line) / 2 + text_h);
+      Row &row = col.rows[i];
+      lv_obj_t *active_label = col.items[i].section ? row.section_label : row.label;
+      ui::set_text(active_label, col.items[i].text);
+      set_hidden(active_label, false);  // a hidden label may not be measured; place() hides it again
+      lv_obj_update_layout(active_label);
+      const int text_h = lv_obj_get_height(active_label);
+      const int item_lead = col.items[i].section ? ui::line_height(tessera::Font::TITLE) : lead;
+      col.heights[i] = std::max(item_lead, (item_lead - line) / 2 + text_h);
       style_row(k, i);
     }
     col.starts.assign(1, 0);
@@ -774,12 +798,19 @@ class RecipeDetailCard : public tessera::Card {
     for (size_t i = 0; i < col.rows.size(); ++i) {
       Row &row = col.rows[i];
       const bool shown = i < n && i >= first && i < last;
-      set_hidden(row.box, !shown);
-      set_hidden(row.label, !shown);
+      const bool section = i < n && col.items[i].section;
+      set_hidden(row.box, !shown || section);
+      set_hidden(row.mark, !shown || section || !is_done(&col == &columns_[0] ? 0 : 1, i));
+      set_hidden(row.label, !shown || section);
+      set_hidden(row.section_label, !shown || !section);
       if (!shown) continue;
       col.ys[i] = y;
-      lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
-      lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
+      if (section) {
+        lv_obj_set_pos(row.section_label, col.x, y);
+      } else {
+        lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
+        lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
+      }
       y += col.heights[i] + ui::px(st::DETAIL_ROW_GAP_PX);
     }
     const bool paged = col.starts.size() > 1;
