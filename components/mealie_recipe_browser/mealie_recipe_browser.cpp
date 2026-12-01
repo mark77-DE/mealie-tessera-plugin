@@ -522,18 +522,34 @@ class RecipeDetailCard : public tessera::Card {
     ESP_LOGI(TAG, "Recipe response: request=%u chunk=%u ok=1 parts=%u more=%s",
              static_cast<unsigned>(plugin_->detail_request_id_), chunk_,
              static_cast<unsigned>(parts.size()), (r["more"] | false) ? "true" : "false");
-    for (JsonObjectConst part : parts) {
-      const char *kind = part["kind"] | "";
-      const unsigned index = part["index"] | 0u;
-      const char *fragment = part["text"] | "";
+    for (JsonVariantConst raw_part : parts) {
+      // The simulator uses compact tuples [kind, index, text, last] to keep a complete recipe below its 3.2 KB cap.
+      // Real Home Assistant responses keep using named objects; both shapes are accepted here.
+      JsonObjectConst part = raw_part.as<JsonObjectConst>();
+      JsonArrayConst tuple = raw_part.as<JsonArrayConst>();
+      const char *kind = "";
+      unsigned index = 0;
+      const char *fragment = "";
+      bool last = false;
+      if (!tuple.isNull()) {
+        if (tuple.size() < 4) continue;
+        kind = tuple[0] | "";
+        index = tuple[1] | 0u;
+        fragment = tuple[2] | "";
+        last = tuple[3] | false;
+      } else {
+        kind = part["kind"] | "";
+        index = part["index"] | 0u;
+        fragment = part["text"] | "";
+        last = part["last"] | false;
+      }
       const size_t fragment_bytes = strlen(fragment);
       if (fragment_bytes > max_fragment_bytes) max_fragment_bytes = fragment_bytes;
       if (kind[0] == 'i') ++ingredient_fragments;
       if (kind[0] == 's') {
         ++instruction_fragments;
         ESP_LOGI(TAG, "Instruction fragment: chunk=%u index=%u bytes=%u last=%s",
-                 chunk_, index, static_cast<unsigned>(fragment_bytes),
-                 (part["last"] | false) ? "true" : "false");
+                 chunk_, index, static_cast<unsigned>(fragment_bytes), last ? "true" : "false");
       }
       if (!pending_kind_.empty() && (pending_kind_ != kind || pending_index_ != index)) {
         ESP_LOGW(TAG, "Recipe fragment sequence changed: pending_kind=%s pending_index=%u next_kind=%s next_index=%u pending_bytes=%u",
@@ -544,7 +560,7 @@ class RecipeDetailCard : public tessera::Card {
       pending_kind_ = kind;
       pending_index_ = index;
       pending_text_ += printable(fragment);
-      if (!(part["last"] | false)) continue;
+      if (!last) continue;
       if (pending_kind_ == "i") add_item(0, pending_text_);
       else if (pending_kind_ == "g") add_item(0, pending_text_, true);
       else if (pending_kind_ == "s") {
