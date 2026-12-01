@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.25 - 2026-12-01
+- Guard theme updates against unused rows in the larger ingredient row pool.
+
 ## 0.5.24 - 2026-12-01
 - Accept compact positional recipe fragments as well as the existing named-object format.
 - Store preview fragments as compact tuples so all ingredients, group headings and preparation steps fit within the simulator's 3.2 KB answer limit.
