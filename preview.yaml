@@ -52,6 +52,7 @@ commands:
     more: false
     parts:
       - { kind: i, index: 0, text: "10 Blätter Blätterteig", last: true }
+      - { kind: g, index: 0, text: "Hackfüllung", last: true }
       - { kind: i, index: 1, text: "500 Gramm Hackfleisch", last: true }
       - { kind: i, index: 2, text: "250 Gramm Champignons", last: true }
       - { kind: i, index: 3, text: "1 Schalotte", last: true }
@@ -62,6 +63,7 @@ commands:
       - { kind: i, index: 8, text: "Muskat", last: true }
       - { kind: i, index: 9, text: "1 Teelöffel Basilikum", last: true }
       - { kind: i, index: 10, text: "Sambal Olek oder rote Peperoni", last: true }
+      - { kind: g, index: 1, text: "Spinatfüllung", last: true }
       - { kind: i, index: 11, text: "500 Gramm Spinat TK", last: true }
       - { kind: i, index: 12, text: "150 Gramm Mozzarella, kleingehackt", last: true }
       - { kind: i, index: 13, text: "1 Esslöffel Butter", last: true }
