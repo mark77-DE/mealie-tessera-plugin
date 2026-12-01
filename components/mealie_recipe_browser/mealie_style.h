@@ -1,13 +1,21 @@
 #pragma once
-// Look of the Mealie recipe browser. Change fonts, colors, spacing and text decoration here only.
-// Layout measurements and spacing are documented in docs/ui-layout.md.
-// All *_PX values are design pixels and must be applied through ui::px().
+// STYLE GUIDE – zentrale Stelle für die optische Gestaltung des Mealie-Rezeptbrowsers.
+// Hier Schriftarten, Text-/Flächenfarben, Abstände und Größen ändern. Die Darstellung selbst
+// (Positionierung und Verhalten der Elemente) wird im C++-Code umgesetzt.
+// Ausführlichere Layout-Hinweise: docs/ui-layout.md.
 //
-// Fonts, from large to small: VALUE (38) > HEADLINE (27) > BODY_LARGE (21) > TITLE (18, bold) > BODY (16).
-//   The numbers are base sizes of Tessera's standard look; the screen scales them.
-// Colors are theme roles (light and dark value each), for example INK (text), MUTED (second line),
-//   CARD (card background), LINE (border). The full list is in tessera-plugins/docs, "theme::Role".
-// Sizes ending in _PX are design pixels. The code passes them through ui::px(), so they scale with the screen.
+// SCHRIFTEN: VALUE (38) > HEADLINE (27) > BODY_LARGE (21) > TITLE (18, fett) > BODY (16).
+// Die Werte sind Tessera-Basisgrößen und werden passend zum Display skaliert.
+// Für größere/auffälligere Texte eine größere Font wählen; für kompaktere Texte eine kleinere.
+//
+// FARBEN: theme::Role sind semantische Tessera-Farbrollen mit jeweils passendem Hell-/Dunkelwert.
+// Beispiele: INK = primärer Text, MUTED = zurückhaltender Text, CARD = Kartenfläche,
+// ACCENT = Akzentfläche, ON_ACCENT = Text auf einer Akzentfläche, LINE = Rahmen.
+// Rollen statt fest codierter RGB-Werte verwenden, damit beide Themes lesbar bleiben.
+//
+// GRÖSSEN: Alle Konstanten mit _PX sind Design-Pixel. Im C++-Code müssen sie über ui::px()
+// umgerechnet werden; dadurch werden sie an die jeweilige Displaygröße angepasst.
+// Prozentwerte (z. B. DETAIL_INGREDIENT_SHARE) sind keine Pixelwerte.
 #include "esphome/components/smart_display/plugin_api.h"
 
 namespace esphome::mealie_recipe_browser::style {
