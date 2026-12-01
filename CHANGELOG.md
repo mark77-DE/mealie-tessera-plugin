@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.26 - 2026-12-01
+- Separate instruction group titles from their first preparation text and render them as bold, non-checkable subheadings.
+- Keep numbering on preparation steps only, so the first text remains step 1 after its heading.
+
 ## 0.5.25 - 2026-12-01
 - Guard theme updates against unused rows in the larger ingredient row pool.
 
