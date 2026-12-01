@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.27 - 2026-12-01
+- Kommentare in der Style-Datei erweitern: Formatierungsbereiche und Wirkung des Schalters CARD_USE_ACCENT_BG eindeutig dokumentieren.
+
 ## 0.5.22 - 2026-11-30
 - Laufzeitdiagnosen für Rezept-Detailpakete, Fragmentgrößen, vollständig zusammengesetzte Zubereitungsschritte sowie Zutaten- und Schrittanzahl ergänzen.
 - Fragment-Indizes innerhalb jedes ursprünglichen Mealie-Zubereitungsschritts beibehalten, damit Tessera den vollständigen Text korrekt zusammensetzen kann.
