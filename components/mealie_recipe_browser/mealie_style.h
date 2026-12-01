@@ -81,7 +81,7 @@ constexpr int PAGER_GAP_PX = 8;             // rows -> pager
 constexpr tessera::Font PAGER_FONT = tessera::Font::BODY_LARGE;
 
 // Rows the card holds (objects are made once when the card opens). More items of a recipe are left out.
-constexpr size_t DETAIL_MAX_INGREDIENTS = 24;
+constexpr size_t DETAIL_MAX_INGREDIENTS = 32;
 constexpr size_t DETAIL_MAX_STEPS = 14;
 
 }  // namespace esphome::mealie_recipe_browser::style
