@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.28 - 2026-12-01
+- Einleitung der Style-Datei präzisieren und Schriften, Theme-Farben sowie Design-Pixel verständlich erklären.
+
 ## 0.5.27 - 2026-12-01
 - Kommentare in der Style-Datei erweitern: Formatierungsbereiche und Wirkung des Schalters CARD_USE_ACCENT_BG eindeutig dokumentieren.
 
