@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.28 - 2026-12-01
+- Clarify the style guide introduction and explain fonts, theme colours and design-pixel units.
+
 ## 0.5.27 - 2026-12-01
 - Expand the style header comments to explain each formatting area and the exact effect of CARD_USE_ACCENT_BG.
 
