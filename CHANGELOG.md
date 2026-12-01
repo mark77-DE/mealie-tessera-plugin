@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.23 - 2026-12-01
+- Render ingredient-group headings as bold, non-checkable rows in the recipe detail view.
+- Add Hackfüllung and Spinatfüllung group headings to the preview fixture and increase the ingredient row pool.
+
 ## 0.5.22 - 2026-11-30
 - Add runtime diagnostics for recipe-detail chunks, fragment sizes, completed instruction steps and final ingredient/instruction counts.
 - Keep preparation-fragment indexes stable within each original Mealie step so Tessera can reassemble the complete instructions.
