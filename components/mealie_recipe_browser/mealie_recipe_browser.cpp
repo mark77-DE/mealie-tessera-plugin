@@ -563,6 +563,7 @@ class RecipeDetailCard : public tessera::Card {
       if (!last) continue;
       if (pending_kind_ == "i") add_item(0, pending_text_);
       else if (pending_kind_ == "g") add_item(0, pending_text_, true);
+      else if (pending_kind_ == "h") add_item(1, pending_text_, true);
       else if (pending_kind_ == "s") {
         add_item(1, pending_text_);
         ++instruction_completed;
@@ -767,7 +768,14 @@ class RecipeDetailCard : public tessera::Card {
     if (text.empty() || col.items.size() >= col.rows.size()) return;
     DetailItem item;
     item.section = section;
-    item.text = (k == 1) ? std::to_string(col.items.size() + 1) + ". " + text : text;
+    if (k == 1 && !section) {
+      size_t step_number = 1;
+      for (const auto &existing : col.items)
+        if (!existing.section) ++step_number;
+      item.text = std::to_string(step_number) + ". " + text;
+    } else {
+      item.text = text;
+    }
     col.items.push_back(std::move(item));
   }
 
@@ -785,8 +793,9 @@ class RecipeDetailCard : public tessera::Card {
       set_hidden(active_label, false);  // a hidden label may not be measured; place() hides it again
       lv_obj_update_layout(active_label);
       const int text_h = lv_obj_get_height(active_label);
-      const int item_lead = col.items[i].section ? ui::line_height(tessera::Font::TITLE) : lead;
-      col.heights[i] = std::max(item_lead, (item_lead - line) / 2 + text_h);
+      const int item_line = col.items[i].section ? ui::line_height(tessera::Font::TITLE) : line;
+      const int item_lead = col.items[i].section ? item_line : lead;
+      col.heights[i] = std::max(item_lead, (item_lead - item_line) / 2 + text_h);
       style_row(k, i);
     }
     col.starts.assign(1, 0);
