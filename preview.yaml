@@ -50,59 +50,60 @@ commands:
     time: 0
     serv: 0
     more: false
+    # Compact tuples [kind, index, text, last] keep the complete recipe below the simulator's 3.2 KB answer limit.
     parts:
-      - { kind: i, index: 0, text: "10 Blätter Blätterteig", last: true }
-      - { kind: g, index: 0, text: "Hackfüllung", last: true }
-      - { kind: i, index: 1, text: "500 Gramm Hackfleisch", last: true }
-      - { kind: i, index: 2, text: "250 Gramm Champignons", last: true }
-      - { kind: i, index: 3, text: "1 Schalotte", last: true }
-      - { kind: i, index: 4, text: "3 Esslöffel Tomatenmark", last: true }
-      - { kind: i, index: 5, text: "5 Esslöffel Parmesan, gerieben", last: true }
-      - { kind: i, index: 6, text: "Salz", last: true }
-      - { kind: i, index: 7, text: "Pfeffer", last: true }
-      - { kind: i, index: 8, text: "Muskat", last: true }
-      - { kind: i, index: 9, text: "1 Teelöffel Basilikum", last: true }
-      - { kind: i, index: 10, text: "Sambal Olek oder rote Peperoni", last: true }
-      - { kind: g, index: 1, text: "Spinatfüllung", last: true }
-      - { kind: i, index: 11, text: "500 Gramm Spinat TK", last: true }
-      - { kind: i, index: 12, text: "150 Gramm Mozzarella, kleingehackt", last: true }
-      - { kind: i, index: 13, text: "1 Esslöffel Butter", last: true }
-      - { kind: i, index: 14, text: "Mehl", last: true }
-      - { kind: i, index: 15, text: "5 Esslöffel Sahne", last: true }
-      - { kind: i, index: 16, text: "3 Esslöffel Parmesan, gerieben", last: true }
-      - { kind: i, index: 17, text: "50 Gramm Pinienkerne", last: true }
-      - { kind: i, index: 18, text: "Pfeffer", last: true }
-      - { kind: i, index: 19, text: "Salz", last: true }
-      - { kind: i, index: 20, text: "Muskat", last: true }
-      - { kind: i, index: 21, text: "1 Teelöffel Majoran", last: true }
-      - { kind: i, index: 22, text: "1 Ei", last: true }
-      - { kind: i, index: 23, text: "1 Eigelb", last: true }
-      - { kind: i, index: 24, text: "2 Esslöffel Sahne", last: true }
-      - { kind: s, index: 0, text: "Hackfüllung", last: false }
-      - { kind: s, index: 0, text: "Champignons blättrig schneiden und anbraten", last: false }
-      - { kind: s, index: 0, text: "(nicht nur andünsten, sondern anbraten).", last: false }
-      - { kind: s, index: 0, text: "Hackfleisch etwas würzen, dazugeben und braten,", last: false }
-      - { kind: s, index: 0, text: "Schalotte klein hacken und mitbraten. Abgekühlt", last: false }
-      - { kind: s, index: 0, text: "mit den übrigen Zutaten mischen und kräftig", last: false }
-      - { kind: s, index: 0, text: "würzen.", last: true }
-      - { kind: s, index: 1, text: "Spinatfüllung", last: false }
-      - { kind: s, index: 1, text: "Spinat auftauen und durch ein Sieb trocken", last: false }
-      - { kind: s, index: 1, text: "drücken. In der Butter kurz anschwitzen, mit", last: false }
-      - { kind: s, index: 1, text: "Mehl vermischen, anschwitzen und mit Sahne", last: false }
-      - { kind: s, index: 1, text: "abbinden. Abgekühlt mit den übrigen Zutaten", last: false }
-      - { kind: s, index: 1, text: "mischen und würzen.", last: true }
-      - { kind: s, index: 2, text: "Schritt 3:", last: false }
-      - { kind: s, index: 2, text: "Eine Tarte-Form kalt ausspülen und mit 4", last: false }
-      - { kind: s, index: 2, text: "angetauten Blätterteigblättern (etwas ausrollen)", last: false }
-      - { kind: s, index: 2, text: "belegen, am Rand hochbiegen. Erst die", last: false }
-      - { kind: s, index: 2, text: "Hackfleischfüllung darauf verteilen, darüber", last: false }
-      - { kind: s, index: 2, text: "dann die Spinatfüllung. Ränder mit", last: false }
-      - { kind: s, index: 2, text: "Eigelb-Sahnemischung bestreichen und mit 4", last: false }
-      - { kind: s, index: 2, text: "Blätterteigblättern belegen. Aus den restlichen", last: false }
-      - { kind: s, index: 2, text: "Platten Verzierungen schneiden. Alles mit der", last: false }
-      - { kind: s, index: 2, text: "Eigelb-Sahnemischung einpinseln. In der Mitte", last: false }
-      - { kind: s, index: 2, text: "einen 2-Euro-großen Kamin ausstechen und", last: false }
-      - { kind: s, index: 2, text: "aufbewahren. Bei 200° Umluft zunächst 30 Min.", last: false }
-      - { kind: s, index: 2, text: "backen. Dann mit dem ausgestochenen Teil den", last: false }
-      - { kind: s, index: 2, text: "Kamin schließen und weitere 15 Min. bei 150°", last: false }
-      - { kind: s, index: 2, text: "backen.", last: true }
+      - [i, 0, "10 Blätter Blätterteig", true]
+      - [g, 0, "Hackfüllung", true]
+      - [i, 1, "500 Gramm Hackfleisch", true]
+      - [i, 2, "250 Gramm Champignons", true]
+      - [i, 3, "1 Schalotte", true]
+      - [i, 4, "3 Esslöffel Tomatenmark", true]
+      - [i, 5, "5 Esslöffel Parmesan, gerieben", true]
+      - [i, 6, "Salz", true]
+      - [i, 7, "Pfeffer", true]
+      - [i, 8, "Muskat", true]
+      - [i, 9, "1 Teelöffel Basilikum", true]
+      - [i, 10, "Sambal Olek oder rote Peperoni", true]
+      - [g, 1, "Spinatfüllung", true]
+      - [i, 11, "500 Gramm Spinat TK", true]
+      - [i, 12, "150 Gramm Mozzarella, kleingehackt", true]
+      - [i, 13, "1 Esslöffel Butter", true]
+      - [i, 14, "Mehl", true]
+      - [i, 15, "5 Esslöffel Sahne", true]
+      - [i, 16, "3 Esslöffel Parmesan, gerieben", true]
+      - [i, 17, "50 Gramm Pinienkerne", true]
+      - [i, 18, "Pfeffer", true]
+      - [i, 19, "Salz", true]
+      - [i, 20, "Muskat", true]
+      - [i, 21, "1 Teelöffel Majoran", true]
+      - [i, 22, "1 Ei", true]
+      - [i, 23, "1 Eigelb", true]
+      - [i, 24, "2 Esslöffel Sahne", true]
+      - [s, 0, "Hackfüllung", false]
+      - [s, 0, "Champignons blättrig schneiden und anbraten", false]
+      - [s, 0, "(nicht nur andünsten, sondern anbraten).", false]
+      - [s, 0, "Hackfleisch etwas würzen, dazugeben und braten,", false]
+      - [s, 0, "Schalotte klein hacken und mitbraten. Abgekühlt", false]
+      - [s, 0, "mit den übrigen Zutaten mischen und kräftig", false]
+      - [s, 0, "würzen.", true]
+      - [s, 1, "Spinatfüllung", false]
+      - [s, 1, "Spinat auftauen und durch ein Sieb trocken", false]
+      - [s, 1, "drücken. In der Butter kurz anschwitzen, mit", false]
+      - [s, 1, "Mehl vermischen, anschwitzen und mit Sahne", false]
+      - [s, 1, "abbinden. Abgekühlt mit den übrigen Zutaten", false]
+      - [s, 1, "mischen und würzen.", true]
+      - [s, 2, "Schritt 3:", false]
+      - [s, 2, "Eine Tarte-Form kalt ausspülen und mit 4", false]
+      - [s, 2, "angetauten Blätterteigblättern (etwas ausrollen)", false]
+      - [s, 2, "belegen, am Rand hochbiegen. Erst die", false]
+      - [s, 2, "Hackfleischfüllung darauf verteilen, darüber", false]
+      - [s, 2, "dann die Spinatfüllung. Ränder mit", false]
+      - [s, 2, "Eigelb-Sahnemischung bestreichen und mit 4", false]
+      - [s, 2, "Blätterteigblättern belegen. Aus den restlichen", false]
+      - [s, 2, "Platten Verzierungen schneiden. Alles mit der", false]
+      - [s, 2, "Eigelb-Sahnemischung einpinseln. In der Mitte", false]
+      - [s, 2, "einen 2-Euro-großen Kamin ausstechen und", false]
+      - [s, 2, "aufbewahren. Bei 200° Umluft zunächst 30 Min.", false]
+      - [s, 2, "backen. Dann mit dem ausgestochenen Teil den", false]
+      - [s, 2, "Kamin schließen und weitere 15 Min. bei 150°", false]
+      - [s, 2, "backen.", true]
