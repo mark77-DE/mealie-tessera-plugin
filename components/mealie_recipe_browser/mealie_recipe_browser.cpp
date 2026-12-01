@@ -737,6 +737,7 @@ class RecipeDetailCard : public tessera::Card {
 
   // Colours, tick and strike-through of one row, from its ticked state.
   void style_row(int k, size_t i) {
+    if (i >= columns_[k].items.size() || i >= columns_[k].rows.size()) return;
     Row &row = columns_[k].rows[i];
     if (columns_[k].items[i].section) {
       set_hidden(row.box, true);
