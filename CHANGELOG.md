@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.24 - 2026-12-01
+- Accept compact positional recipe fragments as well as the existing named-object format.
+- Store preview fragments as compact tuples so all ingredients, group headings and preparation steps fit within the simulator's 3.2 KB answer limit.
+
 ## 0.5.23 - 2026-12-01
 - Render ingredient-group headings as bold, non-checkable rows in the recipe detail view.
 - Add Hackfüllung and Spinatfüllung group headings to the preview fixture and increase the ingredient row pool.
