@@ -815,6 +815,9 @@ class RecipeDetailCard : public tessera::Card {
       col.ys.clear();
       col.starts.clear();
       col.page = 0;
+      set_hidden(col.prev, true);
+      set_hidden(col.next, true);
+      set_hidden(col.page_label, true);
       for (Row &row : col.rows) {
         set_hidden(row.box, true);
         set_hidden(row.mark, true);
