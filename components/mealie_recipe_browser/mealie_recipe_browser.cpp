@@ -413,7 +413,7 @@ class RecipeDetailCard : public tessera::Card {
     const int header_height = std::max(meta_line_height, portion_button_size_);
     portion_y_ = (header_height - portion_button_size_) / 2;
     const int controls_width = 2 * portion_button_size_ + portion_label_width_ + 2 * portion_gap_;
-    portion_minus_x_ = std::max(width_ / 2, width_ - controls_width);
+    portion_minus_x_ = std::max(0, width_ - controls_width);
     portion_label_x_ = portion_minus_x_ + portion_button_size_ + portion_gap_;
     portion_plus_x_ = portion_label_x_ + portion_label_width_ + portion_gap_;
 
@@ -426,7 +426,7 @@ class RecipeDetailCard : public tessera::Card {
     lv_obj_set_pos(portion_minus_, portion_minus_x_, portion_y_);
     lv_obj_set_size(portion_minus_, portion_button_size_, portion_button_size_);
     portion_minus_label_ = ui::label(portion_minus_, tessera::Font::HEADLINE, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(portion_minus_label_, 0, 0);
+    lv_obj_set_pos(portion_minus_label_, 0, (portion_button_size_ - ui::line_height(tessera::Font::HEADLINE)) / 2);
     lv_obj_set_size(portion_minus_label_, portion_button_size_, portion_button_size_);
     lv_obj_set_style_text_align(portion_minus_label_, LV_TEXT_ALIGN_CENTER, 0);
     ui::set_text(portion_minus_label_, "-");
@@ -440,7 +440,7 @@ class RecipeDetailCard : public tessera::Card {
     lv_obj_set_pos(portion_plus_, portion_plus_x_, portion_y_);
     lv_obj_set_size(portion_plus_, portion_button_size_, portion_button_size_);
     portion_plus_label_ = ui::label(portion_plus_, tessera::Font::HEADLINE, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(portion_plus_label_, 0, 0);
+    lv_obj_set_pos(portion_plus_label_, 0, (portion_button_size_ - ui::line_height(tessera::Font::HEADLINE)) / 2);
     lv_obj_set_size(portion_plus_label_, portion_button_size_, portion_button_size_);
     lv_obj_set_style_text_align(portion_plus_label_, LV_TEXT_ALIGN_CENTER, 0);
     ui::set_text(portion_plus_label_, "+");
@@ -779,10 +779,11 @@ class RecipeDetailCard : public tessera::Card {
     const float servings = plugin_->selected_servings_ > 0.0f
         ? plugin_->selected_servings_ : plugin_->base_servings_;
     char text[48];
+    const char *unit = plugin_->text(std::fabs(servings - 1.0f) < 0.05f ? "serving" : "servings");
     if (std::fabs(servings - std::round(servings)) < 0.05f)
-      snprintf(text, sizeof(text), "%.0f %s", servings, plugin_->text("servings"));
+      snprintf(text, sizeof(text), "%.0f %s", servings, unit);
     else
-      snprintf(text, sizeof(text), "%.1f %s", servings, plugin_->text("servings"));
+      snprintf(text, sizeof(text), "%.1f %s", servings, unit);
     ui::set_text(portion_label_, text);
 
     const bool can_decrease = servings > 1.0f;
