@@ -46,9 +46,9 @@ Tessera does not connect to Mealie directly. It has no Mealie URL, IP address, A
 |---|---|---|
 | `call_service:mealie_tessera_bridge.get_recipes` | `page`, optional `search`, optional `category` | `items[]`, `page`, `per_page`, `total`, `total_pages` |
 | `call_service:mealie_tessera_bridge.get_categories` | none | `items[]` with `id` and `name` |
-| `call_service:mealie_tessera_bridge.get_recipe` | `slug` | `time`, `serv`, `i0..i5`, `s0..s2` |
+| `call_service:mealie_tessera_bridge.get_recipe` | `slug`, `chunk`, optional `servings` | `time`, `serv`, `base_serv`, `parts[]`, `more` |
 
-The recipe list contains at most five summaries per service call. The current detail response is deliberately compact for Tessera's response-size limit; expanded, chunked detail loading is a later task.
+The recipe list contains four summaries per service call. Recipe details are returned in compact chunks. Each fragment contains a kind (`i` ingredient, `g` ingredient heading, `s` instruction, `h` instruction heading), original index, text and completion flag. When `servings` is supplied, the bridge scales structured ingredient quantities from the original recipe serving count. Unparsed free-text ingredients remain unchanged.
 
 ## Filter and pagination model
 
@@ -70,5 +70,5 @@ The recipe list contains at most five summaries per service call. The current de
 
 - Category picker and search UI wired to the native services.
 - True 24-result pagination and stale-response protection.
-- More than six ingredients and three instructions through segmented detail requests.
+- Preserve compact chunked detail responses and scale parsed ingredient quantities to the selected serving count.
 - Preview Bench and physical-display verification.

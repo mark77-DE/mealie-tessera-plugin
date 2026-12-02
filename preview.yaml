@@ -46,9 +46,10 @@ commands:
 
   "call_service:mealie_tessera_bridge.get_recipe":
     # Real ingredient list and preparation supplied for the extensive paging test.
-    # Duration and servings were not included in the supplied recipe text.
+    # Fixed preview response: 4 original servings. Live recalculation requires the HA bridge.
     time: 0
-    serv: 0
+    serv: 4
+    base_serv: 4
     more: false
     # Compact tuples [kind, index, text, last] keep the complete recipe below the simulator's 3.2 KB answer limit.
     parts:

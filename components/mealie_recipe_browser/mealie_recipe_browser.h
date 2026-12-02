@@ -36,6 +36,8 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   static constexpr uint32_t RECIPE_REFRESH_MS = 5 * 60 * 1000;
   std::string status_ = "not_loaded";
   std::string selected_recipe_id_;
+  float selected_servings_ = 0.0f;
+  float base_servings_ = 0.0f;
   // What was ticked off in the recipe card (0 ingredients, 1 steps); kept while the same recipe is opened again.
   std::string done_slug_;
   std::vector<bool> done_[2];

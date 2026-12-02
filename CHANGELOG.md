@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.29 - 2026-12-02
+- Add plus/minus serving controls to the recipe detail view.
+- Recalculate structured ingredient quantities from the recipe's original serving count through the Mealie Tessera Bridge; leave unparsed free-text ingredients unchanged.
+
+
 ## 0.5.28 - 2026-12-01
 - Clarify the style guide introduction and explain fonts, theme colours and design-pixel units.
 

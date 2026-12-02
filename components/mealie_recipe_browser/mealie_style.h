@@ -87,6 +87,9 @@ constexpr int NAV_ICON_WIDTH_PX = 3;
 // ---------------------------------------------------------------------------------------------------------------
 constexpr tessera::Font DETAIL_META_FONT = tessera::Font::BODY_LARGE;     // time and servings, loading text
 constexpr theme::Role DETAIL_META_COLOR = theme::MUTED;
+constexpr int PORTION_BUTTON_SIZE_PX = 44;   // Touchfläche für Portionen +/-
+constexpr int PORTION_BUTTON_GAP_PX = 6;
+constexpr int PORTION_LABEL_WIDTH_PX = 150;  // Zahl und Beschriftung zwischen den Tasten
 constexpr tessera::Font DETAIL_HEADING_FONT = tessera::Font::HEADLINE;    // "Zutaten" / "Zubereitung"
 constexpr theme::Role DETAIL_HEADING_COLOR = theme::INK;
 constexpr tessera::Font DETAIL_TEXT_FONT = tessera::Font::BODY_LARGE;     // ingredient lines and steps

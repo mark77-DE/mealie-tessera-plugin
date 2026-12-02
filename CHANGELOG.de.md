@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.29 - 2026-12-02
+- Portionsauswahl in der Rezeptdetailansicht mit Plus-/Minus-Tasten ergänzen.
+- Zutatenmengen anhand der ursprünglichen Portionszahl über die Mealie Tessera Bridge neu berechnen lassen; nicht geparste Freitext-Zutaten bleiben unverändert.
+
+
 ## 0.5.28 - 2026-12-01
 - Einleitung der Style-Datei präzisieren und Schriften, Theme-Farben sowie Design-Pixel verständlich erklären.
 

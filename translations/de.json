@@ -26,7 +26,8 @@
     "no_instructions": "Keine Zubereitungsschritte zurückgegeben",
     "search_placeholder": "Suche (bald verfügbar)",
     "page_status": "Seite %u von %u",
-    "result_count": "%u Rezepte insgesamt"
+    "result_count": "%u Rezepte insgesamt",
+    "serving": "Portion"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
