@@ -26,7 +26,8 @@
     "no_instructions": "No instructions returned",
     "search_placeholder": "Search (coming soon)",
     "page_status": "Page %u of %u",
-    "result_count": "%u recipes total"
+    "result_count": "%u recipes total",
+    "serving": "serving"
   },
   "app": {
     "name": "Mealie Recipe Browser",
