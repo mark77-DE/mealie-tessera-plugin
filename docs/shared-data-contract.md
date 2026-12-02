@@ -20,7 +20,7 @@ This document describes the compact data returned to Tessera by the Home Assista
 |---|---|---|
 | `mealie_tessera_bridge.get_recipes` | `page`, optional `search`, optional `category` | `items[]`, `page`, `per_page`, `total`, `total_pages` |
 | `mealie_tessera_bridge.get_categories` | none | `items[]`: `id`, `name` |
-| `mealie_tessera_bridge.get_recipe` | `slug` | `time`, `serv`, `i0..i5`, `s0..s2` |
+| `mealie_tessera_bridge.get_recipe` | `slug`, `chunk`, optional `servings` | `time`, `serv`, `base_serv`, `parts[]`, `more` |
 
 ## Recipe summary
 
@@ -45,14 +45,21 @@ The service returns no more than four summaries per page. Pagination metadata de
 
 ## Recipe details
 
-The first native service implementation returns compact fields for the current card:
+Recipe details are returned in chunks. Each fragment contains:
+
+- `kind`: `i` ingredient, `g` ingredient-group heading, `s` instruction, or `h` instruction heading
+- `index`: original ingredient or instruction index
+- `text`: UTF-8-safe display text fragment
+- `last`: whether this fragment completes the entry
+
+The detail response also includes:
 
 - `time`: total time in seconds
-- `serv`: servings
-- `i0` through `i5`: first six formatted ingredients
-- `s0` through `s2`: first three instruction texts
+- `serv`: currently selected serving count
+- `base_serv`: original serving count from Mealie
+- `more`: whether another detail chunk is available
 
-This is a transport-sized initial contract, not the final recipe model. A later iteration should retrieve ingredients and instructions in chunks and preserve structured Mealie ingredient fields such as quantity, unit and food so serving-size scaling remains possible.
+When `servings` is supplied, the Bridge recalculates structured numeric ingredient quantities using `target servings / base servings`. It formats fractional quantities and retains the original unit and ingredient. Ingredients without a usable parsed quantity plus a unit or food are returned as their original display text. A request never writes changes back to Mealie.
 
 ## Tessera transport limits
 
