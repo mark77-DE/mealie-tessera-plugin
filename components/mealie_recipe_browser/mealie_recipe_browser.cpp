@@ -3,6 +3,7 @@
 #include "mealie_style.h"
 #include "esphome/core/log.h"
 #include <cstdio>
+#include <cmath>
 #include <cstring>
 #include <string>
 #include <utility>
@@ -394,6 +395,8 @@ class RecipeDetailCard : public tessera::Card {
       plugin_->done_slug_ = plugin_->selected_recipe_id_;
       plugin_->done_[0].clear();
       plugin_->done_[1].clear();
+      plugin_->selected_servings_ = 0.0f;
+      plugin_->base_servings_ = 0.0f;
     }
 
     check_px_ = ui::px(st::CHECK_SIZE_PX);
@@ -403,12 +406,50 @@ class RecipeDetailCard : public tessera::Card {
       mark_points_[i].y = check_px_ * mark[i][1] / 100;
     }
 
+    const int meta_line_height = ui::line_height(st::DETAIL_META_FONT);
+    portion_button_size_ = std::min(ui::px(st::PORTION_BUTTON_SIZE_PX), std::max(28, width_ / 10));
+    portion_label_width_ = std::min(ui::px(st::PORTION_LABEL_WIDTH_PX), width_ / 3);
+    portion_gap_ = ui::px(st::PORTION_BUTTON_GAP_PX);
+    const int header_height = std::max(meta_line_height, portion_button_size_);
+    portion_y_ = (header_height - portion_button_size_) / 2;
+    const int controls_width = 2 * portion_button_size_ + portion_label_width_ + 2 * portion_gap_;
+    portion_minus_x_ = std::max(width_ / 2, width_ - controls_width);
+    portion_label_x_ = portion_minus_x_ + portion_button_size_ + portion_gap_;
+    portion_plus_x_ = portion_label_x_ + portion_label_width_ + portion_gap_;
+
     meta_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
-    lv_obj_set_pos(meta_, 0, 0);
-    lv_obj_set_size(meta_, width_, ui::line_height(st::DETAIL_META_FONT));
+    lv_obj_set_pos(meta_, 0, (header_height - meta_line_height) / 2);
+    lv_obj_set_size(meta_, std::max(0, portion_minus_x_ - portion_gap_), meta_line_height);
     ui::set_text(meta_, plugin_->text("detail_loading"));
 
-    const int top = ui::line_height(st::DETAIL_META_FONT) + ui::px(st::DETAIL_META_GAP_PX);
+    portion_minus_ = lv_obj_create(parent_);
+    lv_obj_set_pos(portion_minus_, portion_minus_x_, portion_y_);
+    lv_obj_set_size(portion_minus_, portion_button_size_, portion_button_size_);
+    portion_minus_label_ = ui::label(portion_minus_, tessera::Font::HEADLINE, st::LIST_TITLE_COLOR);
+    lv_obj_set_pos(portion_minus_label_, 0, 0);
+    lv_obj_set_size(portion_minus_label_, portion_button_size_, portion_button_size_);
+    lv_obj_set_style_text_align(portion_minus_label_, LV_TEXT_ALIGN_CENTER, 0);
+    ui::set_text(portion_minus_label_, "-");
+
+    portion_label_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
+    lv_obj_set_pos(portion_label_, portion_label_x_, (header_height - meta_line_height) / 2);
+    lv_obj_set_size(portion_label_, portion_label_width_, meta_line_height);
+    lv_obj_set_style_text_align(portion_label_, LV_TEXT_ALIGN_CENTER, 0);
+
+    portion_plus_ = lv_obj_create(parent_);
+    lv_obj_set_pos(portion_plus_, portion_plus_x_, portion_y_);
+    lv_obj_set_size(portion_plus_, portion_button_size_, portion_button_size_);
+    portion_plus_label_ = ui::label(portion_plus_, tessera::Font::HEADLINE, st::LIST_TITLE_COLOR);
+    lv_obj_set_pos(portion_plus_label_, 0, 0);
+    lv_obj_set_size(portion_plus_label_, portion_button_size_, portion_button_size_);
+    lv_obj_set_style_text_align(portion_plus_label_, LV_TEXT_ALIGN_CENTER, 0);
+    ui::set_text(portion_plus_label_, "+");
+
+    style_portion_button(portion_minus_);
+    style_portion_button(portion_plus_);
+    update_portion_controls();
+
+    const int top = header_height + ui::px(st::DETAIL_META_GAP_PX);
     const int gap = ui::px(st::DETAIL_COLUMN_GAP_PX);
     const int ingredient_width = (width_ - gap) * st::DETAIL_INGREDIENT_SHARE / 100;
     const int heading_h = ui::line_height(st::DETAIL_HEADING_FONT);
@@ -501,17 +542,22 @@ class RecipeDetailCard : public tessera::Card {
 
     const uint32_t seconds = r["time"] | 0u;
     const uint32_t minutes = (seconds + 59) / 60;
-    const float servings = r["serv"] | 0.0f;
-    char meta[96];
-    meta[0] = 0;
-    if (minutes > 0 && servings > 0)
-      snprintf(meta, sizeof(meta), "%lu %s  ·  %.1f %s",
-               static_cast<unsigned long>(minutes), plugin_->text("minutes"), servings, plugin_->text("servings"));
-    else if (minutes > 0)
-      snprintf(meta, sizeof(meta), "%lu %s", static_cast<unsigned long>(minutes), plugin_->text("minutes"));
-    else if (servings > 0)
-      snprintf(meta, sizeof(meta), "%.1f %s", servings, plugin_->text("servings"));
+    float base_servings = r["base_serv"] | 0.0f;
+    const float response_servings = r["serv"] | 0.0f;
+    if (base_servings <= 0.0f) base_servings = response_servings;
+    if (base_servings > 0.0f && plugin_->base_servings_ <= 0.0f)
+      plugin_->base_servings_ = base_servings;
+    if (plugin_->selected_servings_ <= 0.0f && response_servings > 0.0f)
+      plugin_->selected_servings_ = response_servings;
+
+    char meta[64];
+    if (minutes > 0)
+      snprintf(meta, sizeof(meta), "%lu %s",
+               static_cast<unsigned long>(minutes), plugin_->text("minutes"));
+    else
+      meta[0] = 0;
     ui::set_text(meta_, meta);
+    update_portion_controls();
 
     JsonArrayConst parts = r["parts"].as<JsonArrayConst>();
     size_t ingredient_fragments = 0;
@@ -616,6 +662,10 @@ class RecipeDetailCard : public tessera::Card {
 
   void on_theme() override {
     ui::set_color(meta_, st::DETAIL_META_COLOR);
+    ui::set_color(portion_label_, st::DETAIL_META_COLOR);
+    style_portion_button(portion_minus_);
+    style_portion_button(portion_plus_);
+    update_portion_controls();
     for (int k = 0; k < 2; ++k) {
       Column &col = columns_[k];
       ui::set_color(col.title, st::DETAIL_HEADING_COLOR);
@@ -636,6 +686,16 @@ class RecipeDetailCard : public tessera::Card {
   void on_tap() override {
     const tessera::Point p = tessera::tap_point();
     if (p.x < 0 || p.y < 0) return;
+    if (plugin_->base_servings_ > 0.0f) {
+      if (inside(p, portion_minus_x_, portion_y_, portion_button_size_, portion_button_size_)) {
+        change_portions(-1.0f);
+        return;
+      }
+      if (inside(p, portion_plus_x_, portion_y_, portion_button_size_, portion_button_size_)) {
+        change_portions(1.0f);
+        return;
+      }
+    }
     const int pager = ui::px(st::PAGER_BUTTON_PX);
     for (int k = 0; k < 2; ++k) {
       Column &col = columns_[k];
@@ -695,6 +755,77 @@ class RecipeDetailCard : public tessera::Card {
 
   static bool inside(const tessera::Point &p, int x, int y, int w, int h) {
     return p.x >= x && p.x < x + w && p.y >= y && p.y < y + h;
+  }
+
+  void style_portion_button(lv_obj_t *button) {
+    if (!button) return;
+    lv_obj_set_style_radius(button, ui::px(st::NAV_BUTTON_RADIUS_PX), 0);
+    lv_obj_set_style_bg_color(button, ui::color(st::CARD_BG_COLOR), 0);
+    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(button, st::CARD_BORDER_WIDTH, 0);
+    lv_obj_set_style_border_color(button, ui::color(st::CARD_BORDER_COLOR), 0);
+    lv_obj_set_style_pad_all(button, 0, 0);
+    lv_obj_remove_flag(button, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(button, LV_OBJ_FLAG_SCROLLABLE);
+  }
+
+  void update_portion_controls() {
+    const bool available = plugin_->base_servings_ > 0.0f;
+    set_hidden(portion_minus_, !available);
+    set_hidden(portion_plus_, !available);
+    set_hidden(portion_label_, !available);
+    if (!available) return;
+
+    const float servings = plugin_->selected_servings_ > 0.0f
+        ? plugin_->selected_servings_ : plugin_->base_servings_;
+    char text[48];
+    if (std::fabs(servings - std::round(servings)) < 0.05f)
+      snprintf(text, sizeof(text), "%.0f %s", servings, plugin_->text("servings"));
+    else
+      snprintf(text, sizeof(text), "%.1f %s", servings, plugin_->text("servings"));
+    ui::set_text(portion_label_, text);
+
+    const bool can_decrease = servings > 1.0f;
+    const bool can_increase = servings < 100.0f;
+    lv_obj_set_style_border_color(portion_minus_,
+        ui::color(can_decrease ? st::CARD_BORDER_COLOR : st::LIST_STATUS_COLOR), 0);
+    lv_obj_set_style_border_color(portion_plus_,
+        ui::color(can_increase ? st::CARD_BORDER_COLOR : st::LIST_STATUS_COLOR), 0);
+    ui::set_color(portion_minus_label_, can_decrease ? st::LIST_TITLE_COLOR : st::LIST_STATUS_COLOR);
+    ui::set_color(portion_plus_label_, can_increase ? st::LIST_TITLE_COLOR : st::LIST_STATUS_COLOR);
+  }
+
+  void change_portions(float delta) {
+    if (plugin_->base_servings_ <= 0.0f) return;
+    const float current = plugin_->selected_servings_ > 0.0f
+        ? plugin_->selected_servings_ : plugin_->base_servings_;
+    const float next = current + delta;
+    if (next < 1.0f || next > 100.0f || std::fabs(next - current) < 0.01f) return;
+
+    plugin_->selected_servings_ = next;
+    chunk_ = 0;
+    pending_text_.clear();
+    pending_kind_.clear();
+    pending_index_ = 0;
+
+    for (Column &col : columns_) {
+      col.items.clear();
+      col.heights.clear();
+      col.ys.clear();
+      col.starts.clear();
+      col.page = 0;
+      for (Row &row : col.rows) {
+        set_hidden(row.box, true);
+        set_hidden(row.mark, true);
+        set_hidden(row.label, true);
+        set_hidden(row.section_label, true);
+      }
+    }
+
+    update_portion_controls();
+    ESP_LOGI(TAG, "Reloading recipe for %.1f servings", plugin_->selected_servings_);
+    if (!plugin_->load_recipe_chunk(0))
+      ui::set_text(meta_, plugin_->text("detail_failed"));
   }
 
   static void set_hidden(lv_obj_t *object, bool hidden) {
@@ -853,6 +984,13 @@ class RecipeDetailCard : public tessera::Card {
   MealieRecipeBrowser *plugin_;
   lv_obj_t *parent_ = nullptr;
   lv_obj_t *meta_ = nullptr;
+  lv_obj_t *portion_minus_ = nullptr;
+  lv_obj_t *portion_minus_label_ = nullptr;
+  lv_obj_t *portion_label_ = nullptr;
+  lv_obj_t *portion_plus_ = nullptr;
+  lv_obj_t *portion_plus_label_ = nullptr;
+  int portion_minus_x_ = 0, portion_label_x_ = 0, portion_plus_x_ = 0;
+  int portion_y_ = 0, portion_button_size_ = 0, portion_label_width_ = 0, portion_gap_ = 0;
   Column columns_[2];  // 0 ingredients, 1 steps
   std::string pending_text_;
   std::string pending_kind_;
@@ -966,6 +1104,8 @@ bool MealieRecipeBrowser::load_recipe_chunk(size_t chunk) {
   request["ask"] = "call_service:mealie_tessera_bridge.get_recipe";
   request["data"]["slug"] = selected_recipe_id_;
   request["data"]["chunk"] = static_cast<unsigned>(chunk);
+  if (selected_servings_ > 0.0f)
+    request["data"]["servings"] = selected_servings_;
   detail_request_id_ = tessera::send(this, request.as<JsonObjectConst>());
   ESP_LOGI(TAG, "Requested recipe detail: slug=%s chunk=%u request=%u",
            selected_recipe_id_.c_str(), static_cast<unsigned>(chunk),
