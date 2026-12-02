@@ -2,7 +2,7 @@ name: Tessera plugin validation and store image
 
 on:
   push:
-    branches: [main]
+    branches: [main, native-ha-services]
     paths:
       - "CHANGELOG.md"
       - "CHANGELOG.de.md"
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: tessera-preview-main
+  group: tessera-preview-${{ github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -84,9 +84,9 @@ jobs:
               git commit -m "Generate Tessera plugin store image"
               # Rebase onto the latest main if another commit landed during rendering.
               for attempt in 1 2 3; do
-                git fetch origin main
-                git rebase origin/main
-                if git push origin HEAD:refs/heads/main; then
+                git fetch origin "${GITHUB_REF_NAME}"
+                git rebase "origin/${GITHUB_REF_NAME}"
+                if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
                   exit 0
                 fi
                 echo "Push attempt $attempt failed; retrying against the latest main."
