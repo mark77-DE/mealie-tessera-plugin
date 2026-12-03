@@ -114,7 +114,7 @@ constexpr theme::Role CHECK_FILL_COLOR = theme::ACCENT;      // box of a ticked 
 constexpr theme::Role CHECK_MARK_COLOR = theme::ON_ACCENT;   // the tick inside it
 
 // A column with more rows than fit is shown in pages (a card cannot scroll)
-constexpr int PAGER_BUTTON_PX = 48;
+constexpr int PAGER_BUTTON_PX = 72;  // 50 % larger touch target and visible button
 constexpr int PAGER_GAP_PX = 8;             // rows -> pager
 constexpr tessera::Font PAGER_FONT = tessera::Font::BODY_LARGE;
 
