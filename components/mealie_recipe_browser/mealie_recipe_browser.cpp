@@ -12,6 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
+static constexpr char PLUGIN_VERSION[] = "0.5.36";
 
 // Tessera's fonts hold a fixed set of glyphs (packages/core.yaml); anything else is drawn as a box.
 // Write vulgar fractions out, turn no-break spaces into spaces and drop characters the font lacks.
@@ -74,26 +75,40 @@ class RecipeBrowserCard : public tessera::Card {
     tile_ = c.tile;
     parent_ = c.parent;
 
+    char title_text[96];
+    snprintf(title_text, sizeof(title_text), "%s v%s", plugin_->text("screen_title"), PLUGIN_VERSION);
     title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
-    ui::set_text(title_, plugin_->text("screen_title"));
+    ui::set_text(title_, title_text);
     lv_obj_set_pos(title_, 0, 0);
-    lv_obj_set_size(title_, width_ * 55 / 100, ui::line_height(st::LIST_TITLE_FONT));
+    lv_obj_set_size(title_, width_ * 62 / 100, ui::line_height(st::LIST_TITLE_FONT));
 
-    category_label_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
-    lv_obj_set_pos(category_label_, width_ * 58 / 100, 0);
-    lv_obj_set_size(category_label_, width_ * 42 / 100, ui::line_height(st::LIST_TITLE_FONT));
+    category_x_ = width_ * 65 / 100;
+    category_width_ = width_ - category_x_;
+    category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
+    category_box_ = lv_obj_create(c.parent);
+    lv_obj_set_pos(category_box_, category_x_, 0);
+    lv_obj_set_size(category_box_, category_width_, category_height_);
+    lv_obj_set_style_radius(category_box_, ui::px(st::CARD_RADIUS_PX), 0);
+    lv_obj_set_style_bg_color(category_box_, ui::color(st::CARD_BG_COLOR), 0);
+    lv_obj_set_style_bg_opa(category_box_, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(category_box_, st::CARD_BORDER_WIDTH, 0);
+    lv_obj_set_style_border_color(category_box_, ui::color(st::CARD_BORDER_COLOR), 0);
+    lv_obj_set_style_pad_all(category_box_, ui::px(6), 0);
+    lv_obj_clear_flag(category_box_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_remove_flag(category_box_, LV_OBJ_FLAG_CLICKABLE);
+
+    category_label_ = ui::label(category_box_, tessera::Font::BODY_LARGE, theme::INK);
+    lv_obj_set_pos(category_label_, 0, 0);
+    lv_obj_set_size(category_label_, category_width_ - ui::px(12), category_height_);
     lv_label_set_long_mode(category_label_, LV_LABEL_LONG_DOT);
+    lv_obj_set_style_text_align(category_label_, LV_TEXT_ALIGN_CENTER, 0);
     ui::set_text(category_label_, plugin_->active_category_name_.empty()
         ? plugin_->text("category_filter") : plugin_->active_category_name_.c_str());
 
-    status_label_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
-    lv_obj_set_pos(status_label_, 0, ui::line_height(st::LIST_TITLE_FONT) + ui::px(st::LIST_STATUS_GAP_PX));
-    lv_obj_set_size(status_label_, width_, ui::line_height(st::LIST_STATUS_FONT));
-
     footer_height_ = ui::px(FOOTER_HEIGHT_PX);
     footer_y_ = height_ - footer_height_;
-    list_top_ = ui::line_height(st::LIST_TITLE_FONT) + ui::line_height(st::LIST_STATUS_FONT) +
-                ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
+    list_top_ = std::max(ui::line_height(st::LIST_TITLE_FONT), category_height_) +
+                ui::px(st::LIST_TOP_GAP_PX);
     list_ = lv_obj_create(c.parent);
     lv_obj_set_pos(list_, 0, list_top_);
     lv_obj_set_size(list_, width_, footer_y_ - list_top_);
@@ -161,12 +176,17 @@ class RecipeBrowserCard : public tessera::Card {
     lv_line_set_points(previous_icon_, previous_points_, 3);
     style_nav_icon(previous_icon_);
 
+    const int center_width = width_ - 2 * (nav_width + ui::px(st::NAV_BUTTON_INSET_PX));
+    const int page_line_h = ui::line_height(st::LIST_STATUS_FONT);
     page_status_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX),
-                   footer_y_ + (footer_height_ - ui::line_height(st::LIST_STATUS_FONT)) / 2);
-    lv_obj_set_size(page_status_, width_ - 2 * (nav_width + ui::px(st::NAV_BUTTON_INSET_PX)),
-                    ui::line_height(st::LIST_STATUS_FONT));
+    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX), footer_y_ + ui::px(8));
+    lv_obj_set_size(page_status_, center_width, page_line_h);
     lv_obj_set_style_text_align(page_status_, LV_TEXT_ALIGN_CENTER, 0);
+    count_label_ = ui::label(c.parent, tessera::Font::BODY_LARGE, theme::INK);
+    lv_obj_set_pos(count_label_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX),
+                   footer_y_ + ui::px(8) + page_line_h);
+    lv_obj_set_size(count_label_, center_width, ui::line_height(tessera::Font::BODY_LARGE));
+    lv_obj_set_style_text_align(count_label_, LV_TEXT_ALIGN_CENTER, 0);
 
     next_ = lv_obj_create(c.parent);
     lv_obj_set_pos(next_, next_x_, nav_y);
@@ -186,9 +206,13 @@ class RecipeBrowserCard : public tessera::Card {
 
   void on_theme() override {
     ui::set_color(title_, st::LIST_TITLE_COLOR);
-    ui::set_color(status_label_, st::LIST_STATUS_COLOR);
-    ui::set_color(category_label_, st::LIST_STATUS_COLOR);
+    ui::set_color(category_label_, theme::INK);
+    if (category_box_) {
+      lv_obj_set_style_bg_color(category_box_, ui::color(st::CARD_BG_COLOR), 0);
+      lv_obj_set_style_border_color(category_box_, ui::color(st::CARD_BORDER_COLOR), 0);
+    }
     ui::set_color(page_status_, st::LIST_TITLE_COLOR);
+    ui::set_color(count_label_, theme::INK);
     style_nav_button(previous_);
     style_nav_button(next_);
     style_nav_icon(previous_icon_);
@@ -205,8 +229,8 @@ class RecipeBrowserCard : public tessera::Card {
       ESP_LOGW(TAG, "Tap without valid card coordinates");
       return;
     }
-    // The upper-right header area opens the dynamic category selector.
-    if (p.y < ui::line_height(st::LIST_TITLE_FONT) && p.x >= width_ * 58 / 100) {
+    // The category box in the upper-right header opens the dynamic category selector.
+    if (p.y < category_height_ && p.x >= category_x_ && p.x < category_x_ + category_width_) {
       tessera::open_card(plugin_->plugin_id(), "categories", "", tile_, plugin_->text("category_title"));
       return;
     }
@@ -329,7 +353,7 @@ class RecipeBrowserCard : public tessera::Card {
     } else {
       snprintf(count_text, sizeof(count_text), "%s", plugin_->text(plugin_->status().c_str()));
     }
-    ui::set_text(status_label_, count_text);
+    ui::set_text(count_label_, count_text);
 
     char page_text[64];
     snprintf(page_text, sizeof(page_text), plugin_->text("page_status"),
@@ -363,7 +387,8 @@ class RecipeBrowserCard : public tessera::Card {
   }
 
   static constexpr size_t MAX_VISIBLE_RECIPES = 20;
-  static constexpr int FOOTER_HEIGHT_PX = 60;   //60
+  static constexpr int CATEGORY_BUTTON_HEIGHT_PX = 48;
+  static constexpr int FOOTER_HEIGHT_PX = 96;
   MealieRecipeBrowser *plugin_;
   int width_ = 0;
   int height_ = 0;
@@ -373,9 +398,13 @@ class RecipeBrowserCard : public tessera::Card {
   int card_height_ = 0;
   int footer_y_ = 0;
   int footer_height_ = 0;
+  int category_x_ = 0;
+  int category_width_ = 0;
+  int category_height_ = 0;
   lv_obj_t *title_ = nullptr;
+  lv_obj_t *category_box_ = nullptr;
   lv_obj_t *category_label_ = nullptr;
-  lv_obj_t *status_label_ = nullptr;
+  lv_obj_t *count_label_ = nullptr;
   lv_obj_t *previous_ = nullptr;
   lv_obj_t *previous_icon_ = nullptr;
   lv_obj_t *page_status_ = nullptr;
@@ -412,7 +441,7 @@ class CategoryBrowserCard : public tessera::Card {
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
     const int cols = 2;
-    const int row_h = ui::px(34);
+    const int row_h = ui::px(40);
     const int cell_w = (width_ - gap) / cols;
     for (size_t i = 0; i < MAX_CATEGORY_ROWS; ++i) {
       cells_[i].panel = lv_obj_create(c.parent);
@@ -427,7 +456,7 @@ class CategoryBrowserCard : public tessera::Card {
       lv_obj_set_style_pad_all(cells_[i].panel, ui::px(st::CARD_PADDING_PX), 0);
       lv_obj_remove_flag(cells_[i].panel, LV_OBJ_FLAG_CLICKABLE);
       lv_obj_clear_flag(cells_[i].panel, LV_OBJ_FLAG_SCROLLABLE);
-      cells_[i].label = ui::label(cells_[i].panel, st::CARD_NAME_FONT, st::CARD_NAME_COLOR);
+      cells_[i].label = ui::label(cells_[i].panel, tessera::Font::BODY_LARGE, theme::INK);
       lv_obj_set_pos(cells_[i].label, 0, 0);
       lv_obj_set_size(cells_[i].label, cell_w - 2 * ui::px(st::CARD_PADDING_PX),
                       row_h - 2 * ui::px(st::CARD_PADDING_PX));
@@ -445,7 +474,7 @@ class CategoryBrowserCard : public tessera::Card {
     ui::set_color(title_, st::LIST_TITLE_COLOR);
     ui::set_color(status_, st::LIST_STATUS_COLOR);
     for (auto &cell : cells_) {
-      ui::set_color(cell.label, st::CARD_NAME_COLOR);
+      ui::set_color(cell.label, theme::INK);
       if (cell.panel) {
         lv_obj_set_style_bg_color(cell.panel, ui::color(st::CARD_BG_COLOR), 0);
         lv_obj_set_style_border_color(cell.panel, ui::color(st::CARD_BORDER_COLOR), 0);
@@ -465,7 +494,7 @@ class CategoryBrowserCard : public tessera::Card {
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
     const int cols = 2;
-    const int row_h = ui::px(34);
+    const int row_h = ui::px(40);
     const int cell_w = (width_ - gap) / cols;
     if (p.y < top || p.x >= width_) return;
     const int col = p.x / (cell_w + gap);
