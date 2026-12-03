@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.34
+- Add the required English category-card translation and category-picker strings.
+
 ## 0.5.33
 - Add a dynamic Mealie category picker with an “All recipes” option.
 - Pass the selected category ID to every paged recipe-list request.
