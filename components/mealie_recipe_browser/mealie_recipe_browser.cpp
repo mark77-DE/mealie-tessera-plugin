@@ -84,7 +84,7 @@ class RecipeBrowserCard : public tessera::Card {
     // The Tessera card header carries the title and plugin version.
     // Keep the category filter as the only control in the card's top row.
     category_x_ = 0;
-    category_width_ = width_ * 36 / 100;
+    category_width_ = width_ * 20 / 100;
     category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
     category_box_ = lv_obj_create(c.parent);
     lv_obj_set_pos(category_box_, category_x_, 0);
