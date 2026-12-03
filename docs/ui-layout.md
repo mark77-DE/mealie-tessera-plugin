@@ -52,6 +52,13 @@ The recipe detail card uses two columns. `DETAIL_COLUMN_GAP_PX` is the horizonta
 ingredients and instructions. `DETAIL_META_GAP_PX` separates preparation metadata from the
 column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 
+## Detail column separator and buttons
+
+- `DETAIL_DIVIDER_WIDTH_PX`, `DETAIL_DIVIDER_COLOR` and `DETAIL_DIVIDER_BOTTOM_INSET_PX` control the subtle vertical line between ingredients and instructions. It is centered in `DETAIL_COLUMN_GAP_PX` and ends above the card's lower edge.
+- `PORTION_BUTTON_SIZE_PX` and `PORTION_BUTTON_GAP_PX` control the servings +/- buttons.
+- `PAGER_BUTTON_PX` and `PAGER_GAP_PX` control the previous/next buttons and their spacing in each detail column.
+- The detail buttons reuse `NAV_BUTTON_RADIUS_PX` and `CARD_BORDER_WIDTH` for a consistent appearance.
+
 ## Changing the layout safely
 
 1. Change the relevant constant in `mealie_style.h`.
