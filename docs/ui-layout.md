@@ -59,3 +59,10 @@ column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 3. Check both one-line and two-line recipe names. Keep the metadata below the wrapped name.
 4. Check the first and last pages for disabled-arrow styling and touch areas.
 5. Run the official Tessera preview for the JC8012P4A1 target and inspect the rendered screen.
+
+
+## Detail pagination buttons
+
+- `PAGER_BUTTON_PX` controls the square previous/next buttons in both the ingredients and instructions columns.
+- The current 72 design-pixel size is 50% larger than the previous 48-pixel size. The page content area is reduced accordingly so the buttons remain inside the card.
+- The chevrons are scaled with the button size and remain centered. Pager taps are logged with column, direction, coordinates and current page.
