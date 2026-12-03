@@ -98,8 +98,9 @@ class RecipeBrowserCard : public tessera::Card {
     lv_obj_remove_flag(category_box_, LV_OBJ_FLAG_CLICKABLE);
 
     category_label_ = ui::label(category_box_, tessera::Font::BODY_LARGE, theme::INK);
-    lv_obj_set_pos(category_label_, 0, 0);
-    lv_obj_set_size(category_label_, category_width_ - ui::px(12), category_height_);
+    lv_obj_set_pos(category_label_, 0,
+                   (category_height_ - ui::line_height(tessera::Font::BODY_LARGE)) / 2);
+    lv_obj_set_size(category_label_, category_width_ - ui::px(12), ui::line_height(tessera::Font::BODY_LARGE));
     lv_label_set_long_mode(category_label_, LV_LABEL_LONG_DOT);
     lv_obj_set_style_text_align(category_label_, LV_TEXT_ALIGN_CENTER, 0);
     ui::set_text(category_label_, plugin_->active_category_name_.empty()
@@ -348,7 +349,9 @@ class RecipeBrowserCard : public tessera::Card {
 
     char count_text[80];
     if (plugin_->total_recipes_ > 0) {
-      snprintf(count_text, sizeof(count_text), plugin_->text("result_count"),
+      const char *count_format = plugin_->total_recipes_ == 1
+          ? plugin_->text("result_count_singular") : plugin_->text("result_count");
+      snprintf(count_text, sizeof(count_text), count_format,
                static_cast<unsigned>(plugin_->total_recipes_));
     } else {
       snprintf(count_text, sizeof(count_text), "%s", plugin_->text(plugin_->status().c_str()));
