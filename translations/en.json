@@ -27,7 +27,16 @@
     "search_placeholder": "Search (coming soon)",
     "page_status": "Page %u of %u",
     "result_count": "%u recipes total",
-    "serving": "serving"
+    "serving": "serving",
+    "category_request_failed": "Could not load categories",
+    "category_filter": "Categories",
+    "category_title": "Select a category",
+    "all_recipes": "All recipes",
+    "category_count": "Categories loaded",
+    "categories_not_loaded": "Categories not loaded yet",
+    "categories_loading": "Loading categories…",
+    "categories_request_failed": "Could not request categories",
+    "categories_service_error": "Could not load categories"
   },
   "app": {
     "name": "Mealie Recipe Browser",
@@ -35,6 +44,7 @@
     "tile_browser": "Recipe browser",
     "tile_example": "A three-column overview of recipes from Mealie.",
     "card_recipe": "Recipe details",
-    "card_browser": "Recipe selection"
+    "card_browser": "Recipe selection",
+    "card_categories": "Categories"
   }
 }
