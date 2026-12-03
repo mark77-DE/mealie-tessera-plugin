@@ -466,6 +466,19 @@ class RecipeDetailCard : public tessera::Card {
     const char *titles[2] = {"ingredients", "instructions"};
     const size_t pool[2] = {st::DETAIL_MAX_INGREDIENTS, st::DETAIL_MAX_STEPS};
 
+    // A subtle separator sits in the middle of the existing gap between both columns.
+    divider_ = lv_obj_create(parent_);
+    const int divider_width = ui::px(st::DETAIL_DIVIDER_WIDTH_PX);
+    const int divider_height = std::max(0, height_ - top - ui::px(st::DETAIL_DIVIDER_BOTTOM_INSET_PX));
+    lv_obj_set_pos(divider_, ingredient_width + (gap - divider_width) / 2, top);
+    lv_obj_set_size(divider_, divider_width, divider_height);
+    lv_obj_set_style_bg_color(divider_, ui::color(st::DETAIL_DIVIDER_COLOR), 0);
+    lv_obj_set_style_bg_opa(divider_, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(divider_, 0, 0);
+    lv_obj_set_style_radius(divider_, 0, 0);
+    lv_obj_remove_flag(divider_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(divider_, LV_OBJ_FLAG_SCROLLABLE);
+
     for (int k = 0; k < 2; ++k) {
       Column &col = columns_[k];
       col.x = k == 0 ? 0 : ingredient_width + gap;
@@ -669,6 +682,7 @@ class RecipeDetailCard : public tessera::Card {
 
   void on_theme() override {
     ui::set_color(meta_, st::DETAIL_META_COLOR);
+    if (divider_) lv_obj_set_style_bg_color(divider_, ui::color(st::DETAIL_DIVIDER_COLOR), 0);
     ui::set_color(portion_label_, st::DETAIL_META_COLOR);
     style_portion_button(portion_minus_);
     style_portion_button(portion_plus_);
@@ -1001,6 +1015,7 @@ class RecipeDetailCard : public tessera::Card {
   MealieRecipeBrowser *plugin_;
   lv_obj_t *parent_ = nullptr;
   lv_obj_t *meta_ = nullptr;
+  lv_obj_t *divider_ = nullptr;
   lv_obj_t *portion_minus_ = nullptr;
   lv_obj_t *portion_minus_label_ = nullptr;
   lv_obj_t *portion_label_ = nullptr;
