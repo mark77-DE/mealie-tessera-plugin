@@ -44,6 +44,7 @@
     "tile_browser": "Rezeptbrowser",
     "tile_example": "Dreispaltige Rezeptübersicht aus Mealie.",
     "card_recipe": "Rezeptdetails",
-    "card_browser": "Rezeptauswahl"
+    "card_browser": "Rezeptauswahl",
+    "card_categories": "Kategorien"
   }
 }
