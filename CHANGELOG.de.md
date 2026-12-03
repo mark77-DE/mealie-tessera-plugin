@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.36 - 2026-12-03
+- Installierte Plugin-Version direkt neben „Mealie-Rezepte“ anzeigen.
+- Trefferanzahl unter die mittige Seitenanzeige verschieben.
+- Kategorie-Filter als größere, umrandete Box mit dunkler Schrift darstellen; auch die Kategorieeinträge vergrößern.
+
+
 ## 0.5.34 - 2026-12-03
 - Fehlende englische Übersetzungen für die Kategorieauswahl ergänzt.
 
