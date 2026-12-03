@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.37";
+static constexpr char PLUGIN_VERSION[] = "0.5.38";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -99,7 +99,7 @@ class RecipeBrowserCard : public tessera::Card {
     lv_obj_remove_flag(category_box_, LV_OBJ_FLAG_CLICKABLE);
 
     category_label_ = ui::label(category_box_, tessera::Font::BODY_LARGE, theme::INK);
-    lv_obj_set_pos(category_label_, 0, -ui::px(3));
+    lv_obj_set_pos(category_label_, 0, ui::px(3));
     lv_obj_set_size(category_label_, category_width_ - ui::px(12), category_height_);
     lv_obj_set_style_pad_all(category_label_, 0, 0);
     lv_label_set_long_mode(category_label_, LV_LABEL_LONG_DOT);
@@ -180,12 +180,12 @@ class RecipeBrowserCard : public tessera::Card {
     const int center_width = width_ - 2 * (nav_width + ui::px(st::NAV_BUTTON_INSET_PX));
     const int page_line_h = ui::line_height(st::LIST_STATUS_FONT);
     page_status_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX), footer_y_ + ui::px(8));
+    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX), footer_y_ + ui::px(14));
     lv_obj_set_size(page_status_, center_width, page_line_h);
     lv_obj_set_style_text_align(page_status_, LV_TEXT_ALIGN_CENTER, 0);
     count_label_ = ui::label(c.parent, tessera::Font::BODY_LARGE, theme::INK);
     lv_obj_set_pos(count_label_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX),
-                   footer_y_ + ui::px(8) + page_line_h);
+                   footer_y_ + ui::px(14) + page_line_h);
     lv_obj_set_size(count_label_, center_width, ui::line_height(tessera::Font::BODY_LARGE));
     lv_obj_set_style_text_align(count_label_, LV_TEXT_ALIGN_CENTER, 0);
 
