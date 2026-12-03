@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.40
+- Rezeptkarten in Tag- und Nachtmodus neutral und themeabhängig gestalten; Akzentblau nur für aktive Kategorien und abgehakte Zutaten verwenden.
+- Karten- und Buttonrahmen dezenter gestalten und Rezeptkartenflächen beim Themewechsel aktualisieren.
+- Trennlinie zwischen Zutaten und Zubereitung bis auf 4 px an den unteren Rand verlängern.
+
 ## 0.5.39
 - Breiterer Strich zwischen Zutaten und Zubereitung.
 
