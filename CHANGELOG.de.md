@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.32 - 2026-12-03
+- Rezeptübersicht: nicht verfügbare Navigationsrichtungen ausblenden; auf der ersten Seite nur Weiter, auf der letzten Seite nur Zurück. Bei nur einer Seite keine Pfeile.
+
 ## 0.5.31 - 2026-12-03
 - Dezente vertikale Trennlinie zwischen Zutaten und Zubereitung ergänzen; Breite, Farbe und unteren Randabstand zentral in `mealie_style.h` konfigurierbar machen.
 - Vorhandene Größen- und Abstandsparameter der Portions- und Spalten-Navigationsbuttons in der Style-Datei ausdrücklich dokumentieren.
