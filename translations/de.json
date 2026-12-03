@@ -35,7 +35,8 @@
     "categories_request_failed": "Kategorien konnten nicht angefordert werden",
     "categories_service_error": "Kategorien konnten nicht geladen werden",
     "page_status": "Seite %u von %u",
-    "result_count": "%u Rezepte insgesamt",
+    "result_count": "%u Rezepte",
+    "result_count_singular": "%u Rezept",
     "serving": "Portion"
   },
   "app": {
