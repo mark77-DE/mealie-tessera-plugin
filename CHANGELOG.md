@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.39
+- thicker devider.
+
 ## 0.5.38
 - Lower the category-filter label slightly within its box.
 - Move the page indicator and recipe count farther down in the footer.
