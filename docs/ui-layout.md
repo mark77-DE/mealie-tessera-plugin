@@ -52,6 +52,10 @@ The recipe detail card uses two columns. `DETAIL_COLUMN_GAP_PX` is the horizonta
 ingredients and instructions. `DETAIL_META_GAP_PX` separates preparation metadata from the
 column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 
+## Recipe overview navigation
+
+- The overview hides the previous arrow on the first page and the next arrow on the last page. If there is only one page, both arrows are hidden. Tap handling follows the same availability checks.
+
 ## Detail column separator and buttons
 
 - `DETAIL_DIVIDER_WIDTH_PX`, `DETAIL_DIVIDER_COLOR` and `DETAIL_DIVIDER_BOTTOM_INSET_PX` control the subtle vertical line between ingredients and instructions. It is centered in `DETAIL_COLUMN_GAP_PX` and ends above the card's lower edge.
