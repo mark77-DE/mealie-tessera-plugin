@@ -79,10 +79,12 @@ class RecipeBrowserCard : public tessera::Card {
     lv_obj_set_pos(title_, 0, 0);
     lv_obj_set_size(title_, width_ * 55 / 100, ui::line_height(st::LIST_TITLE_FONT));
 
-    search_placeholder_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
-    lv_obj_set_pos(search_placeholder_, width_ * 58 / 100, 0);
-    lv_obj_set_size(search_placeholder_, width_ * 42 / 100, ui::line_height(st::LIST_TITLE_FONT));
-    ui::set_text(search_placeholder_, plugin_->text("search_placeholder"));
+    category_label_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
+    lv_obj_set_pos(category_label_, width_ * 58 / 100, 0);
+    lv_obj_set_size(category_label_, width_ * 42 / 100, ui::line_height(st::LIST_TITLE_FONT));
+    lv_label_set_long_mode(category_label_, LV_LABEL_LONG_DOT);
+    ui::set_text(category_label_, plugin_->active_category_name_.empty()
+        ? plugin_->text("category_filter") : plugin_->active_category_name_.c_str());
 
     status_label_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
     lv_obj_set_pos(status_label_, 0, ui::line_height(st::LIST_TITLE_FONT) + ui::px(st::LIST_STATUS_GAP_PX));
@@ -185,7 +187,7 @@ class RecipeBrowserCard : public tessera::Card {
   void on_theme() override {
     ui::set_color(title_, st::LIST_TITLE_COLOR);
     ui::set_color(status_label_, st::LIST_STATUS_COLOR);
-    ui::set_color(search_placeholder_, st::LIST_STATUS_COLOR);
+    ui::set_color(category_label_, st::LIST_STATUS_COLOR);
     ui::set_color(page_status_, st::LIST_TITLE_COLOR);
     style_nav_button(previous_);
     style_nav_button(next_);
@@ -201,6 +203,11 @@ class RecipeBrowserCard : public tessera::Card {
     const tessera::Point p = tessera::tap_point();
     if (p.x < 0 || p.y < 0) {
       ESP_LOGW(TAG, "Tap without valid card coordinates");
+      return;
+    }
+    // The upper-right header area opens the dynamic category selector.
+    if (p.y < ui::line_height(st::LIST_TITLE_FONT) && p.x >= width_ * 58 / 100) {
+      tessera::open_card(plugin_->plugin_id(), "categories", "", tile_, plugin_->text("category_title"));
       return;
     }
     // tap_point() is relative to the card's drawing area.
@@ -367,7 +374,7 @@ class RecipeBrowserCard : public tessera::Card {
   int footer_y_ = 0;
   int footer_height_ = 0;
   lv_obj_t *title_ = nullptr;
-  lv_obj_t *search_placeholder_ = nullptr;
+  lv_obj_t *category_label_ = nullptr;
   lv_obj_t *status_label_ = nullptr;
   lv_obj_t *previous_ = nullptr;
   lv_obj_t *previous_icon_ = nullptr;
@@ -382,6 +389,136 @@ class RecipeBrowserCard : public tessera::Card {
   lv_obj_t *content_ = nullptr;
   lv_obj_t *parent_ = nullptr;
   RecipeCard cards_[MAX_VISIBLE_RECIPES];
+};
+
+class CategoryBrowserCard : public tessera::Card {
+ public:
+  explicit CategoryBrowserCard(MealieRecipeBrowser *plugin) : plugin_(plugin) {}
+
+  void open(const tessera::CardContext &c) override {
+    width_ = c.width;
+    height_ = c.height;
+    tile_ = c.tile;
+    title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
+    lv_obj_set_pos(title_, 0, 0);
+    lv_obj_set_size(title_, width_, ui::line_height(st::LIST_TITLE_FONT));
+    ui::set_text(title_, plugin_->text("category_title"));
+
+    status_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_STATUS_COLOR);
+    lv_obj_set_pos(status_, 0, ui::line_height(st::LIST_TITLE_FONT) + ui::px(st::LIST_STATUS_GAP_PX));
+    lv_obj_set_size(status_, width_, ui::line_height(st::LIST_STATUS_FONT));
+
+    const int top = ui::line_height(st::LIST_TITLE_FONT) +
+        ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
+    const int gap = ui::px(st::CARD_GAP_PX);
+    const int cols = 2;
+    const int row_h = ui::px(42);
+    const int cell_w = (width_ - gap) / cols;
+    for (size_t i = 0; i < MAX_CATEGORY_ROWS; ++i) {
+      cells_[i].panel = lv_obj_create(c.parent);
+      lv_obj_set_pos(cells_[i].panel, (static_cast<int>(i) % cols) * (cell_w + gap),
+                     top + (static_cast<int>(i) / cols) * (row_h + gap));
+      lv_obj_set_size(cells_[i].panel, cell_w, row_h);
+      lv_obj_set_style_radius(cells_[i].panel, ui::px(st::CARD_RADIUS_PX), 0);
+      lv_obj_set_style_bg_color(cells_[i].panel, ui::color(st::CARD_BG_COLOR), 0);
+      lv_obj_set_style_bg_opa(cells_[i].panel, LV_OPA_COVER, 0);
+      lv_obj_set_style_border_width(cells_[i].panel, st::CARD_BORDER_WIDTH, 0);
+      lv_obj_set_style_border_color(cells_[i].panel, ui::color(st::CARD_BORDER_COLOR), 0);
+      lv_obj_set_style_pad_all(cells_[i].panel, ui::px(st::CARD_PADDING_PX), 0);
+      lv_obj_remove_flag(cells_[i].panel, LV_OBJ_FLAG_CLICKABLE);
+      lv_obj_clear_flag(cells_[i].panel, LV_OBJ_FLAG_SCROLLABLE);
+      cells_[i].label = ui::label(cells_[i].panel, st::CARD_NAME_FONT, st::CARD_NAME_COLOR);
+      lv_obj_set_pos(cells_[i].label, 0, 0);
+      lv_obj_set_size(cells_[i].label, cell_w - 2 * ui::px(st::CARD_PADDING_PX),
+                      row_h - 2 * ui::px(st::CARD_PADDING_PX));
+      lv_label_set_long_mode(cells_[i].label, LV_LABEL_LONG_DOT);
+      lv_obj_set_style_text_align(cells_[i].label, LV_TEXT_ALIGN_CENTER, 0);
+      lv_obj_set_style_text_vertical_align(cells_[i].label, LV_TEXT_ALIGN_CENTER, 0);
+      lv_obj_add_flag(cells_[i].panel, LV_OBJ_FLAG_HIDDEN);
+    }
+    update_categories();
+    plugin_->load_categories();
+  }
+
+  void on_tick(uint32_t) override { update_categories(); }
+
+  void on_theme() override {
+    ui::set_color(title_, st::LIST_TITLE_COLOR);
+    ui::set_color(status_, st::LIST_STATUS_COLOR);
+    for (auto &cell : cells_) {
+      ui::set_color(cell.label, st::CARD_NAME_COLOR);
+      if (cell.panel) {
+        lv_obj_set_style_bg_color(cell.panel, ui::color(st::CARD_BG_COLOR), 0);
+        lv_obj_set_style_border_color(cell.panel, ui::color(st::CARD_BORDER_COLOR), 0);
+      }
+    }
+  }
+
+  bool on_back() override {
+    tessera::open_card(plugin_->plugin_id(), "browser", "", tile_, plugin_->text("screen_title"));
+    return true;
+  }
+
+  void on_tap() override {
+    const tessera::Point p = tessera::tap_point();
+    if (p.x < 0 || p.y < 0) return;
+    const int top = ui::line_height(st::LIST_TITLE_FONT) +
+        ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
+    const int gap = ui::px(st::CARD_GAP_PX);
+    const int cols = 2;
+    const int row_h = ui::px(42);
+    const int cell_w = (width_ - gap) / cols;
+    if (p.y < top || p.x >= width_) return;
+    const int col = p.x / (cell_w + gap);
+    const int row = (p.y - top) / (row_h + gap);
+    if (col < 0 || col >= cols || row < 0) return;
+    const int local_x = p.x - col * (cell_w + gap);
+    const int local_y = p.y - top - row * (row_h + gap);
+    if (local_x >= cell_w || local_y >= row_h) return;
+    const size_t index = static_cast<size_t>(row * cols + col);
+    if (index >= visible_count_) return;
+    if (index == 0) {
+      plugin_->select_category("", "");
+    } else {
+      const auto &category = plugin_->categories_[index - 1];
+      plugin_->select_category(category.id, category.name);
+    }
+    tessera::open_card(plugin_->plugin_id(), "browser", "", tile_, plugin_->text("screen_title"));
+  }
+
+ private:
+  struct Cell { lv_obj_t *panel = nullptr; lv_obj_t *label = nullptr; };
+  static constexpr size_t MAX_CATEGORY_ROWS = 24;
+  void update_categories() {
+    const auto &categories = plugin_->categories_;
+    visible_count_ = std::min(MAX_CATEGORY_ROWS, categories.size() + 1);
+    for (size_t i = 0; i < MAX_CATEGORY_ROWS; ++i) {
+      if (i >= visible_count_) {
+        lv_obj_add_flag(cells_[i].panel, LV_OBJ_FLAG_HIDDEN);
+        continue;
+      }
+      lv_obj_clear_flag(cells_[i].panel, LV_OBJ_FLAG_HIDDEN);
+      const std::string name = i == 0 ? plugin_->text("all_recipes") : categories[i - 1].name;
+      ui::set_text(cells_[i].label, name);
+      const bool active = i == 0 ? plugin_->active_category_id_.empty()
+          : categories[i - 1].id == plugin_->active_category_id_;
+      lv_obj_set_style_border_color(cells_[i].panel,
+          ui::color(active ? st::LIST_TITLE_COLOR : st::CARD_BORDER_COLOR), 0);
+    }
+    const char *status_key = "categories_not_loaded";
+    if (plugin_->categories_status_ == "loaded") status_key = "category_count";
+    else if (plugin_->categories_status_ == "loading") status_key = "categories_loading";
+    else if (plugin_->categories_status_ == "request_failed") status_key = "categories_request_failed";
+    else if (plugin_->categories_status_ == "service_error") status_key = "categories_service_error";
+    ui::set_text(status_, plugin_->text(status_key));
+  }
+
+  MealieRecipeBrowser *plugin_;
+  int width_ = 0, height_ = 0, tile_ = -1;
+  size_t visible_count_ = 0;
+  lv_obj_t *title_ = nullptr;
+  lv_obj_t *status_ = nullptr;
+  Cell cells_[MAX_CATEGORY_ROWS];
 };
 
 class RecipeDetailCard : public tessera::Card {
@@ -1052,7 +1189,34 @@ class RecipeDetailCard : public tessera::Card {
 void MealieRecipeBrowser::setup() {
   add_tile("browser", [this]() { return new RecipeBrowserTile(this); });
   add_card("browser", [this]() { return new RecipeBrowserCard(this); }, true);
+  add_card("categories", [this]() { return new CategoryBrowserCard(this); }, true);
   add_card("recipe", [this]() { return new RecipeDetailCard(this); }, true);
+}
+
+bool MealieRecipeBrowser::load_categories() {
+  if (category_request_id_ != 0) return true;
+  categories_status_ = "loading";
+  JsonDocument request;
+  request["ask"] = "call_service:mealie_tessera_bridge.get_categories";
+  category_request_id_ = tessera::send(this, request.as<JsonObjectConst>());
+  if (category_request_id_ == 0) {
+    categories_status_ = "request_failed";
+    return false;
+  }
+  ESP_LOGI(TAG, "Requested Mealie categories (request %u)", static_cast<unsigned>(category_request_id_));
+  return true;
+}
+
+void MealieRecipeBrowser::select_category(const std::string &id, const std::string &name) {
+  active_category_id_ = id;
+  active_category_name_ = name;
+  recipes_.clear();
+  total_recipes_ = 0;
+  total_pages_ = 1;
+  current_page_ = 1;
+  loaded_at_ = 0;
+  status_ = "not_loaded";
+  load_page(1);
 }
 
 bool MealieRecipeBrowser::load_recipes() {
@@ -1097,6 +1261,8 @@ void MealieRecipeBrowser::send_next_recipe_page() {
     JsonDocument request;
     request["ask"] = "call_service:mealie_tessera_bridge.get_recipes";
     request["data"]["page"] = static_cast<unsigned>(first_mealie_page + index);
+    if (!active_category_id_.empty())
+      request["data"]["category"] = active_category_id_;
     const uint32_t id = tessera::send(this, request.as<JsonObjectConst>());
     if (id) {
       recipe_request_ids_[index] = id;
@@ -1159,6 +1325,30 @@ bool MealieRecipeBrowser::load_recipe_chunk(size_t chunk) {
 
 void MealieRecipeBrowser::on_message(JsonObjectConst message) {
   const uint32_t received_id = message["re"] | 0u;
+  if (received_id != 0 && received_id == category_request_id_) {
+    category_request_id_ = 0;
+    categories_.clear();
+    if (!(message["ok"] | false)) {
+      categories_status_ = "service_error";
+      ESP_LOGW(TAG, "Mealie category request failed: %s", message["error"] | "unknown");
+    } else {
+      JsonArrayConst items = message["result"]["items"].as<JsonArrayConst>();
+      if (items.isNull()) {
+        categories_status_ = "service_error";
+      } else {
+        for (JsonObjectConst item : items) {
+          CategorySummary category;
+          category.id = item["id"] | "";
+          category.name = printable(std::string(item["name"] | ""));
+          if (!category.id.empty() && !category.name.empty())
+            categories_.push_back(std::move(category));
+        }
+        categories_status_ = "loaded";
+        ESP_LOGI(TAG, "Received %u Mealie categories", static_cast<unsigned>(categories_.size()));
+      }
+    }
+    return;
+  }
   if (received_id != 0 && received_id == detail_request_id_) {
     if (open_card_) open_card_->answer(message);
     return;
