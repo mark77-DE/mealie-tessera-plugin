@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.33 - 2026-12-03
+- Dynamische Mealie-Kategorien im eigenen Auswahlbildschirm anzeigen.
+- „Alle Rezepte“ und aktive Kategorie auswählbar machen; Kategorie-ID bei allen Rezeptseiten-Anfragen mitsenden.
+- Kategorieauswahl und Rezeptübersicht miteinander verknüpfen.
+
 ## 0.5.32 - 2026-12-03
 - Rezeptübersicht: nicht verfügbare Navigationsrichtungen ausblenden; auf der ersten Seite nur Weiter, auf der letzten Seite nur Zurück. Bei nur einer Seite keine Pfeile.
 
