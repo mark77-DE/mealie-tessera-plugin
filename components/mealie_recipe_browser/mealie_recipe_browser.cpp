@@ -455,6 +455,13 @@ class RecipeDetailCard : public tessera::Card {
     const int heading_h = ui::line_height(st::DETAIL_HEADING_FONT);
     const int rows_top = top + heading_h + ui::px(st::DETAIL_HEADING_GAP_PX);
     const int pager_h = ui::px(st::PAGER_BUTTON_PX);
+    // Keep the chevrons centered when the pager buttons are scaled from the 48 px baseline.
+    previous_points_[0] = {pager_h * 29 / 48, pager_h * 14 / 48};
+    previous_points_[1] = {pager_h * 19 / 48, pager_h * 24 / 48};
+    previous_points_[2] = {pager_h * 29 / 48, pager_h * 34 / 48};
+    next_points_[0] = {pager_h * 19 / 48, pager_h * 14 / 48};
+    next_points_[1] = {pager_h * 29 / 48, pager_h * 24 / 48};
+    next_points_[2] = {pager_h * 19 / 48, pager_h * 34 / 48};
     const int rows_h = height_ - rows_top - pager_h - ui::px(st::PAGER_GAP_PX);
     const char *titles[2] = {"ingredients", "instructions"};
     const size_t pool[2] = {st::DETAIL_MAX_INGREDIENTS, st::DETAIL_MAX_STEPS};
@@ -701,10 +708,16 @@ class RecipeDetailCard : public tessera::Card {
       Column &col = columns_[k];
       if (col.starts.size() > 1) {
         if (inside(p, col.prev_x, col.pager_y, pager, pager)) {
+          ESP_LOGI(TAG, "Pager tap: column=%s direction=PREVIOUS point=(%d,%d) page=%u/%u",
+                   k == 0 ? "ingredients" : "instructions", p.x, p.y,
+                   static_cast<unsigned>(col.page + 1), static_cast<unsigned>(col.starts.size()));
           if (col.page > 0) { --col.page; place(col); }
           return;
         }
         if (inside(p, col.next_x, col.pager_y, pager, pager)) {
+          ESP_LOGI(TAG, "Pager tap: column=%s direction=NEXT point=(%d,%d) page=%u/%u",
+                   k == 0 ? "ingredients" : "instructions", p.x, p.y,
+                   static_cast<unsigned>(col.page + 1), static_cast<unsigned>(col.starts.size()));
           if (col.page + 1 < col.starts.size()) { ++col.page; place(col); }
           return;
         }
