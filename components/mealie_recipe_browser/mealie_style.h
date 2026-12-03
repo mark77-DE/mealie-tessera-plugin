@@ -23,8 +23,8 @@ namespace esphome::mealie_recipe_browser::style {
 // ---------------------------------------------------------------------------------------------------------------
 // Rezeptübersicht (Vollbild-Liste)
  // Schrift und Farbe des Seitentitels sowie der Status-/Trefferzeile.
- // LIST_STATUS_GAP_PX: Abstand zwischen Titelzeile und Statuszeile.
- // LIST_TOP_GAP_PX: zusätzlicher Abstand zwischen Statuszeile und erster Rezeptkarte.
+ // LIST_TOP_GAP_PX: Abstand zwischen Kopfzeile (Titel/Filterbox) und erster Rezeptkarte.
+ // Die Trefferanzahl steht zusammen mit der Seitenanzeige im unteren Navigationsbereich.
 // ---------------------------------------------------------------------------------------------------------------
 constexpr tessera::Font LIST_TITLE_FONT = tessera::Font::HEADLINE;
 constexpr theme::Role LIST_TITLE_COLOR = theme::INK;
