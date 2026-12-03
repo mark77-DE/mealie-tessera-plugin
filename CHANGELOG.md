@@ -2,7 +2,7 @@
 
 ## 0.5.36
 - Show the installed plugin version beside the recipe-browser title.
-- Move the result count below the centered page indicator and enlarge the category controls with dark text.
+- Move the result count below the centered page indicator; use singular/plural wording and enlarge the category controls with dark text.
 
 
 ## 0.5.34
