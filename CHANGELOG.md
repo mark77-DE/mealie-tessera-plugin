@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.36
+- Show the installed plugin version beside the recipe-browser title.
+- Move the result count below the centered page indicator and enlarge the category controls with dark text.
+
+
 ## 0.5.34
 - Add the required English category-card translation and category-picker strings.
 
