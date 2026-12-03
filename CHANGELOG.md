@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.32
+- Show only the available previous/next navigation arrow on the recipe overview: no previous arrow on the first page, no next arrow on the last page, and no arrows when there is only one page.
+- Apply the same availability checks to the corresponding touch hit areas.
+
+## 0.5.31
+- Add a subtle one-pixel divider between the ingredients and preparation columns in the recipe detail view.
+- Keep the divider aligned within the existing column gap and update its colour with the active theme.
+
+## 0.5.30
+- Enlarge the ingredients and preparation page-navigation buttons in the recipe detail view from 48 to 72 design pixels.
+- Scale the chevrons proportionally and add tap diagnostics for navigation.
+
 ## 0.5.29 - 2026-12-02
 - Add plus/minus serving controls to the recipe detail view.
 - Recalculate structured ingredient quantities from the recipe's original serving count through the Mealie Tessera Bridge; leave unparsed free-text ingredients unchanged.
