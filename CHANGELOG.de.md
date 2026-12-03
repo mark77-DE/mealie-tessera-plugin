@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.31 - 2026-12-03
+- Dezente vertikale Trennlinie zwischen Zutaten und Zubereitung ergänzen; Breite, Farbe und unteren Randabstand zentral in `mealie_style.h` konfigurierbar machen.
+- Vorhandene Größen- und Abstandsparameter der Portions- und Spalten-Navigationsbuttons in der Style-Datei ausdrücklich dokumentieren.
+
 ## 0.5.30 - 2026-12-03
 - Vor-/Zurück-Buttons in Zutaten- und Zubereitungsspalte um 50 % auf 72 Design-Pixel vergrößern.
 - Pfeile proportional skalieren und mittig ausrichten; erkannte Pager-Taps mit Spalte, Richtung und Seitenstand protokollieren.
