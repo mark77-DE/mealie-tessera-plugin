@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.38 - 2026-12-03
+- Kategorien-Beschriftung innerhalb der Box etwas nach unten verschieben.
+- Seitenanzeige und Rezeptanzahl im unteren Bereich weiter nach unten setzen.
+
 ## 0.5.37 - 2026-12-03
 - Versionsnummer in die native Tessera-Kartenüberschrift übernehmen; doppelte interne Überschrift entfernen.
 - Kategorien-Filter nach oben links verschieben und Beschriftung vertikal zentrieren.
