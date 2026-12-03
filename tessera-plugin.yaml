@@ -1,5 +1,5 @@
 id: mealie_recipe_browser
-version: 0.5.32
+version: 0.5.33
 api: "0.28"
 icon: chef-hat
 maintainer: mark77-DE
@@ -27,4 +27,5 @@ tiles:
 
 cards:
   - { id: browser, name: card_browser }
+  - { id: categories, name: card_categories }
   - { id: recipe, name: card_recipe }
