@@ -37,6 +37,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
  private:
   friend class RecipeDetailCard;
   friend class RecipeBrowserCard;
+  friend class CategoryBrowserCard;
   friend class RecipeBrowserTile;
   static constexpr size_t MEALIE_PAGES_PER_VIEW = 5;
   static constexpr size_t MAX_RECIPES = 20;
