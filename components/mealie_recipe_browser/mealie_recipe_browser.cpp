@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.39";
+static constexpr char PLUGIN_VERSION[] = "0.5.40";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -218,8 +218,7 @@ class RecipeBrowserCard : public tessera::Card {
     style_nav_icon(previous_icon_);
     style_nav_icon(next_icon_);
     for (auto &card : cards_) {
-      ui::set_color(card.name, st::CARD_NAME_COLOR);
-      ui::set_color(card.meta, st::CARD_META_COLOR);
+      apply_card_colors(card);
     }
   }
 
@@ -479,8 +478,10 @@ class CategoryBrowserCard : public tessera::Card {
       if (cell.panel) {
         lv_obj_set_style_bg_color(cell.panel, ui::color(st::CARD_BG_COLOR), 0);
         lv_obj_set_style_border_color(cell.panel, ui::color(st::CARD_BORDER_COLOR), 0);
+        lv_obj_set_style_border_width(cell.panel, st::CARD_BORDER_WIDTH, 0);
       }
     }
+    update_categories();
   }
 
   bool on_back() override {
@@ -532,7 +533,9 @@ class CategoryBrowserCard : public tessera::Card {
       const bool active = i == 0 ? plugin_->active_category_id_.empty()
           : categories[i - 1].id == plugin_->active_category_id_;
       lv_obj_set_style_border_color(cells_[i].panel,
-          ui::color(active ? st::LIST_TITLE_COLOR : st::CARD_BORDER_COLOR), 0);
+          ui::color(active ? st::CATEGORY_ACTIVE_BORDER_COLOR : st::CARD_BORDER_COLOR), 0);
+      lv_obj_set_style_border_width(cells_[i].panel,
+          active ? st::CATEGORY_ACTIVE_BORDER_WIDTH : st::CARD_BORDER_WIDTH, 0);
     }
     const char *status_key = "categories_not_loaded";
     if (plugin_->categories_status_ == "loaded") status_key = "category_count";
