@@ -412,7 +412,7 @@ class CategoryBrowserCard : public tessera::Card {
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
     const int cols = 2;
-    const int row_h = ui::px(42);
+    const int row_h = ui::px(34);
     const int cell_w = (width_ - gap) / cols;
     for (size_t i = 0; i < MAX_CATEGORY_ROWS; ++i) {
       cells_[i].panel = lv_obj_create(c.parent);
@@ -433,7 +433,6 @@ class CategoryBrowserCard : public tessera::Card {
                       row_h - 2 * ui::px(st::CARD_PADDING_PX));
       lv_label_set_long_mode(cells_[i].label, LV_LABEL_LONG_DOT);
       lv_obj_set_style_text_align(cells_[i].label, LV_TEXT_ALIGN_CENTER, 0);
-      lv_obj_set_style_text_vertical_align(cells_[i].label, LV_TEXT_ALIGN_CENTER, 0);
       lv_obj_add_flag(cells_[i].panel, LV_OBJ_FLAG_HIDDEN);
     }
     update_categories();
@@ -466,7 +465,7 @@ class CategoryBrowserCard : public tessera::Card {
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
     const int cols = 2;
-    const int row_h = ui::px(42);
+    const int row_h = ui::px(34);
     const int cell_w = (width_ - gap) / cols;
     if (p.y < top || p.x >= width_) return;
     const int col = p.x / (cell_w + gap);
