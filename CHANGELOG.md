@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.37
+- Put the plugin version in Tessera's native card title and remove the duplicate in-card title.
+- Move the category filter to the upper-left and vertically center its label.
+
+
 ## 0.5.36
 - Show the installed plugin version beside the recipe-browser title.
 - Move the result count below the centered page indicator; use singular/plural wording and enlarge the category controls with dark text.
