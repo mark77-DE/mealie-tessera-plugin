@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.33
+- Add a dynamic Mealie category picker with an “All recipes” option.
+- Pass the selected category ID to every paged recipe-list request.
+
 ## 0.5.32
 - Show only the available previous/next navigation arrow on the recipe overview: no previous arrow on the first page, no next arrow on the last page, and no arrows when there is only one page.
 - Apply the same availability checks to the corresponding touch hit areas.
