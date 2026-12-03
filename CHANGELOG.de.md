@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.37 - 2026-12-03
+- Versionsnummer in die native Tessera-Kartenüberschrift übernehmen; doppelte interne Überschrift entfernen.
+- Kategorien-Filter nach oben links verschieben und Beschriftung vertikal zentrieren.
+
+
 ## 0.5.36 - 2026-12-03
 - Installierte Plugin-Version direkt neben „Mealie-Rezepte“ anzeigen.
 - Trefferanzahl unter die mittige Seitenanzeige verschieben und Einzahl/Mehrzahl korrekt anzeigen (z. B. „1 Rezept“, „84 Rezepte“).
