@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.34 - 2026-12-03
+- Fehlende englische Übersetzungen für die Kategorieauswahl ergänzt.
+
 ## 0.5.33 - 2026-12-03
 - Dynamische Mealie-Kategorien im eigenen Auswahlbildschirm anzeigen.
 - „Alle Rezepte“ und aktive Kategorie auswählbar machen; Kategorie-ID bei allen Rezeptseiten-Anfragen mitsenden.
