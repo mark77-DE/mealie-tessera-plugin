@@ -216,18 +216,18 @@ class RecipeBrowserCard : public tessera::Card {
              next_x_, next_x_ + nav_width, nav_y, nav_y + nav_height,
              static_cast<unsigned>(plugin_->current_page_),
              static_cast<unsigned>(plugin_->total_pages_));
-    if (p.x >= previous_x_ && p.x < previous_x_ + nav_width &&
+    if (plugin_->current_page_ > 1 &&
+        p.x >= previous_x_ && p.x < previous_x_ + nav_width &&
         p.y >= nav_y && p.y < nav_y + nav_height) {
-      ESP_LOGI(TAG, "Tap result: PREVIOUS %s",
-               plugin_->current_page_ > 1 ? "enabled" : "disabled");
-      if (plugin_->current_page_ > 1) plugin_->load_page(plugin_->current_page_ - 1);
+      ESP_LOGI(TAG, "Tap result: PREVIOUS enabled");
+      plugin_->load_page(plugin_->current_page_ - 1);
       return;
     }
-    if (p.x >= next_x_ && p.x < next_x_ + nav_width &&
+    if (plugin_->current_page_ < plugin_->total_pages_ &&
+        p.x >= next_x_ && p.x < next_x_ + nav_width &&
         p.y >= nav_y && p.y < nav_y + nav_height) {
-      ESP_LOGI(TAG, "Tap result: NEXT %s",
-               plugin_->current_page_ < plugin_->total_pages_ ? "enabled" : "disabled");
-      if (plugin_->current_page_ < plugin_->total_pages_) plugin_->load_page(plugin_->current_page_ + 1);
+      ESP_LOGI(TAG, "Tap result: NEXT enabled");
+      plugin_->load_page(plugin_->current_page_ + 1);
       return;
     }
     if (p.y >= footer_y_) {
@@ -330,10 +330,22 @@ class RecipeBrowserCard : public tessera::Card {
     ui::set_text(page_status_, page_text);
     const bool can_go_back = plugin_->current_page_ > 1;
     const bool can_go_forward = plugin_->current_page_ < plugin_->total_pages_;
-    lv_obj_set_style_border_color(previous_, ui::color(can_go_back ? st::CARD_BORDER_COLOR : st::LIST_STATUS_COLOR), 0);
-    lv_obj_set_style_line_color(previous_icon_, ui::color(can_go_back ? st::LIST_TITLE_COLOR : st::LIST_STATUS_COLOR), 0);
-    lv_obj_set_style_border_color(next_, ui::color(can_go_forward ? st::CARD_BORDER_COLOR : st::LIST_STATUS_COLOR), 0);
-    lv_obj_set_style_line_color(next_icon_, ui::color(can_go_forward ? st::LIST_TITLE_COLOR : st::LIST_STATUS_COLOR), 0);
+    // Hide unavailable directions completely: first page shows only next, last only previous.
+    // A single-page result set has no navigation arrows at all.
+    if (can_go_back) {
+      lv_obj_clear_flag(previous_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_clear_flag(previous_icon_, LV_OBJ_FLAG_HIDDEN);
+    } else {
+      lv_obj_add_flag(previous_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_add_flag(previous_icon_, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (can_go_forward) {
+      lv_obj_clear_flag(next_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_clear_flag(next_icon_, LV_OBJ_FLAG_HIDDEN);
+    } else {
+      lv_obj_add_flag(next_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_add_flag(next_icon_, LV_OBJ_FLAG_HIDDEN);
+    }
 
     const size_t rows = (recipes.size() + st::CARD_COLUMNS - 1) / st::CARD_COLUMNS;
     const int gap = ui::px(st::CARD_GAP_PX);
