@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.38
+- Lower the category-filter label slightly within its box.
+- Move the page indicator and recipe count farther down in the footer.
+
 ## 0.5.37
 - Put the plugin version in Tessera's native card title and remove the duplicate in-card title.
 - Move the category filter to the upper-left and vertically center its label.
