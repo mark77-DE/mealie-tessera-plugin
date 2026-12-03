@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.40
+- Use neutral, theme-aware recipe cards in both light and dark modes; reserve the accent colour for active category selection and checked ingredients.
+- Refine card and control outlines and refresh recipe-card surfaces when the theme changes.
+- Extend the ingredient/instruction divider to 4 px from the bottom edge.
+
 ## 0.5.39
 - thicker devider.
 
