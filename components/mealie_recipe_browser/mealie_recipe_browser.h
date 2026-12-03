@@ -12,11 +12,18 @@ struct RecipeSummary {
   uint32_t total_seconds = 0;
   float servings = 0;
 };
+struct CategorySummary {
+  std::string id;  // Mealie category ID, passed to the HA recipe-list service.
+  std::string name;
+};
 class MealieRecipeBrowser : public Component, public tessera::Plugin {
  public:
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
   bool load_recipes();
+  bool load_categories();
+  void select_category(const std::string &id, const std::string &name);
+  const std::vector<CategorySummary> &categories() const { return categories_; }
   // Called whenever the tile is created again (page change, card closed): keeps the list and the page that are
   // shown and fetches only when nothing is there yet or the list is older than RECIPE_REFRESH_MS.
   bool ensure_loaded();
@@ -35,6 +42,11 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   static constexpr size_t MAX_RECIPES = 20;
   static constexpr uint32_t RECIPE_REFRESH_MS = 5 * 60 * 1000;
   std::string status_ = "not_loaded";
+  std::string categories_status_ = "not_loaded";
+  std::string active_category_id_;
+  std::string active_category_name_;
+  std::vector<CategorySummary> categories_;
+  uint32_t category_request_id_ = 0;
   std::string selected_recipe_id_;
   float selected_servings_ = 0.0f;
   float base_servings_ = 0.0f;
