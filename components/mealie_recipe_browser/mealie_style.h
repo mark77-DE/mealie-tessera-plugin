@@ -98,7 +98,7 @@ constexpr theme::Role DETAIL_DONE_COLOR = theme::MUTED;                   // tex
 constexpr int DETAIL_META_GAP_PX = 16;      // meta line -> headings
 constexpr int DETAIL_COLUMN_GAP_PX = 32;    // between the two columns
 // Subtle vertical separator centered in the column gap; the bottom inset keeps it off the card edge.
-constexpr int DETAIL_DIVIDER_WIDTH_PX = 1;
+constexpr int DETAIL_DIVIDER_WIDTH_PX = 4;
 constexpr int DETAIL_DIVIDER_BOTTOM_INSET_PX = 22;
 constexpr theme::Role DETAIL_DIVIDER_COLOR = theme::LINE;
 constexpr int DETAIL_HEADING_GAP_PX = 10;   // heading -> first row
