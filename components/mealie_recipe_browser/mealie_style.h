@@ -97,14 +97,19 @@ constexpr theme::Role DETAIL_TEXT_COLOR = theme::INK;
 constexpr theme::Role DETAIL_DONE_COLOR = theme::MUTED;                   // text of a ticked item (also struck through)
 constexpr int DETAIL_META_GAP_PX = 16;      // meta line -> headings
 constexpr int DETAIL_COLUMN_GAP_PX = 32;    // between the two columns
+// Subtle vertical separator centered in the column gap; the bottom inset keeps it off the card edge.
+constexpr int DETAIL_DIVIDER_WIDTH_PX = 1;
+constexpr int DETAIL_DIVIDER_BOTTOM_INSET_PX = 22;
+constexpr theme::Role DETAIL_DIVIDER_COLOR = theme::LINE;
 constexpr int DETAIL_HEADING_GAP_PX = 10;   // heading -> first row
 constexpr int DETAIL_INGREDIENT_SHARE = 40; // percent of the width for the ingredient column
 constexpr int DETAIL_ROW_GAP_PX = 10;       // between two rows
 
 // Zutaten-Checkboxen: CHECK_SIZE_PX = Kästchengröße, CHECK_GAP_PX = Abstand zum Zutatentext.
  // CHECK_*_COLOR steuert Rahmen, Häkchenfläche und Häkchenfarbe.
- // PAGER_* darunter steuert die Seitennavigation, falls eine Spalte mehr Einträge enthält,
- // als gleichzeitig angezeigt werden können.
+ // PORTION_BUTTON_* steuert Größe und Abstand der +/- Portions-Buttons.
+ // PAGER_* steuert Größe, Abstand und Schrift der Seitennavigation je Spalte.
+ // NAV_BUTTON_RADIUS_PX und CARD_BORDER_WIDTH werden von allen Detail-Buttons mitverwendet.
 constexpr int CHECK_SIZE_PX = 32;
 constexpr int CHECK_GAP_PX = 14;            // box -> text
 constexpr int CHECK_RADIUS_PX = 8;
