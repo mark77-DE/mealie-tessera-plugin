@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.41
+- Kategorie Box kleiner
+  
 ## 0.5.40
 - Rezeptkarten in Tag- und Nachtmodus neutral und themeabhängig gestalten; Akzentblau nur für aktive Kategorien und abgehakte Zutaten verwenden.
 - Karten- und Buttonrahmen dezenter gestalten und Rezeptkartenflächen beim Themewechsel aktualisieren.
