@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.39
+- Breiterer Strich zwischen Zutaten und Zubereitung.
+
 ## 0.5.38 - 2026-12-03
 - Kategorien-Beschriftung innerhalb der Box etwas nach unten verschieben.
 - Seitenanzeige und Rezeptanzahl im unteren Bereich weiter nach unten setzen.
