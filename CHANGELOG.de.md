@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.30 - 2026-12-03
+- Vor-/Zurück-Buttons in Zutaten- und Zubereitungsspalte um 50 % auf 72 Design-Pixel vergrößern.
+- Pfeile proportional skalieren und mittig ausrichten; erkannte Pager-Taps mit Spalte, Richtung und Seitenstand protokollieren.
+
+
 ## 0.5.29 - 2026-12-02
 - Portionsauswahl in der Rezeptdetailansicht mit Plus-/Minus-Tasten ergänzen.
 - Zutatenmengen anhand der ursprünglichen Portionszahl über die Mealie Tessera Bridge neu berechnen lassen; nicht geparste Freitext-Zutaten bleiben unverändert.
