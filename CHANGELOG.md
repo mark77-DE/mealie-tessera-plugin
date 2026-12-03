@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.41
+- Resize category box
+
 ## 0.5.40
 - Use neutral, theme-aware recipe cards in both light and dark modes; reserve the accent colour for active category selection and checked ingredients.
 - Refine card and control outlines and refresh recipe-card surfaces when the theme changes.
