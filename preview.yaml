@@ -13,30 +13,30 @@ commands:
     total_pages: 12
     per_page: 4
     items:
-      - { id: bl-tterteig-pie-mit-hackfleisch-spinatf-llung, name: "Blätterteig-Pie mit Hackfleisch-Spinat-Füllung", seconds: 0, servings: 0 }
-      - { id: cremige-knoblauch-pasta, name: "Cremige Knoblauch-Pasta", seconds: 1500, servings: 2 }
-      - { id: ofengemuese-mit-kraeutern, name: "Ofengemüse mit Kräutern", seconds: 2700, servings: 3 }
-      - { id: mediterraner-nudelsalat, name: "Mediterraner Nudelsalat mit Tomaten und Rucola", seconds: 1200, servings: 4 }
-      - { id: cremige-kuerbissuppe, name: "Cremige Kürbissuppe", seconds: 2100, servings: 6 }
-      - { id: ofenkartoffeln-rosmarin, name: "Knusprige Ofenkartoffeln mit Rosmarin", seconds: 2400, servings: 2 }
-      - { id: couscous-salat, name: "Bunter Couscous-Salat mit geröstetem Gemüse", seconds: 1800, servings: 4 }
-      - { id: schokoladenkuchen, name: "Schokoladenkuchen mit flüssigem Kern", seconds: 1500, servings: 6 }
-      - { id: gemuese-lasagne, name: "Gemüse-Lasagne", seconds: 3600, servings: 4 }
-      - { id: kartoffelgratin, name: "Kartoffelgratin mit Bergkäse", seconds: 3000, servings: 4 }
-      - { id: tomaten-mozzarella-salat, name: "Tomaten-Mozzarella-Salat", seconds: 600, servings: 2 }
-      - { id: linseneintopf, name: "Herzhafter Linseneintopf", seconds: 2700, servings: 4 }
-      - { id: apfelpfannkuchen, name: "Apfelpfannkuchen", seconds: 1200, servings: 3 }
-      - { id: haehnchen-curry, name: "Hähnchen-Curry mit Reis", seconds: 2400, servings: 4 }
-      - { id: kuerbisrisotto, name: "Cremiges Kürbisrisotto", seconds: 2100, servings: 3 }
-      - { id: pizza-margherita, name: "Pizza Margherita", seconds: 1800, servings: 2 }
-      - { id: brokkoli-auflauf, name: "Brokkoli-Auflauf", seconds: 2400, servings: 4 }
-      - { id: pancakes, name: "Fluffige Pancakes", seconds: 900, servings: 4 }
-      - { id: gemuesesuppe, name: "Bunte Gemüsesuppe", seconds: 1800, servings: 4 }
-      - { id: wraps, name: "Wraps mit Ofengemüse", seconds: 1500, servings: 2 }
-      - { id: zitronenkuchen, name: "Saftiger Zitronenkuchen", seconds: 3000, servings: 8 }
-      - { id: falafel, name: "Falafel mit Joghurtsauce", seconds: 2400, servings: 4 }
-      - { id: bratkartoffeln, name: "Bratkartoffeln mit Kräutern", seconds: 1800, servings: 2 }
-      - { id: haferkekse, name: "Knusprige Haferkekse", seconds: 1500, servings: 20 }
+      - { id: bl-tterteig-pie-mit-hackfleisch-spinatf-llung, name: "Blätterteig-Pie mit Hackfleisch-Spinat-Füllung", prep_seconds: 1800, seconds: 172800, servings: 0 }
+      - { id: cremige-knoblauch-pasta, name: "Cremige Knoblauch-Pasta", prep_seconds: 600, seconds: 1500, servings: 2 }
+      - { id: ofengemuese-mit-kraeutern, name: "Ofengemüse mit Kräutern", prep_seconds: 1200, seconds: 2700, servings: 3 }
+      - { id: mediterraner-nudelsalat, name: "Mediterraner Nudelsalat mit Tomaten und Rucola", prep_seconds: 600, seconds: 1200, servings: 4 }
+      - { id: cremige-kuerbissuppe, name: "Cremige Kürbissuppe", prep_seconds: 900, seconds: 2100, servings: 6 }
+      - { id: ofenkartoffeln-rosmarin, name: "Knusprige Ofenkartoffeln mit Rosmarin", prep_seconds: 1200, seconds: 2400, servings: 2 }
+      - { id: couscous-salat, name: "Bunter Couscous-Salat mit geröstetem Gemüse", prep_seconds: 900, seconds: 1800, servings: 4 }
+      - { id: schokoladenkuchen, name: "Schokoladenkuchen mit flüssigem Kern", prep_seconds: 600, seconds: 1500, servings: 6 }
+      - { id: gemuese-lasagne, name: "Gemüse-Lasagne", prep_seconds: 1500, seconds: 3600, servings: 4 }
+      - { id: kartoffelgratin, name: "Kartoffelgratin mit Bergkäse", prep_seconds: 1500, seconds: 3000, servings: 4 }
+      - { id: tomaten-mozzarella-salat, name: "Tomaten-Mozzarella-Salat", prep_seconds: 300, seconds: 600, servings: 2 }
+      - { id: linseneintopf, name: "Herzhafter Linseneintopf", prep_seconds: 1200, seconds: 2700, servings: 4 }
+      - { id: apfelpfannkuchen, name: "Apfelpfannkuchen", prep_seconds: 600, seconds: 1200, servings: 3 }
+      - { id: haehnchen-curry, name: "Hähnchen-Curry mit Reis", prep_seconds: 1200, seconds: 2400, servings: 4 }
+      - { id: kuerbisrisotto, name: "Cremiges Kürbisrisotto", prep_seconds: 900, seconds: 2100, servings: 3 }
+      - { id: pizza-margherita, name: "Pizza Margherita", prep_seconds: 900, seconds: 1800, servings: 2 }
+      - { id: brokkoli-auflauf, name: "Brokkoli-Auflauf", prep_seconds: 1200, seconds: 2400, servings: 4 }
+      - { id: pancakes, name: "Fluffige Pancakes", prep_seconds: 300, seconds: 900, servings: 4 }
+      - { id: gemuesesuppe, name: "Bunte Gemüsesuppe", prep_seconds: 900, seconds: 1800, servings: 4 }
+      - { id: wraps, name: "Wraps mit Ofengemüse", prep_seconds: 600, seconds: 1500, servings: 2 }
+      - { id: zitronenkuchen, name: "Saftiger Zitronenkuchen", prep_seconds: 1500, seconds: 3000, servings: 8 }
+      - { id: falafel, name: "Falafel mit Joghurtsauce", prep_seconds: 1200, seconds: 2400, servings: 4 }
+      - { id: bratkartoffeln, name: "Bratkartoffeln mit Kräutern", prep_seconds: 900, seconds: 1800, servings: 2 }
+      - { id: haferkekse, name: "Knusprige Haferkekse", prep_seconds: 600, seconds: 1500, servings: 20 }
 
   "call_service:mealie_tessera_bridge.get_categories":
     items:
