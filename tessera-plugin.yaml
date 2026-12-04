@@ -16,7 +16,6 @@ permissions:
     - call_service:mealie_tessera_bridge.get_recipes
     - call_service:mealie_tessera_bridge.get_categories
     - call_service:mealie_tessera_bridge.get_recipe
-  read_entities: [switch]
   home_assistant_actions: [switch.turn_on, switch.turn_off]
 
 tiles:
