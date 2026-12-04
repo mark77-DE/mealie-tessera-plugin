@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.50 - 2026-12-04
+- Portionen in der Rezeptübersicht durch Zubereitungszeit links und Gesamtzeit rechts ersetzen; auch mehrtägige Zeitangaben unterstützen.
+- Metadatenzeile für die 105 px hohen Karten auf 62 Design-Pixel nach unten verschieben.
+
 ## 0.5.49 - 2026-12-04
 - Höhe der Boxen angepasst
 
