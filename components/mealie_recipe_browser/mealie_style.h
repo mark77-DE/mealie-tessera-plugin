@@ -62,7 +62,7 @@ constexpr theme::Role CARD_ACCENT_NAME_COLOR = theme::ON_ACCENT;  // Rezeptname 
 constexpr theme::Role CARD_ACCENT_META_COLOR = theme::ON_ACCENT;  // Zeit/Portionen auf der Akzentfläche
 constexpr int CARD_COLUMNS = 4;                 // vier Spalten ergeben bei 20 Rezepten fünf vollständige Reihen
 constexpr int CARD_GAP_PX = 8;                   // horizontaler und vertikaler Abstand zwischen Karten
-constexpr int CARD_HEIGHT_PX = 80;                // Kartenhöhe; mehr Höhe schafft Platz für längere Namen
+constexpr int CARD_HEIGHT_PX = 105;                // Kartenhöhe; mehr Höhe schafft Platz für längere Namen
 constexpr int CARD_RADIUS_PX = 12;                // Eckenradius: 0 = eckig, größere Werte = runder
 constexpr int CARD_PADDING_PX = 6;                // Innenabstand zwischen Kartenrand und Text
 constexpr int CARD_BORDER_WIDTH = 1;              // feiner, zurückhaltender Rahmen
