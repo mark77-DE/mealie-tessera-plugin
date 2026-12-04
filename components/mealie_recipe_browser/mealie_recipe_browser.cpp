@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.50";
+static constexpr char PLUGIN_VERSION[] = "0.5.51";
 
 static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugin,
                                     char *out, size_t out_size) {
