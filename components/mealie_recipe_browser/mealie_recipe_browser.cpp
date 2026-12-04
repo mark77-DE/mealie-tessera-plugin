@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.44";
+static constexpr char PLUGIN_VERSION[] = "0.5.45";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -51,6 +51,11 @@ class RecipeBrowserTile : public tessera::Tile {
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
     plugin_->cooking_mode_entity_ = c.entity ? c.entity : "";
+    plugin_->excluded_categories_.clear();
+    for (JsonVariantConst value : c.options["exclude_categories"].as<JsonArrayConst>()) {
+      const char *name = value | "";
+      if (name && *name) plugin_->excluded_categories_.emplace_back(name);
+    }
     const int title_h = ui::line_height(st::LIST_TITLE_FONT);
     title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
     ui::set_text(title_, plugin_->text("screen_title"));
@@ -1378,6 +1383,10 @@ void MealieRecipeBrowser::send_next_recipe_page() {
     request["data"]["page"] = static_cast<unsigned>(first_mealie_page + index);
     if (!active_category_id_.empty())
       request["data"]["category"] = active_category_id_;
+    if (!excluded_categories_.empty()) {
+      JsonArray excluded = request["data"]["exclude_categories"].to<JsonArray>();
+      for (const auto &name : excluded_categories_) excluded.add(name);
+    }
     const uint32_t id = tessera::send(this, request.as<JsonObjectConst>());
     if (id) {
       recipe_request_ids_[index] = id;
