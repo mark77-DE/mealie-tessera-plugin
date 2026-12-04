@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.44 - 2026-12-04
+- Widen the cooking-mode label so the full word “Kochmodus” is visible on the recipe detail card.
+
 ## 0.5.43 - 2026-12-04
 - Add a Home Assistant-backed cooking-mode toggle to the recipe detail card.
 - Read the selected HA switch state so automation-driven changes are reflected on the display.
