@@ -73,8 +73,9 @@ constexpr theme::Role CARD_NAME_COLOR = theme::INK;      // Name; aktiv nur bei 
 constexpr int CARD_NAME_HEIGHT_PX = 46;            // reservierte Texthöhe für den Namen (bis zu zwei Zeilen)
 constexpr tessera::Font CARD_META_FONT = tessera::Font::BODY; // Schriftgröße für Zeit und Portionen
 constexpr theme::Role CARD_META_COLOR = theme::MUTED;   // Metadaten; aktiv nur bei Schalter = false
-constexpr int CARD_META_Y_PX = 46;                 // vertikale Position der Metadaten ab Kartenoberkante
-constexpr int CARD_META_HEIGHT_PX = 18;            // reservierte Texthöhe für Zeit und Portionen
+constexpr int CARD_META_Y_PX = 62;                 // vertikale Position der Metadaten ab Kartenoberkante
+constexpr int CARD_META_COLUMN_GAP_PX = 8;         // Abstand zwischen Zubereitungs- und Gesamtzeit
+constexpr int CARD_META_HEIGHT_PX = 18;            // reservierte Texthöhe für die Zeitangaben
 
 // Fußnavigation: quadratische Touchflächen; die Pfeile werden als Linien gezeichnet.
  // Größe und Einrückung beeinflussen auch die tatsächlich geprüften Touchbereiche.
