@@ -15,8 +15,9 @@ The plugin targets the 1280 × 800 GUITION JC8012P4A1. Tessera scales design pix
 
 ## Recipe grid
 
-The list displays up to **20 recipes** in three columns. Three columns preserve useful width for
-long German recipe names. The seventh row contains the remaining two cards.
+The list displays up to **20 recipes** in four columns and five complete rows. This avoids an
+incomplete final row while keeping the existing fixed card height of 80 design pixels. Check long
+German recipe names in the official preview because each card is narrower than in the three-column layout.
 
 - `CARD_COLUMNS`: number of columns.
 - `CARD_GAP_PX`: horizontal and vertical gap between neighboring cards.
