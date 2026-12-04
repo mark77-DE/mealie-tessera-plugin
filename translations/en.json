@@ -37,7 +37,11 @@
     "categories_not_loaded": "Categories not loaded yet",
     "categories_loading": "Loading categories…",
     "categories_request_failed": "Could not request categories",
-    "categories_service_error": "Could not load categories"
+    "categories_service_error": "Could not load categories",
+    "cooking_mode": "Cooking",
+    "cooking_mode_on": "ON",
+    "cooking_mode_off": "OFF",
+    "cooking_mode_missing": "No HA"
   },
   "app": {
     "name": "Mealie Recipe Browser",
