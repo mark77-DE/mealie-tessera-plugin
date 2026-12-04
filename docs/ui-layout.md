@@ -10,7 +10,8 @@ The plugin targets the 1280 × 800 GUITION JC8012P4A1. Tessera scales design pix
 - The title starts at the left edge. The search placeholder shares its row and starts at 58% of
   the tile width.
 - `LIST_STATUS_GAP_PX` is the vertical gap between the title row and the recipe count/status.
-- `LIST_TOP_GAP_PX` adds the breathing room below the category filter before the first recipe row; it is currently 43 design pixels (25 px more than before).
+- `CATEGORY_TOP_OFFSET_PX` moves the category filter down from the top edge; it is currently 40 design pixels.
+- `LIST_TOP_GAP_PX` controls the additional space before the first recipe row; it is currently 83 design pixels.
 - The recipe grid uses the available tile width; it has no extra outer left/right margin.
 
 ## Recipe grid
@@ -43,7 +44,7 @@ The footer is reserved at the bottom of the tile.
 - `NAV_BUTTON_RADIUS_PX` controls the corner radius; the border and background reuse the recipe-card theme.
 - The chevrons are drawn from LVGL line segments, not font characters, so they do not depend on glyph coverage.
 - Only taps inside the visible square button bounds change pages; the middle footer area is not a navigation target.
-- The page indicator occupies the remaining center area.
+- The page indicator and recipe count are centered together vertically between the navigation buttons.
 - On page 1, the previous arrow is disabled and muted. On the last page, the next arrow is disabled
   and muted. Disabled arrows do not trigger page changes.
 
