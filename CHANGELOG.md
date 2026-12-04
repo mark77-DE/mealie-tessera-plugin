@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.48 - 2026-12-04
+- Change the recipe overview to four columns while keeping 20 recipes per page and the existing 80 px card height.
+
 ## 0.5.47 - 2026-12-04
 - Hide excluded categories from the category filter list as well (requires Bridge 0.2.11 or newer).
 
