@@ -31,7 +31,7 @@ constexpr theme::Role LIST_TITLE_COLOR = theme::INK;
 constexpr tessera::Font LIST_STATUS_FONT = tessera::Font::BODY;
 constexpr theme::Role LIST_STATUS_COLOR = theme::MUTED;
 constexpr int LIST_STATUS_GAP_PX = 6;  // gap from title baseline to the result/status line
-constexpr int LIST_TOP_GAP_PX = 18;  // breathing room between status line and first recipe row
+constexpr int LIST_TOP_GAP_PX = 43;  // breathing room between status line and first recipe row
 
 // Category selection: neutral cards, with a restrained accent outline for the active category.
 constexpr int CATEGORY_COLUMNS = 4;             // category selector grid columns
