@@ -12,7 +12,30 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.48";
+static constexpr char PLUGIN_VERSION[] = "0.5.50";
+
+static void format_compact_duration(uint32_t seconds, const MealieRecipeBrowser *plugin,
+                                    char *out, size_t out_size) {
+  if (seconds == 0) {
+    snprintf(out, out_size, "–");
+    return;
+  }
+  const uint32_t days = seconds / 86400;
+  const uint32_t hours = (seconds % 86400) / 3600;
+  const uint32_t minutes = (seconds % 3600 + 59) / 60;
+  if (days > 0 && hours > 0)
+    snprintf(out, out_size, "%lu %s %lu %s", static_cast<unsigned long>(days), plugin->text("day_short"),
+             static_cast<unsigned long>(hours), plugin->text("hour_short"));
+  else if (days > 0)
+    snprintf(out, out_size, "%lu %s", static_cast<unsigned long>(days), plugin->text("day_short"));
+  else if (hours > 0 && minutes > 0)
+    snprintf(out, out_size, "%lu %s %lu %s", static_cast<unsigned long>(hours), plugin->text("hour_short"),
+             static_cast<unsigned long>(minutes), plugin->text("minute_short"));
+  else if (hours > 0)
+    snprintf(out, out_size, "%lu %s", static_cast<unsigned long>(hours), plugin->text("hour_short"));
+  else
+    snprintf(out, out_size, "%lu %s", static_cast<unsigned long>(minutes), plugin->text("minute_short"));
+}
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -175,10 +198,15 @@ class RecipeBrowserCard : public tessera::Card {
                       ui::px(st::CARD_NAME_HEIGHT_PX));
       lv_label_set_long_mode(cards_[i].name, LV_LABEL_LONG_WRAP);
 
-      cards_[i].meta = ui::label(cards_[i].panel, st::CARD_META_FONT, st::CARD_META_COLOR);
-      lv_obj_set_pos(cards_[i].meta, 0, ui::px(st::CARD_META_Y_PX));
-      lv_obj_set_size(cards_[i].meta, card_width_ - 2 * ui::px(st::CARD_PADDING_PX),
-                      ui::px(st::CARD_META_HEIGHT_PX));
+      const int meta_width = (card_width_ - 2 * ui::px(st::CARD_PADDING_PX) - ui::px(st::CARD_META_COLUMN_GAP_PX)) / 2;
+      cards_[i].prep_meta = ui::label(cards_[i].panel, st::CARD_META_FONT, st::CARD_META_COLOR);
+      lv_obj_set_pos(cards_[i].prep_meta, 0, ui::px(st::CARD_META_Y_PX));
+      lv_obj_set_size(cards_[i].prep_meta, meta_width, ui::px(st::CARD_META_HEIGHT_PX));
+      cards_[i].total_meta = ui::label(cards_[i].panel, st::CARD_META_FONT, st::CARD_META_COLOR);
+      lv_obj_set_pos(cards_[i].total_meta, meta_width + ui::px(st::CARD_META_COLUMN_GAP_PX),
+                     ui::px(st::CARD_META_Y_PX));
+      lv_obj_set_size(cards_[i].total_meta, meta_width, ui::px(st::CARD_META_HEIGHT_PX));
+      lv_obj_set_style_text_align(cards_[i].total_meta, LV_TEXT_ALIGN_RIGHT, 0);
 
       apply_card_colors(cards_[i]);
     }
@@ -310,7 +338,8 @@ class RecipeBrowserCard : public tessera::Card {
   struct RecipeCard {
     lv_obj_t *panel = nullptr;
     lv_obj_t *name = nullptr;
-    lv_obj_t *meta = nullptr;
+    lv_obj_t *prep_meta = nullptr;
+    lv_obj_t *total_meta = nullptr;
   };
 
   void style_nav_button(lv_obj_t *button) {
@@ -341,7 +370,8 @@ class RecipeBrowserCard : public tessera::Card {
   lv_obj_set_style_bg_color(card.panel, ui::color(bg_role), 0);
   lv_obj_set_style_border_color(card.panel, ui::color(st::CARD_BORDER_COLOR), 0);
   if (card.name) ui::set_color(card.name, name_role);
-  if (card.meta) ui::set_color(card.meta, meta_role);
+  if (card.prep_meta) ui::set_color(card.prep_meta, meta_role);
+  if (card.total_meta) ui::set_color(card.total_meta, meta_role);
 }
 
   void update_cards() {
@@ -353,18 +383,16 @@ class RecipeBrowserCard : public tessera::Card {
       }
       lv_obj_clear_flag(cards_[i].panel, LV_OBJ_FLAG_HIDDEN);
       ui::set_text(cards_[i].name, recipes[i].name);
-      char meta[80];
-      const uint32_t minutes = (recipes[i].total_seconds + 59) / 60;
-      if (minutes > 0 && recipes[i].servings > 0)
-        snprintf(meta, sizeof(meta), "%lu %s  ·  %.1f %s",
-                 static_cast<unsigned long>(minutes), plugin_->text("minutes"), recipes[i].servings, plugin_->text("servings"));
-      else if (minutes > 0)
-        snprintf(meta, sizeof(meta), "%lu %s", static_cast<unsigned long>(minutes), plugin_->text("minutes"));
-      else if (recipes[i].servings > 0)
-        snprintf(meta, sizeof(meta), "%.1f %s", recipes[i].servings, plugin_->text("servings"));
-      else
-        meta[0] = 0;
-      ui::set_text(cards_[i].meta, meta);
+      char prep[48];
+      char total[48];
+      format_compact_duration(recipes[i].prep_seconds, plugin_, prep, sizeof(prep));
+      format_compact_duration(recipes[i].total_seconds, plugin_, total, sizeof(total));
+      char prep_text[64];
+      char total_text[64];
+      snprintf(prep_text, sizeof(prep_text), "%s %s", plugin_->text("prep_short"), prep);
+      snprintf(total_text, sizeof(total_text), "%s %s", plugin_->text("total_short"), total);
+      ui::set_text(cards_[i].prep_meta, recipes[i].prep_seconds > 0 ? prep_text : "");
+      ui::set_text(cards_[i].total_meta, recipes[i].total_seconds > 0 ? total_text : "");
     }
 
     char count_text[80];
