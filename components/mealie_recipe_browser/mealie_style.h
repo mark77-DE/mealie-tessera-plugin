@@ -39,7 +39,7 @@ constexpr int CATEGORY_BUTTON_HEIGHT_PX = 60;   // 50% taller than the previous 
 constexpr int CATEGORY_ACTIVE_BORDER_WIDTH = 2;
 constexpr theme::Role CATEGORY_ACTIVE_BORDER_COLOR = theme::ACCENT;
 
-// Rezeptkarten: bis zu 20 Rezepte in drei Spalten.
+// Rezeptkarten: bis zu 20 Rezepte in vier Spalten (fünf vollständige Reihen).
 // CARD_USE_ACCENT_BG ist der zentrale Umschalter für das Farbschema der Rezeptkarten:
 //
 //   true  = Akzentdarstellung:
@@ -60,7 +60,7 @@ constexpr bool CARD_USE_ACCENT_BG = false;  // false = neutral cards in both lig
 constexpr theme::Role CARD_ACCENT_BG_COLOR = theme::ACCENT;       // Fläche bei CARD_USE_ACCENT_BG = true
 constexpr theme::Role CARD_ACCENT_NAME_COLOR = theme::ON_ACCENT;  // Rezeptname auf der Akzentfläche
 constexpr theme::Role CARD_ACCENT_META_COLOR = theme::ON_ACCENT;  // Zeit/Portionen auf der Akzentfläche
-constexpr int CARD_COLUMNS = 3;                 // Spaltenzahl; bei Änderung Gridbreite und Textlänge prüfen
+constexpr int CARD_COLUMNS = 4;                 // vier Spalten ergeben bei 20 Rezepten fünf vollständige Reihen
 constexpr int CARD_GAP_PX = 8;                   // horizontaler und vertikaler Abstand zwischen Karten
 constexpr int CARD_HEIGHT_PX = 80;                // Kartenhöhe; mehr Höhe schafft Platz für längere Namen
 constexpr int CARD_RADIUS_PX = 12;                // Eckenradius: 0 = eckig, größere Werte = runder
