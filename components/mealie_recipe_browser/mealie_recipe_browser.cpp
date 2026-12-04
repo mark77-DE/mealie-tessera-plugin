@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.41";
+static constexpr char PLUGIN_VERSION[] = "0.5.42";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -440,9 +440,9 @@ class CategoryBrowserCard : public tessera::Card {
     const int top = ui::line_height(st::LIST_TITLE_FONT) +
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
-    const int cols = 2;
-    const int row_h = ui::px(40);
-    const int cell_w = (width_ - gap) / cols;
+    const int cols = st::CATEGORY_COLUMNS;
+    const int row_h = ui::px(st::CATEGORY_BUTTON_HEIGHT_PX);
+    const int cell_w = (width_ - (cols - 1) * gap) / cols;
     for (size_t i = 0; i < MAX_CATEGORY_ROWS; ++i) {
       cells_[i].panel = lv_obj_create(c.parent);
       lv_obj_set_pos(cells_[i].panel, (static_cast<int>(i) % cols) * (cell_w + gap),
@@ -495,9 +495,9 @@ class CategoryBrowserCard : public tessera::Card {
     const int top = ui::line_height(st::LIST_TITLE_FONT) +
         ui::line_height(st::LIST_STATUS_FONT) + ui::px(st::LIST_STATUS_GAP_PX + st::LIST_TOP_GAP_PX);
     const int gap = ui::px(st::CARD_GAP_PX);
-    const int cols = 2;
-    const int row_h = ui::px(40);
-    const int cell_w = (width_ - gap) / cols;
+    const int cols = st::CATEGORY_COLUMNS;
+    const int row_h = ui::px(st::CATEGORY_BUTTON_HEIGHT_PX);
+    const int cell_w = (width_ - (cols - 1) * gap) / cols;
     if (p.y < top || p.x >= width_) return;
     const int col = p.x / (cell_w + gap);
     const int row = (p.y - top) / (row_h + gap);
