@@ -96,6 +96,21 @@ constexpr theme::Role DETAIL_META_COLOR = theme::MUTED;
 constexpr int PORTION_BUTTON_SIZE_PX = 44;   // Touchfläche für Portionen +/-
 constexpr int PORTION_BUTTON_GAP_PX = 6;
 constexpr int PORTION_LABEL_WIDTH_PX = 150;  // Zahl und Beschriftung zwischen den Tasten
+
+// HA-backed Kochmodus toggle beside the portion controls.
+constexpr int COOKING_MODE_GROUP_WIDTH_PX = 220;
+constexpr int COOKING_MODE_LABEL_WIDTH_PX = 96;
+constexpr int COOKING_MODE_SWITCH_WIDTH_PX = 56;
+constexpr int COOKING_MODE_SWITCH_HEIGHT_PX = 30;
+constexpr int COOKING_MODE_STATUS_WIDTH_PX = 52;
+constexpr int COOKING_MODE_GAP_PX = 8;
+constexpr int COOKING_MODE_KNOB_SIZE_PX = 22;
+constexpr int COOKING_MODE_KNOB_INSET_PX = 4;
+constexpr tessera::Font COOKING_MODE_FONT = tessera::Font::BODY_LARGE;
+constexpr theme::Role COOKING_MODE_TEXT_COLOR = theme::INK;
+constexpr theme::Role COOKING_MODE_ACTIVE_COLOR = theme::ACCENT;
+constexpr theme::Role COOKING_MODE_INACTIVE_COLOR = theme::LINE;
+constexpr theme::Role COOKING_MODE_KNOB_COLOR = theme::CARD;
 constexpr tessera::Font DETAIL_HEADING_FONT = tessera::Font::HEADLINE;    // "Zutaten" / "Zubereitung"
 constexpr theme::Role DETAIL_HEADING_COLOR = theme::INK;
 constexpr tessera::Font DETAIL_TEXT_FONT = tessera::Font::BODY_LARGE;     // ingredient lines and steps
