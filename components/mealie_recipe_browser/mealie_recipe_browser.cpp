@@ -898,6 +898,8 @@ class RecipeDetailCard : public tessera::Card {
 
   void on_theme() override {
     ui::set_color(meta_, st::DETAIL_META_COLOR);
+    ui::set_color(cooking_mode_label_, st::COOKING_MODE_TEXT_COLOR);
+    update_cooking_mode_control();
     if (divider_) lv_obj_set_style_bg_color(divider_, ui::color(st::DETAIL_DIVIDER_COLOR), 0);
     ui::set_color(portion_label_, st::DETAIL_META_COLOR);
     style_portion_button(portion_minus_);
@@ -911,6 +913,14 @@ class RecipeDetailCard : public tessera::Card {
       style_pager_button(col.next, col.next_icon);
       for (size_t i = 0; i < col.rows.size(); ++i) style_row(k, i);
     }
+  }
+
+  void on_state(JsonObjectConst data) override {
+    const char *state = data["state"] | "";
+    const bool known = strcmp(state, "on") == 0 || strcmp(state, "off") == 0;
+    plugin_->cooking_mode_available_ = !plugin_->cooking_mode_entity_.empty() && known;
+    plugin_->cooking_mode_on_ = known && strcmp(state, "on") == 0;
+    update_cooking_mode_control();
   }
 
   bool on_back() override {
@@ -1017,6 +1027,31 @@ class RecipeDetailCard : public tessera::Card {
     lv_obj_set_style_pad_all(button, 0, 0);
     lv_obj_remove_flag(button, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(button, LV_OBJ_FLAG_SCROLLABLE);
+  }
+
+  void update_cooking_mode_control() {
+    if (!cooking_mode_track_ || !cooking_mode_knob_ || !cooking_mode_status_) return;
+    const bool available = plugin_->cooking_mode_available_;
+    const bool on = available && plugin_->cooking_mode_on_;
+    const int track_w = ui::px(st::COOKING_MODE_SWITCH_WIDTH_PX);
+    const int track_h = ui::px(st::COOKING_MODE_SWITCH_HEIGHT_PX);
+    const int knob = ui::px(st::COOKING_MODE_KNOB_SIZE_PX);
+    const int inset = ui::px(st::COOKING_MODE_KNOB_INSET_PX);
+    lv_obj_set_style_radius(cooking_mode_track_, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(cooking_mode_track_, ui::color(available
+        ? (on ? st::COOKING_MODE_ACTIVE_COLOR : st::COOKING_MODE_INACTIVE_COLOR)
+        : st::LIST_STATUS_COLOR), 0);
+    lv_obj_set_style_bg_opa(cooking_mode_track_, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(cooking_mode_track_, 0, 0);
+    lv_obj_set_style_pad_all(cooking_mode_track_, 0, 0);
+    lv_obj_set_style_radius(cooking_mode_knob_, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(cooking_mode_knob_, ui::color(st::COOKING_MODE_KNOB_COLOR), 0);
+    lv_obj_set_style_bg_opa(cooking_mode_knob_, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(cooking_mode_knob_, 0, 0);
+    lv_obj_set_pos(cooking_mode_knob_, on ? track_w - knob - inset : inset, (track_h - knob) / 2);
+    const char *status_key = !available ? "cooking_mode_missing" : (on ? "cooking_mode_on" : "cooking_mode_off");
+    ui::set_text(cooking_mode_status_, plugin_->text(status_key));
+    ui::set_color(cooking_mode_status_, on ? st::COOKING_MODE_ACTIVE_COLOR : st::DETAIL_META_COLOR);
   }
 
   void update_portion_controls() {
@@ -1239,6 +1274,12 @@ class RecipeDetailCard : public tessera::Card {
   lv_obj_t *parent_ = nullptr;
   lv_obj_t *meta_ = nullptr;
   lv_obj_t *divider_ = nullptr;
+  lv_obj_t *cooking_mode_label_ = nullptr;
+  lv_obj_t *cooking_mode_track_ = nullptr;
+  lv_obj_t *cooking_mode_knob_ = nullptr;
+  lv_obj_t *cooking_mode_status_ = nullptr;
+  int cooking_x_ = 0, cooking_y_ = 0, cooking_group_width_ = 0, cooking_gap_ = 0;
+  int cooking_track_x_ = 0, cooking_status_x_ = 0;
   lv_obj_t *portion_minus_ = nullptr;
   lv_obj_t *portion_minus_label_ = nullptr;
   lv_obj_t *portion_label_ = nullptr;
