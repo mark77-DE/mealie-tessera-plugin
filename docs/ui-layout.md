@@ -10,7 +10,7 @@ The plugin targets the 1280 × 800 GUITION JC8012P4A1. Tessera scales design pix
 - The title starts at the left edge. The search placeholder shares its row and starts at 58% of
   the tile width.
 - `LIST_STATUS_GAP_PX` is the vertical gap between the title row and the recipe count/status.
-- `LIST_TOP_GAP_PX` is the extra space between the status line and the first recipe row.
+- `LIST_TOP_GAP_PX` adds the breathing room below the category filter before the first recipe row; it is currently 43 design pixels (25 px more than before).
 - The recipe grid uses the available tile width; it has no extra outer left/right margin.
 
 ## Recipe grid
