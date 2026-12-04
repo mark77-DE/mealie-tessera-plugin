@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.52 - 2026-12-04
+- Center the page indicator and recipe count vertically between the navigation buttons.
+- Move the category filter down by 40 design pixels and the recipe grid down by another 40.
+
 ## 0.5.51 - 2026-12-04
 - Move the recipe grid 25 design pixels farther down to create more breathing room below the category filter.
 
