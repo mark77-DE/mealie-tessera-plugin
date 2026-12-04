@@ -50,6 +50,8 @@
     "tile_example": "Dreispaltige Rezeptübersicht aus Mealie.",
     "card_recipe": "Rezeptdetails",
     "card_browser": "Rezeptauswahl",
-    "card_categories": "Kategorien"
+    "card_categories": "Kategorien",
+    "exclude_categories": "Kategorien ausschließen",
+    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet."
   }
 }
