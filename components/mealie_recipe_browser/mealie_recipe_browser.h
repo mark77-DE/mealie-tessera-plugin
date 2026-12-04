@@ -49,6 +49,9 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   std::vector<CategorySummary> categories_;
   uint32_t category_request_id_ = 0;
   std::string selected_recipe_id_;
+  std::string cooking_mode_entity_;
+  bool cooking_mode_available_ = false;
+  bool cooking_mode_on_ = false;
   float selected_servings_ = 0.0f;
   float base_servings_ = 0.0f;
   // What was ticked off in the recipe card (0 ingredients, 1 steps); kept while the same recipe is opened again.
