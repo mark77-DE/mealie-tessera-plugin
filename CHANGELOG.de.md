@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.42
+- Kategorie-Filter auf vier Spalten umstellen.
+- Kategorie-Buttons von 40 auf 60 Design-Pixel (+50 %) vergrößern; Darstellung und Touch-Erkennung verwenden dieselbe Geometrie.
+
 ## 0.5.41
 - Kategorie Box kleiner
   
