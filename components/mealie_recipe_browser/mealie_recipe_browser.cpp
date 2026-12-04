@@ -14,7 +14,7 @@ namespace ui = tessera::ui;
 namespace st = style;
 static constexpr char PLUGIN_VERSION[] = "0.5.50";
 
-static void format_compact_duration(uint32_t seconds, const MealieRecipeBrowser *plugin,
+static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugin,
                                     char *out, size_t out_size) {
   if (seconds == 0) {
     snprintf(out, out_size, "–");
@@ -1552,6 +1552,7 @@ void MealieRecipeBrowser::on_message(JsonObjectConst message) {
         recipe.id = item["id"] | "";
         recipe.name = printable(std::string(item["name"] | ""));
         if (recipe.name.empty() || recipe.id.empty()) continue;
+        recipe.prep_seconds = item["prep_seconds"] | 0u;
         recipe.total_seconds = item["seconds"] | 0u;
         recipe.servings = item["servings"] | 0.0f;
         recipe_page_items_[page_index].push_back(std::move(recipe));
