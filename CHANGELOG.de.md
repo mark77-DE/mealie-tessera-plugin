@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.48 - 2026-12-04
+- Rezeptübersicht auf vier Spalten umstellen; weiterhin 20 Rezepte pro Seite und unveränderte Kartenhöhe von 80 px.
+
+## 0.5.47 - 2026-12-04
+- Ausgeschlossene Kategorien auch aus der Kategorieauswahl entfernen (Bridge 0.2.11 oder neuer erforderlich).
+
+## 0.5.46 - 2026-12-04
+- Geänderte Kategorie-Ausschlüsse sofort übernehmen und Rezeptliste aktualisieren.
+- Übersicht leeren, wenn aktive Filter keine Rezepte ergeben; bei Anfragefehlern die bisherige Liste beibehalten.
+
+## 0.5.45 - 2026-12-04
+- Mehrfachauswahl für auszuschließende Kategorien in den Tessera-Tile-Einstellungen ergänzen.
+- Ausschlüsse an die Bridge übergeben und vor der Seiteneinteilung anwenden.
+
+## 0.5.44 - 2026-12-04
+- Beschriftung des Kochmodus-Schalters verbreitern, damit „Kochmodus“ vollständig sichtbar ist.
+
 ## 0.5.43 - 2026-12-04
 - Echten Home-Assistant-Schalter **Kochmodus** in der Rezept-Detailansicht ergänzt.
 - Zustand wird aus der ausgewählten HA-Switch-Entität übernommen; Änderungen durch Automationen werden zurückgespiegelt.
