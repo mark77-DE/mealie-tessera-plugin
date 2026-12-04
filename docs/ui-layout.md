@@ -52,6 +52,12 @@ The recipe detail card uses two columns. `DETAIL_COLUMN_GAP_PX` is the horizonta
 ingredients and instructions. `DETAIL_META_GAP_PX` separates preparation metadata from the
 column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 
+## Category filter
+
+- `CATEGORY_COLUMNS` sets the number of category columns; the current layout uses four.
+- `CATEGORY_BUTTON_HEIGHT_PX` sets each category button's height; the current 60 design pixels are 50% taller than the former 40-pixel buttons.
+- The category grid and tap hit testing share the same column count, row height and gap so visible buttons match their touch areas.
+
 ## Recipe overview navigation
 
 - The overview hides the previous arrow on the first page and the next arrow on the last page. If there is only one page, both arrows are hidden. Tap handling follows the same availability checks.
