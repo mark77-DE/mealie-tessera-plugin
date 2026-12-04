@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.52";
+static constexpr char PLUGIN_VERSION[] = "0.5.53";
 
 static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugin,
                                     char *out, size_t out_size) {
@@ -39,7 +39,7 @@ static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugi
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
-  snprintf(title, sizeof(title), "%s v%s", plugin->text("screen_title"), PLUGIN_VERSION);
+  snprintf(title, sizeof(title), "%s", plugin->text("screen_title"));
   tessera::open_card(plugin->plugin_id(), "browser", "", tile, title);
 }
 
@@ -282,7 +282,9 @@ class RecipeBrowserCard : public tessera::Card {
       return;
     }
     // The category box in the upper-right header opens the dynamic category selector.
-    if (p.y < category_height_ && p.x >= category_x_ && p.x < category_x_ + category_width_) {
+    const int category_top = ui::px(st::CATEGORY_TOP_OFFSET_PX);
+    if (p.y >= category_top && p.y < category_top + category_height_ &&
+        p.x >= category_x_ && p.x < category_x_ + category_width_) {
       tessera::open_card(plugin_->plugin_id(), "categories", "", tile_, plugin_->text("category_title"));
       return;
     }
