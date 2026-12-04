@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.53 - 2026-12-04
+- Align the category-filter touch hitbox with its 40 px visual top offset.
+- Remove the plugin version suffix from the native “Mealie Recipes” card title.
+
 ## 0.5.52 - 2026-12-04
 - Center the page indicator and recipe count vertically between the navigation buttons.
 - Move the category filter down by 40 design pixels and the recipe grid down by another 40.
