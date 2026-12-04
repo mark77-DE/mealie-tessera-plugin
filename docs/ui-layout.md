@@ -6,11 +6,11 @@ The plugin targets the 1280 × 800 GUITION JC8012P4A1. Tessera scales design pix
 
 ## Coordinate system and outer spacing
 
-- The tile's content origin is the upper-left corner of the plugin tile.
+- The tile's content origin is the upper-left corner of the plugin tile. The native card title is simply “Mealie-Rezepte”; the plugin version remains internal.
 - The title starts at the left edge. The search placeholder shares its row and starts at 58% of
   the tile width.
 - `LIST_STATUS_GAP_PX` is the vertical gap between the title row and the recipe count/status.
-- `CATEGORY_TOP_OFFSET_PX` moves the category filter down from the top edge; it is currently 40 design pixels.
+- `CATEGORY_TOP_OFFSET_PX` moves the category filter down from the top edge; it is currently 40 design pixels. Touch hit testing uses the same top offset and button height.
 - `LIST_TOP_GAP_PX` controls the additional space before the first recipe row; it is currently 83 design pixels.
 - The recipe grid uses the available tile width; it has no extra outer left/right margin.
 
