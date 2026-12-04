@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.51 - 2026-12-04
+- Move the recipe grid 25 design pixels farther down to create more breathing room below the category filter.
+
 ## 0.5.50 - 2026-12-04
 - Replace servings in recipe cards with preparation time on the left and total duration on the right; support durations spanning multiple days.
 - Move the metadata row down to 62 design pixels for the 105 px cards.
