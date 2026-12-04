@@ -1,9 +1,9 @@
-## 0.5.43
+# Changelog
+
+## 0.5.43 - 2026-12-04
 - Add a Home Assistant-backed cooking-mode toggle to the recipe detail card.
 - Read the selected HA switch state so automation-driven changes are reflected on the display.
 - Bind the browser tile to the bridge's switch entity in the Tessera editor.
-
-# Changelog
 
 ## 0.5.42
 - Display category filters in a four-column grid.
