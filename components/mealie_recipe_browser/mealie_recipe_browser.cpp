@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.45";
+static constexpr char PLUGIN_VERSION[] = "0.5.46";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -51,10 +51,19 @@ class RecipeBrowserTile : public tessera::Tile {
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
     plugin_->cooking_mode_entity_ = c.entity ? c.entity : "";
-    plugin_->excluded_categories_.clear();
+    std::vector<std::string> configured_exclusions;
     for (JsonVariantConst value : c.options["exclude_categories"].as<JsonArrayConst>()) {
       const char *name = value | "";
-      if (name && *name) plugin_->excluded_categories_.emplace_back(name);
+      if (name && *name) configured_exclusions.emplace_back(name);
+    }
+    if (configured_exclusions != plugin_->excluded_categories_) {
+      plugin_->excluded_categories_ = std::move(configured_exclusions);
+      plugin_->recipes_.clear();
+      plugin_->total_recipes_ = 0;
+      plugin_->total_pages_ = 1;
+      plugin_->current_page_ = 1;
+      plugin_->loaded_at_ = 0;
+      plugin_->status_ = "not_loaded";
     }
     const int title_h = ui::line_height(st::LIST_TITLE_FONT);
     title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
@@ -1346,8 +1355,8 @@ bool MealieRecipeBrowser::load_recipes() {
 
 bool MealieRecipeBrowser::ensure_loaded() {
   if (status_ == "loading") return true;  // a load is already running
-  if (!recipes_.empty() && millis() - loaded_at_ < RECIPE_REFRESH_MS) return true;  // keep what is shown
-  return load_page(recipes_.empty() ? 1 : current_page_);
+  if (loaded_at_ != 0 && millis() - loaded_at_ < RECIPE_REFRESH_MS) return true;  // keep even a valid empty result
+  return load_page(current_page_);
 }
 
 bool MealieRecipeBrowser::load_page(size_t page) {
@@ -1417,8 +1426,8 @@ void MealieRecipeBrowser::publish_recipe_pages() {
       fresh.push_back(recipe);
     }
   }
-  // A reload that brought nothing leaves the list on the glass as it is.
-  if (!fresh.empty()) {
+  // Keep the previous list on transient failures, but publish a successful empty result too.
+  if (!fresh.empty() || recipe_page_failures_ == 0) {
     recipes_ = std::move(fresh);
     loaded_at_ = millis();
   }
