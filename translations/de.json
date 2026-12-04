@@ -37,7 +37,11 @@
     "page_status": "Seite %u von %u",
     "result_count": "%u Rezepte",
     "result_count_singular": "%u Rezept",
-    "serving": "Portion"
+    "serving": "Portion",
+    "cooking_mode": "Kochmodus",
+    "cooking_mode_on": "EIN",
+    "cooking_mode_off": "AUS",
+    "cooking_mode_missing": "HA fehlt"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
