@@ -47,6 +47,7 @@ class MealieRecipeBrowser : public Component, public tessera::Plugin {
   std::string active_category_id_;
   std::string active_category_name_;
   std::vector<CategorySummary> categories_;
+  std::vector<std::string> excluded_categories_;
   uint32_t category_request_id_ = 0;
   std::string selected_recipe_id_;
   std::string cooking_mode_entity_;
