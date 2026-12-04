@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.46 - 2026-12-04
+- Apply changed tile exclusions immediately and refresh the recipe list.
+- Clear the overview when the active filters produce no recipes, without discarding the previous list on request failures.
+
 ## 0.5.45 - 2026-12-04
 - Add a multi-value category exclusion list to the Tessera tile editor.
 - Pass exclusions to the Bridge and filter them before pagination so page sizes and totals stay correct.
