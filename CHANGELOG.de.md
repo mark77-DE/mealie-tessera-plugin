@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.49 - 2026-12-04
+- Höhe der Boxen angepasst
+
 ## 0.5.48 - 2026-12-04
 - Rezeptübersicht auf vier Spalten umstellen; weiterhin 20 Rezepte pro Seite und unveränderte Kartenhöhe von 80 px.
 
