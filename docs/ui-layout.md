@@ -16,8 +16,8 @@ The plugin targets the 1280 × 800 GUITION JC8012P4A1. Tessera scales design pix
 ## Recipe grid
 
 The list displays up to **20 recipes** in four columns and five complete rows. This avoids an
-incomplete final row while keeping the existing fixed card height of 80 design pixels. Check long
-German recipe names in the official preview because each card is narrower than in the three-column layout.
+incomplete final row. Cards are currently 105 design pixels high to leave room for longer recipe
+names and the two time values. Check long German recipe names in the official preview.
 
 - `CARD_COLUMNS`: number of columns.
 - `CARD_GAP_PX`: horizontal and vertical gap between neighboring cards.
@@ -25,9 +25,9 @@ German recipe names in the official preview because each card is narrower than i
 - `CARD_PADDING_PX`: inset from the card border to the text. Name and metadata start at this inset.
 - `CARD_RADIUS_PX`, `CARD_BORDER_WIDTH`, `CARD_BG_COLOR`, `CARD_BORDER_COLOR`: card appearance.
 - `CARD_NAME_HEIGHT_PX`: reserved height for the recipe name, which can wrap to two lines.
-- `CARD_META_Y_PX`: vertical position of the time/servings line, measured from the card's top edge.
-  This is closer to the name than in the previous layout.
-- `CARD_META_HEIGHT_PX`: height reserved for the time/servings line.
+- `CARD_META_Y_PX`: vertical position of the metadata row, measured from the card's top edge.
+- `CARD_META_COLUMN_GAP_PX`: gap between preparation time on the left and total duration on the right.
+- `CARD_META_HEIGHT_PX`: height reserved for the two time values. The total duration supports days.
 
 The name and metadata coordinates are relative to the card's inner content area, after the border
 and padding. Increasing `CARD_PADDING_PX` moves both text lines farther from the left and right
