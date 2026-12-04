@@ -1,5 +1,5 @@
 id: mealie_recipe_browser
-version: 0.5.44
+version: 0.5.45
 api: "0.28"
 icon: chef-hat
 maintainer: mark77-DE
@@ -26,6 +26,8 @@ tiles:
     memory: 8000
     domains: [switch]
     example: tile_example
+    options:
+      - { id: exclude_categories, kind: text, multiple: 16, label: exclude_categories, hint: exclude_categories_hint }
 
 cards:
   - { id: browser, name: card_browser }
