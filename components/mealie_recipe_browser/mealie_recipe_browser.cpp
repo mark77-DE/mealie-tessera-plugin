@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.42";
+static constexpr char PLUGIN_VERSION[] = "0.5.43";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -50,12 +50,20 @@ class RecipeBrowserTile : public tessera::Tile {
 
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
+    plugin_->cooking_mode_entity_ = c.entity ? c.entity : "";
     const int title_h = ui::line_height(st::LIST_TITLE_FONT);
     title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
     ui::set_text(title_, plugin_->text("screen_title"));
     lv_obj_set_pos(title_, 0, (c.height - title_h) / 2);
     lv_obj_set_size(title_, c.width, title_h);
     lv_obj_set_style_text_align(title_, LV_TEXT_ALIGN_CENTER, 0);
+  }
+
+  void on_state(JsonObjectConst data) override {
+    const char *state = data["state"] | "";
+    const bool known = strcmp(state, "on") == 0 || strcmp(state, "off") == 0;
+    plugin_->cooking_mode_available_ = !plugin_->cooking_mode_entity_.empty() && known;
+    plugin_->cooking_mode_on_ = known && strcmp(state, "on") == 0;
   }
 
   void on_theme() override {
@@ -598,10 +606,37 @@ class RecipeDetailCard : public tessera::Card {
     portion_label_x_ = portion_minus_x_ + portion_button_size_ + portion_gap_;
     portion_plus_x_ = portion_label_x_ + portion_label_width_ + portion_gap_;
 
+    cooking_group_width_ = ui::px(st::COOKING_MODE_GROUP_WIDTH_PX);
+    cooking_gap_ = ui::px(st::COOKING_MODE_GAP_PX);
+    cooking_x_ = std::max(0, portion_minus_x_ - cooking_gap_ - cooking_group_width_);
+    cooking_y_ = (header_height - ui::px(st::COOKING_MODE_SWITCH_HEIGHT_PX)) / 2;
+    cooking_track_x_ = cooking_x_ + ui::px(st::COOKING_MODE_LABEL_WIDTH_PX + st::COOKING_MODE_GAP_PX);
+    cooking_status_x_ = cooking_track_x_ + ui::px(st::COOKING_MODE_SWITCH_WIDTH_PX + st::COOKING_MODE_GAP_PX);
+
     meta_ = ui::label(parent_, st::DETAIL_META_FONT, st::DETAIL_META_COLOR);
     lv_obj_set_pos(meta_, 0, (header_height - meta_line_height) / 2);
-    lv_obj_set_size(meta_, std::max(0, portion_minus_x_ - portion_gap_), meta_line_height);
+    lv_obj_set_size(meta_, std::max(0, cooking_x_ - cooking_gap_), meta_line_height);
     ui::set_text(meta_, plugin_->text("detail_loading"));
+
+    cooking_mode_label_ = ui::label(parent_, st::COOKING_MODE_FONT, st::COOKING_MODE_TEXT_COLOR);
+    lv_obj_set_pos(cooking_mode_label_, cooking_x_, (header_height - ui::line_height(st::COOKING_MODE_FONT)) / 2);
+    lv_obj_set_size(cooking_mode_label_, ui::px(st::COOKING_MODE_LABEL_WIDTH_PX), ui::line_height(st::COOKING_MODE_FONT));
+    ui::set_text(cooking_mode_label_, plugin_->text("cooking_mode"));
+
+    cooking_mode_track_ = lv_obj_create(parent_);
+    lv_obj_set_pos(cooking_mode_track_, cooking_track_x_, cooking_y_);
+    lv_obj_set_size(cooking_mode_track_, ui::px(st::COOKING_MODE_SWITCH_WIDTH_PX), ui::px(st::COOKING_MODE_SWITCH_HEIGHT_PX));
+    lv_obj_remove_flag(cooking_mode_track_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(cooking_mode_track_, LV_OBJ_FLAG_SCROLLABLE);
+    cooking_mode_knob_ = lv_obj_create(cooking_mode_track_);
+    lv_obj_set_size(cooking_mode_knob_, ui::px(st::COOKING_MODE_KNOB_SIZE_PX), ui::px(st::COOKING_MODE_KNOB_SIZE_PX));
+    lv_obj_remove_flag(cooking_mode_knob_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(cooking_mode_knob_, LV_OBJ_FLAG_SCROLLABLE);
+
+    cooking_mode_status_ = ui::label(parent_, tessera::Font::BODY, st::DETAIL_META_COLOR);
+    lv_obj_set_pos(cooking_mode_status_, cooking_status_x_, (header_height - ui::line_height(tessera::Font::BODY)) / 2);
+    lv_obj_set_size(cooking_mode_status_, ui::px(st::COOKING_MODE_STATUS_WIDTH_PX), ui::line_height(tessera::Font::BODY));
+    update_cooking_mode_control();
 
     portion_minus_ = lv_obj_create(parent_);
     lv_obj_set_pos(portion_minus_, portion_minus_x_, portion_y_);
@@ -888,6 +923,13 @@ class RecipeDetailCard : public tessera::Card {
   void on_tap() override {
     const tessera::Point p = tessera::tap_point();
     if (p.x < 0 || p.y < 0) return;
+    if (inside(p, cooking_x_, 0, cooking_group_width_, portion_button_size_)) {
+      if (!plugin_->cooking_mode_available_ || plugin_->cooking_mode_entity_.empty()) return;
+      const char *desired = plugin_->cooking_mode_on_ ? "off" : "on";
+      if (!tessera::wish(plugin_->cooking_mode_entity_, tessera::Wish::ON_OFF, desired))
+        ESP_LOGW(TAG, "Could not toggle Kochmodus entity %s", plugin_->cooking_mode_entity_.c_str());
+      return;
+    }
     if (plugin_->base_servings_ > 0.0f) {
       if (inside(p, portion_minus_x_, portion_y_, portion_button_size_, portion_button_size_)) {
         change_portions(-1.0f);
