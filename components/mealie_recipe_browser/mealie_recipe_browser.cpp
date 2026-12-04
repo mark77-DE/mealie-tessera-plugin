@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.51";
+static constexpr char PLUGIN_VERSION[] = "0.5.52";
 
 static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugin,
                                     char *out, size_t out_size) {
@@ -132,7 +132,7 @@ class RecipeBrowserCard : public tessera::Card {
     category_width_ = width_ * 20 / 100;
     category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
     category_box_ = lv_obj_create(c.parent);
-    lv_obj_set_pos(category_box_, category_x_, 0);
+    lv_obj_set_pos(category_box_, category_x_, ui::px(st::CATEGORY_TOP_OFFSET_PX));
     lv_obj_set_size(category_box_, category_width_, category_height_);
     lv_obj_set_style_radius(category_box_, ui::px(st::CARD_RADIUS_PX), 0);
     lv_obj_set_style_bg_color(category_box_, ui::color(st::CARD_BG_COLOR), 0);
@@ -229,14 +229,17 @@ class RecipeBrowserCard : public tessera::Card {
 
     const int center_width = width_ - 2 * (nav_width + ui::px(st::NAV_BUTTON_INSET_PX));
     const int page_line_h = ui::line_height(st::LIST_STATUS_FONT);
+    const int count_line_h = ui::line_height(tessera::Font::BODY_LARGE);
+    const int status_block_h = page_line_h + count_line_h;
+    const int status_y = nav_y + (nav_height - status_block_h) / 2;
     page_status_ = ui::label(c.parent, st::LIST_STATUS_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX), footer_y_ + ui::px(14));
+    lv_obj_set_pos(page_status_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX), status_y);
     lv_obj_set_size(page_status_, center_width, page_line_h);
     lv_obj_set_style_text_align(page_status_, LV_TEXT_ALIGN_CENTER, 0);
     count_label_ = ui::label(c.parent, tessera::Font::BODY_LARGE, theme::INK);
     lv_obj_set_pos(count_label_, nav_width + ui::px(st::NAV_BUTTON_INSET_PX),
-                   footer_y_ + ui::px(14) + page_line_h);
-    lv_obj_set_size(count_label_, center_width, ui::line_height(tessera::Font::BODY_LARGE));
+                   status_y + page_line_h);
+    lv_obj_set_size(count_label_, center_width, count_line_h);
     lv_obj_set_style_text_align(count_label_, LV_TEXT_ALIGN_CENTER, 0);
 
     next_ = lv_obj_create(c.parent);
