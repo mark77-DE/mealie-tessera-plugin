@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.53 - 2026-12-04
+- Touch-Trefferfläche des Kategorienfilters an den sichtbaren Versatz von 40 px anpassen.
+- Versionszusatz aus dem nativen Kartentitel „Mealie-Rezepte“ entfernen.
+
 ## 0.5.52 - 2026-12-04
 - Seitenanzeige und Rezeptanzahl gemeinsam vertikal mittig zwischen den Navigationsbuttons ausrichten.
 - Kategorienfilter um 40 Design-Pixel und Rezeptübersicht um weitere 40 Pixel nach unten verschieben.
