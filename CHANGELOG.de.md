@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.52 - 2026-12-04
+- Seitenanzeige und Rezeptanzahl gemeinsam vertikal mittig zwischen den Navigationsbuttons ausrichten.
+- Kategorienfilter um 40 Design-Pixel und Rezeptübersicht um weitere 40 Pixel nach unten verschieben.
+
 ## 0.5.51 - 2026-12-04
 - Rezeptübersicht um weitere 25 Design-Pixel nach unten verschieben, damit unterhalb des Kategorienfilters mehr Luft entsteht.
 
