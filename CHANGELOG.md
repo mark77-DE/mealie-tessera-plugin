@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.45 - 2026-12-04
+- Add a multi-value category exclusion list to the Tessera tile editor.
+- Pass exclusions to the Bridge and filter them before pagination so page sizes and totals stay correct.
+
 ## 0.5.44 - 2026-12-04
 - Widen the cooking-mode label so the full word “Kochmodus” is visible on the recipe detail card.
 
