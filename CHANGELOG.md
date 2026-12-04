@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.50 - 2026-12-04
+- Replace servings in recipe cards with preparation time on the left and total duration on the right; support durations spanning multiple days.
+- Move the metadata row down to 62 design pixels for the 105 px cards.
+
 ## 0.5.49 - 2026-12-04
 - Change box height
 
