@@ -98,8 +98,8 @@ constexpr int PORTION_BUTTON_GAP_PX = 6;
 constexpr int PORTION_LABEL_WIDTH_PX = 150;  // Zahl und Beschriftung zwischen den Tasten
 
 // HA-backed Kochmodus toggle beside the portion controls.
-constexpr int COOKING_MODE_GROUP_WIDTH_PX = 220;
-constexpr int COOKING_MODE_LABEL_WIDTH_PX = 96;
+constexpr int COOKING_MODE_GROUP_WIDTH_PX = 236;
+constexpr int COOKING_MODE_LABEL_WIDTH_PX = 112;
 constexpr int COOKING_MODE_SWITCH_WIDTH_PX = 56;
 constexpr int COOKING_MODE_SWITCH_HEIGHT_PX = 30;
 constexpr int COOKING_MODE_STATUS_WIDTH_PX = 52;
