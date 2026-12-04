@@ -15,15 +15,18 @@ Browse recipes from a Mealie instance on a Tessera touch display. The plugin use
 2. Install and configure [Mealie Tessera Bridge](https://github.com/mark77-DE/mealie-tessera-bridge), linking it to the existing Mealie config entry.
 3. Install this plugin in Tessera.
 4. Add the Recipe Browser tile to the Tessera layout.
+5. In the tile's entity setting, select the Bridge switch **Kochmodus**. This links live HA state changes to the recipe detail card.
 
 ## Data
 
 - Recipe summaries are retrieved in pages of four.
 - Up to 24 recipes can be shown on the overview.
 - Search and category filters are passed to Home Assistant.
+- Categories can be excluded per tile in the Tessera editor; exclusions are applied before pagination.
 - Categories are loaded dynamically from Mealie.
 - Recipe details are requested only after selecting a recipe.
+- The detail card includes a Home Assistant-backed Kochmodus toggle; automations can turn it off after a timer or at a fixed time.
 
 ## Development status
 
-The native HA command transport is being introduced on the `native-ha-services` branch. The preview uses fixture responses for the Home Assistant commands; real service responses still need to be verified against the installed HA/Mealie versions and the Tessera app.
+The plugin is developed on the `mealie-tessera-filter` branch. The preview uses fixture responses for recipe services; the Kochmodus switch and its live entity binding still need verification on a connected Home Assistant instance and a physical display.

@@ -23,8 +23,8 @@ namespace esphome::mealie_recipe_browser::style {
 // ---------------------------------------------------------------------------------------------------------------
 // Rezeptübersicht (Vollbild-Liste)
  // Schrift und Farbe des Seitentitels sowie der Status-/Trefferzeile.
- // LIST_STATUS_GAP_PX: Abstand zwischen Titelzeile und Statuszeile.
- // LIST_TOP_GAP_PX: zusätzlicher Abstand zwischen Statuszeile und erster Rezeptkarte.
+ // LIST_TOP_GAP_PX: Abstand zwischen Kopfzeile (Titel/Filterbox) und erster Rezeptkarte.
+ // Die Trefferanzahl steht zusammen mit der Seitenanzeige im unteren Navigationsbereich.
 // ---------------------------------------------------------------------------------------------------------------
 constexpr tessera::Font LIST_TITLE_FONT = tessera::Font::HEADLINE;
 constexpr theme::Role LIST_TITLE_COLOR = theme::INK;
@@ -32,6 +32,12 @@ constexpr tessera::Font LIST_STATUS_FONT = tessera::Font::BODY;
 constexpr theme::Role LIST_STATUS_COLOR = theme::MUTED;
 constexpr int LIST_STATUS_GAP_PX = 6;  // gap from title baseline to the result/status line
 constexpr int LIST_TOP_GAP_PX = 18;  // breathing room between status line and first recipe row
+
+// Category selection: neutral cards, with a restrained accent outline for the active category.
+constexpr int CATEGORY_COLUMNS = 4;             // category selector grid columns
+constexpr int CATEGORY_BUTTON_HEIGHT_PX = 60;   // 50% taller than the previous 40 px buttons
+constexpr int CATEGORY_ACTIVE_BORDER_WIDTH = 2;
+constexpr theme::Role CATEGORY_ACTIVE_BORDER_COLOR = theme::ACCENT;
 
 // Rezeptkarten: bis zu 20 Rezepte in drei Spalten.
 // CARD_USE_ACCENT_BG ist der zentrale Umschalter für das Farbschema der Rezeptkarten:
@@ -50,7 +56,7 @@ constexpr int LIST_TOP_GAP_PX = 18;  // breathing room between status line and f
 // true steht, ändern CARD_BG_COLOR / CARD_NAME_COLOR / CARD_META_COLOR die Rezeptkarten nicht.
 // Bei false haben CARD_ACCENT_BG_COLOR / CARD_ACCENT_NAME_COLOR / CARD_ACCENT_META_COLOR keinen Effekt.
 // Der Schalter ändert nur die Farben, nicht Größe, Anordnung, Rahmen oder Touch-Verhalten.
-constexpr bool CARD_USE_ACCENT_BG = true;  // true = Akzentkarten; false = neutrale Tessera-Karten
+constexpr bool CARD_USE_ACCENT_BG = false;  // false = neutral cards in both light and dark themes
 constexpr theme::Role CARD_ACCENT_BG_COLOR = theme::ACCENT;       // Fläche bei CARD_USE_ACCENT_BG = true
 constexpr theme::Role CARD_ACCENT_NAME_COLOR = theme::ON_ACCENT;  // Rezeptname auf der Akzentfläche
 constexpr theme::Role CARD_ACCENT_META_COLOR = theme::ON_ACCENT;  // Zeit/Portionen auf der Akzentfläche
@@ -59,7 +65,7 @@ constexpr int CARD_GAP_PX = 8;                   // horizontaler und vertikaler 
 constexpr int CARD_HEIGHT_PX = 80;                // Kartenhöhe; mehr Höhe schafft Platz für längere Namen
 constexpr int CARD_RADIUS_PX = 12;                // Eckenradius: 0 = eckig, größere Werte = runder
 constexpr int CARD_PADDING_PX = 6;                // Innenabstand zwischen Kartenrand und Text
-constexpr int CARD_BORDER_WIDTH = 2;              // Rahmenstärke in Pixeln
+constexpr int CARD_BORDER_WIDTH = 1;              // feiner, zurückhaltender Rahmen
 constexpr theme::Role CARD_BG_COLOR = theme::CARD;       // neutrale Kartenfläche; aktiv nur bei Schalter = false
 constexpr theme::Role CARD_BORDER_COLOR = theme::LINE;   // Rahmenfarbe
 constexpr tessera::Font CARD_NAME_FONT = tessera::Font::BODY_LARGE; // Schriftgröße des Rezeptnamens
@@ -90,6 +96,21 @@ constexpr theme::Role DETAIL_META_COLOR = theme::MUTED;
 constexpr int PORTION_BUTTON_SIZE_PX = 44;   // Touchfläche für Portionen +/-
 constexpr int PORTION_BUTTON_GAP_PX = 6;
 constexpr int PORTION_LABEL_WIDTH_PX = 150;  // Zahl und Beschriftung zwischen den Tasten
+
+// HA-backed Kochmodus toggle beside the portion controls.
+constexpr int COOKING_MODE_GROUP_WIDTH_PX = 236;
+constexpr int COOKING_MODE_LABEL_WIDTH_PX = 112;
+constexpr int COOKING_MODE_SWITCH_WIDTH_PX = 56;
+constexpr int COOKING_MODE_SWITCH_HEIGHT_PX = 30;
+constexpr int COOKING_MODE_STATUS_WIDTH_PX = 52;
+constexpr int COOKING_MODE_GAP_PX = 8;
+constexpr int COOKING_MODE_KNOB_SIZE_PX = 22;
+constexpr int COOKING_MODE_KNOB_INSET_PX = 4;
+constexpr tessera::Font COOKING_MODE_FONT = tessera::Font::BODY_LARGE;
+constexpr theme::Role COOKING_MODE_TEXT_COLOR = theme::INK;
+constexpr theme::Role COOKING_MODE_ACTIVE_COLOR = theme::ACCENT;
+constexpr theme::Role COOKING_MODE_INACTIVE_COLOR = theme::LINE;
+constexpr theme::Role COOKING_MODE_KNOB_COLOR = theme::CARD;
 constexpr tessera::Font DETAIL_HEADING_FONT = tessera::Font::HEADLINE;    // "Zutaten" / "Zubereitung"
 constexpr theme::Role DETAIL_HEADING_COLOR = theme::INK;
 constexpr tessera::Font DETAIL_TEXT_FONT = tessera::Font::BODY_LARGE;     // ingredient lines and steps
@@ -98,8 +119,8 @@ constexpr theme::Role DETAIL_DONE_COLOR = theme::MUTED;                   // tex
 constexpr int DETAIL_META_GAP_PX = 16;      // meta line -> headings
 constexpr int DETAIL_COLUMN_GAP_PX = 32;    // between the two columns
 // Subtle vertical separator centered in the column gap; the bottom inset keeps it off the card edge.
-constexpr int DETAIL_DIVIDER_WIDTH_PX = 1;
-constexpr int DETAIL_DIVIDER_BOTTOM_INSET_PX = 22;
+constexpr int DETAIL_DIVIDER_WIDTH_PX = 4;
+constexpr int DETAIL_DIVIDER_BOTTOM_INSET_PX = 4;
 constexpr theme::Role DETAIL_DIVIDER_COLOR = theme::LINE;
 constexpr int DETAIL_HEADING_GAP_PX = 10;   // heading -> first row
 constexpr int DETAIL_INGREDIENT_SHARE = 40; // percent of the width for the ingredient column

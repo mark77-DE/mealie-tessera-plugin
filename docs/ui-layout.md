@@ -52,9 +52,22 @@ The recipe detail card uses two columns. `DETAIL_COLUMN_GAP_PX` is the horizonta
 ingredients and instructions. `DETAIL_META_GAP_PX` separates preparation metadata from the
 column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 
+## Category filter
+
+- `CATEGORY_COLUMNS` sets the number of category columns; the current layout uses four.
+- `CATEGORY_BUTTON_HEIGHT_PX` sets each category button's height; the current 60 design pixels are 50% taller than the former 40-pixel buttons.
+- The category grid and tap hit testing share the same column count, row height and gap so visible buttons match their touch areas.
+
 ## Recipe overview navigation
 
 - The overview hides the previous arrow on the first page and the next arrow on the last page. If there is only one page, both arrows are hidden. Tap handling follows the same availability checks.
+
+## Kochmodus in der Rezeptdetailansicht
+
+- The browser tile declares the `switch` domain. Select the Bridge entity **Kochmodus** as the tile's entity in the Tessera editor.
+- The recipe detail card draws a compact toggle beside the portion controls. `COOKING_MODE_*` in `mealie_style.h` controls its dimensions and semantic colours.
+- The card reads the actual Home Assistant state. `tessera::wish()` calls `switch.turn_on` or `switch.turn_off`; the bound tile feeds state changes from Home Assistant back into the open card.
+- If no switch is selected or HA reports `unknown`/`unavailable`, the control shows `HA fehlt` and does not send an action.
 
 ## Detail column separator and buttons
 

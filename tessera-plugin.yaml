@@ -1,5 +1,5 @@
 id: mealie_recipe_browser
-version: 0.5.32
+version: 0.5.46
 api: "0.28"
 icon: chef-hat
 maintainer: mark77-DE
@@ -16,6 +16,7 @@ permissions:
     - call_service:mealie_tessera_bridge.get_recipes
     - call_service:mealie_tessera_bridge.get_categories
     - call_service:mealie_tessera_bridge.get_recipe
+  home_assistant_actions: [switch.turn_on, switch.turn_off]
 
 tiles:
   - id: browser
@@ -23,8 +24,12 @@ tiles:
     icon: chef-hat
     sizes: { min: 1x1, max: 3x3, full: false }
     memory: 8000
+    domains: [switch]
     example: tile_example
+    options:
+      - { id: exclude_categories, kind: text, multiple: 16, label: exclude_categories, hint: exclude_categories_hint }
 
 cards:
   - { id: browser, name: card_browser }
+  - { id: categories, name: card_categories }
   - { id: recipe, name: card_recipe }

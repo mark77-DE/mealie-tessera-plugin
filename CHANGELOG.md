@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.5.46 - 2026-12-04
+- Apply changed tile exclusions immediately and refresh the recipe list.
+- Clear the overview when the active filters produce no recipes, without discarding the previous list on request failures.
+
+## 0.5.45 - 2026-12-04
+- Add a multi-value category exclusion list to the Tessera tile editor.
+- Pass exclusions to the Bridge and filter them before pagination so page sizes and totals stay correct.
+
+## 0.5.44 - 2026-12-04
+- Widen the cooking-mode label so the full word “Kochmodus” is visible on the recipe detail card.
+
+## 0.5.43 - 2026-12-04
+- Add a Home Assistant-backed cooking-mode toggle to the recipe detail card.
+- Read the selected HA switch state so automation-driven changes are reflected on the display.
+- Bind the browser tile to the bridge's switch entity in the Tessera editor.
+
+## 0.5.42
+- Display category filters in a four-column grid.
+- Increase category buttons from 40 to 60 design pixels (+50%) and use the same geometry for touch hit testing.
+
+## 0.5.41
+- Resize category box
+
+## 0.5.40
+- Use neutral, theme-aware recipe cards in both light and dark modes; reserve the accent colour for active category selection and checked ingredients.
+- Refine card and control outlines and refresh recipe-card surfaces when the theme changes.
+- Extend the ingredient/instruction divider to 4 px from the bottom edge.
+
+## 0.5.39
+- thicker devider.
+
+## 0.5.38
+- Lower the category-filter label slightly within its box.
+- Move the page indicator and recipe count farther down in the footer.
+
+## 0.5.37
+- Put the plugin version in Tessera's native card title and remove the duplicate in-card title.
+- Move the category filter to the upper-left and vertically center its label.
+
+
+## 0.5.36
+- Show the installed plugin version beside the recipe-browser title.
+- Move the result count below the centered page indicator; use singular/plural wording and enlarge the category controls with dark text.
+
+
+## 0.5.34
+- Add the required English category-card translation and category-picker strings.
+
+## 0.5.33
+- Add a dynamic Mealie category picker with an “All recipes” option.
+- Pass the selected category ID to every paged recipe-list request.
+
 ## 0.5.32
 - Show only the available previous/next navigation arrow on the recipe overview: no previous arrow on the first page, no next arrow on the last page, and no arrows when there is only one page.
 - Apply the same availability checks to the corresponding touch hit areas.

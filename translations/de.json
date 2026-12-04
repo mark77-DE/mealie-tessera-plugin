@@ -13,6 +13,7 @@
     "no_results": "Keine Rezepte gefunden",
     "missing_config": "Zuerst Mealie Tessera Bridge in Home Assistant einrichten",
     "request_failed": "Anfrage konnte nicht gesendet werden",
+    "category_request_failed": "Kategorien konnten nicht geladen werden",
     "service_error": "Rezepte konnten nicht von Mealie geladen werden",
     "unexpected_response": "Unerwartetes Antwortformat von Mealie",
     "detail_loading": "Rezept wird geladen …",
@@ -25,9 +26,22 @@
     "no_ingredients": "Keine Zutaten zurückgegeben",
     "no_instructions": "Keine Zubereitungsschritte zurückgegeben",
     "search_placeholder": "Suche (bald verfügbar)",
+    "category_filter": "Kategorien",
+    "category_title": "Kategorie auswählen",
+    "all_recipes": "Alle Rezepte",
+    "category_count": "Kategorien geladen",
+    "categories_not_loaded": "Kategorien noch nicht geladen",
+    "categories_loading": "Kategorien werden geladen …",
+    "categories_request_failed": "Kategorien konnten nicht angefordert werden",
+    "categories_service_error": "Kategorien konnten nicht geladen werden",
     "page_status": "Seite %u von %u",
-    "result_count": "%u Rezepte insgesamt",
-    "serving": "Portion"
+    "result_count": "%u Rezepte",
+    "result_count_singular": "%u Rezept",
+    "serving": "Portion",
+    "cooking_mode": "Kochmodus",
+    "cooking_mode_on": "EIN",
+    "cooking_mode_off": "AUS",
+    "cooking_mode_missing": "HA fehlt"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
@@ -35,6 +49,9 @@
     "tile_browser": "Rezeptbrowser",
     "tile_example": "Dreispaltige Rezeptübersicht aus Mealie.",
     "card_recipe": "Rezeptdetails",
-    "card_browser": "Rezeptauswahl"
+    "card_browser": "Rezeptauswahl",
+    "card_categories": "Kategorien",
+    "exclude_categories": "Kategorien ausschließen",
+    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet."
   }
 }

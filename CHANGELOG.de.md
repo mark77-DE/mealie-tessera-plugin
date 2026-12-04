@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.5.43 - 2026-12-04
+- Echten Home-Assistant-Schalter **Kochmodus** in der Rezept-Detailansicht ergänzt.
+- Zustand wird aus der ausgewählten HA-Switch-Entität übernommen; Änderungen durch Automationen werden zurückgespiegelt.
+- Der Rezeptbrowser-Tile kann im Tessera-Editor mit der Switch-Entität der Bridge verknüpft werden.
+
+## 0.5.42
+- Kategorie-Filter auf vier Spalten umstellen.
+- Kategorie-Buttons von 40 auf 60 Design-Pixel (+50 %) vergrößern; Darstellung und Touch-Erkennung verwenden dieselbe Geometrie.
+
+## 0.5.41
+- Kategorie Box kleiner
+  
+## 0.5.40
+- Rezeptkarten in Tag- und Nachtmodus neutral und themeabhängig gestalten; Akzentblau nur für aktive Kategorien und abgehakte Zutaten verwenden.
+- Karten- und Buttonrahmen dezenter gestalten und Rezeptkartenflächen beim Themewechsel aktualisieren.
+- Trennlinie zwischen Zutaten und Zubereitung bis auf 4 px an den unteren Rand verlängern.
+
+## 0.5.39
+- Breiterer Strich zwischen Zutaten und Zubereitung.
+
+## 0.5.38 - 2026-12-03
+- Kategorien-Beschriftung innerhalb der Box etwas nach unten verschieben.
+- Seitenanzeige und Rezeptanzahl im unteren Bereich weiter nach unten setzen.
+
+## 0.5.37 - 2026-12-03
+- Versionsnummer in die native Tessera-Kartenüberschrift übernehmen; doppelte interne Überschrift entfernen.
+- Kategorien-Filter nach oben links verschieben und Beschriftung vertikal zentrieren.
+
+
+## 0.5.36 - 2026-12-03
+- Installierte Plugin-Version direkt neben „Mealie-Rezepte“ anzeigen.
+- Trefferanzahl unter die mittige Seitenanzeige verschieben und Einzahl/Mehrzahl korrekt anzeigen (z. B. „1 Rezept“, „84 Rezepte“).
+- Kategorie-Filter als größere, umrandete Box mit dunkler Schrift darstellen; auch die Kategorieeinträge vergrößern.
+
+
+## 0.5.34 - 2026-12-03
+- Fehlende englische Übersetzungen für die Kategorieauswahl ergänzt.
+
+## 0.5.33 - 2026-12-03
+- Dynamische Mealie-Kategorien im eigenen Auswahlbildschirm anzeigen.
+- „Alle Rezepte“ und aktive Kategorie auswählbar machen; Kategorie-ID bei allen Rezeptseiten-Anfragen mitsenden.
+- Kategorieauswahl und Rezeptübersicht miteinander verknüpfen.
+
 ## 0.5.32 - 2026-12-03
 - Rezeptübersicht: nicht verfügbare Navigationsrichtungen ausblenden; auf der ersten Seite nur Weiter, auf der letzten Seite nur Zurück. Bei nur einer Seite keine Pfeile.
 
