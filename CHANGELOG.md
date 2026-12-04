@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.42
+- Display category filters in a four-column grid.
+- Increase category buttons from 40 to 60 design pixels (+50%) and use the same geometry for touch hit testing.
+
 ## 0.5.41
 - Resize category box
 
