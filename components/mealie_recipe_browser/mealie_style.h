@@ -34,6 +34,8 @@ constexpr int LIST_STATUS_GAP_PX = 6;  // gap from title baseline to the result/
 constexpr int LIST_TOP_GAP_PX = 18;  // breathing room between status line and first recipe row
 
 // Category selection: neutral cards, with a restrained accent outline for the active category.
+constexpr int CATEGORY_COLUMNS = 4;             // category selector grid columns
+constexpr int CATEGORY_BUTTON_HEIGHT_PX = 60;   // 50% taller than the previous 40 px buttons
 constexpr int CATEGORY_ACTIVE_BORDER_WIDTH = 2;
 constexpr theme::Role CATEGORY_ACTIVE_BORDER_COLOR = theme::ACCENT;
 
