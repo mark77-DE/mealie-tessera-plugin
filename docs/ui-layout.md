@@ -62,6 +62,13 @@ column headings, and `DETAIL_HEADING_GAP_PX` separates headings from their text.
 
 - The overview hides the previous arrow on the first page and the next arrow on the last page. If there is only one page, both arrows are hidden. Tap handling follows the same availability checks.
 
+## Kochmodus in der Rezeptdetailansicht
+
+- The browser tile declares the `switch` domain. Select the Bridge entity **Kochmodus** as the tile's entity in the Tessera editor.
+- The recipe detail card draws a compact toggle beside the portion controls. `COOKING_MODE_*` in `mealie_style.h` controls its dimensions and semantic colours.
+- The card reads the actual Home Assistant state. `tessera::wish()` calls `switch.turn_on` or `switch.turn_off`; the bound tile feeds state changes from Home Assistant back into the open card.
+- If no switch is selected or HA reports `unknown`/`unavailable`, the control shows `HA fehlt` and does not send an action.
+
 ## Detail column separator and buttons
 
 - `DETAIL_DIVIDER_WIDTH_PX`, `DETAIL_DIVIDER_COLOR` and `DETAIL_DIVIDER_BOTTOM_INSET_PX` control the subtle vertical line between ingredients and instructions. It is centered in `DETAIL_COLUMN_GAP_PX` and ends above the card's lower edge.
