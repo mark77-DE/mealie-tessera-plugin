@@ -1,9 +1,9 @@
-## 0.5.43
+# Changelog
+
+## 0.5.43 - 2026-12-04
 - Echten Home-Assistant-Schalter **Kochmodus** in der Rezept-Detailansicht ergänzt.
 - Zustand wird aus der ausgewählten HA-Switch-Entität übernommen; Änderungen durch Automationen werden zurückgespiegelt.
 - Der Rezeptbrowser-Tile kann im Tessera-Editor mit der Switch-Entität der Bridge verknüpft werden.
-
-# Changelog
 
 ## 0.5.42
 - Kategorie-Filter auf vier Spalten umstellen.
