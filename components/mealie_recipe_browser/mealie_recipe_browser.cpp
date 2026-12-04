@@ -12,7 +12,7 @@ namespace esphome::mealie_recipe_browser {
 static const char *const TAG = "mealie_recipe_browser";
 namespace ui = tessera::ui;
 namespace st = style;
-static constexpr char PLUGIN_VERSION[] = "0.5.46";
+static constexpr char PLUGIN_VERSION[] = "0.5.47";
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
   char title[96];
@@ -1327,6 +1327,11 @@ bool MealieRecipeBrowser::load_categories() {
   categories_status_ = "loading";
   JsonDocument request;
   request["ask"] = "call_service:mealie_tessera_bridge.get_categories";
+  // Excluded categories must not show up in the filter list either.
+  if (!excluded_categories_.empty()) {
+    JsonArray excluded = request["data"]["exclude_categories"].to<JsonArray>();
+    for (const auto &name : excluded_categories_) excluded.add(name);
+  }
   category_request_id_ = tessera::send(this, request.as<JsonObjectConst>());
   if (category_request_id_ == 0) {
     categories_status_ = "request_failed";

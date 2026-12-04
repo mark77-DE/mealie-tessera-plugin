@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.47 - 2026-12-04
+- Hide excluded categories from the category filter list as well (requires Bridge 0.2.11 or newer).
+
 ## 0.5.46 - 2026-12-04
 - Apply changed tile exclusions immediately and refresh the recipe list.
 - Clear the overview when the active filters produce no recipes, without discarding the previous list on request failures.
