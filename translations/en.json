@@ -50,6 +50,8 @@
     "tile_example": "A three-column overview of recipes from Mealie.",
     "card_recipe": "Recipe details",
     "card_browser": "Recipe selection",
-    "card_categories": "Categories"
+    "card_categories": "Categories",
+    "exclude_categories": "Exclude categories",
+    "exclude_categories_hint": "Enter category names; recipes with these categories are hidden."
   }
 }
