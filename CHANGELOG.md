@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.55
+## 0.5.55 - 2026-12-05
 - Start Alexa timers from individual instruction steps, preferring structured Mealie durations and falling back to explicit times in step text.
 - Configure the Alexa device ID in the plugin options.
 
