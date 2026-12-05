@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.54
+- Alexa-Timer direkt an Zubereitungsschritten starten; strukturierte Mealie-Dauer verwenden und fehlende Zeitangaben aus dem Schritttext ableiten.
+- Alexa-Geräte-ID in den Plugin-Optionen konfigurieren.
+
 ## 0.5.53 - 2026-12-04
 - Touch-Trefferfläche des Kategorienfilters an den sichtbaren Versatz von 40 px anpassen.
 - Versionszusatz aus dem nativen Kartentitel „Mealie-Rezepte“ entfernen.
