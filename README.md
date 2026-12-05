@@ -16,6 +16,7 @@ Browse recipes from a Mealie instance on a Tessera touch display. The plugin use
 3. Install this plugin in Tessera.
 4. Add the Recipe Browser tile to the Tessera layout.
 5. In the tile's entity setting, select the Bridge switch **Kochmodus**. This links live HA state changes to the recipe detail card.
+6. In **Alexa speaker**, select the Echo by its Home Assistant media-player name. The Bridge resolves its device ID internally; no ID needs to be copied.
 
 ## Data
 
