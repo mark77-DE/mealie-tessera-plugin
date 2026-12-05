@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.56 - 2026-12-05
+- Choose the Alexa speaker by its searchable Home Assistant entity name instead of entering a device ID.
+- Trigger timers through the bridge's native Home Assistant action.
+
 ## 0.5.55 - 2026-12-05
 - Start Alexa timers from individual instruction steps, preferring structured Mealie durations and falling back to explicit times in step text.
 - Configure the Alexa device ID in the plugin options. The preview includes a sample timer-enabled step.
