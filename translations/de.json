@@ -59,7 +59,7 @@
     "card_categories": "Kategorien",
     "exclude_categories": "Kategorien ausschließen",
     "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet.",
-    "alexa_device_id": "Alexa-Geräte-ID",
-    "alexa_device_id_hint": "Die Geräte-ID aus alexa_devices; ein Gerät für alle Rezept-Timer."
+    "alexa_speaker": "Alexa-Lautsprecher",
+    "alexa_speaker_hint": "Echo-Gerät anhand seines Namens auswählen. Es muss als Media Player in Home Assistant vorhanden sein."
   }
 }
