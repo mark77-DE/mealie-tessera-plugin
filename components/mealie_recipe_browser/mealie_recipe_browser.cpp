@@ -72,8 +72,8 @@ class RecipeBrowserTile : public tessera::Tile {
 
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
-    const char *alexa_device_id = c.options["alexa_device_id"] | "";
-    plugin_->alexa_device_id_ = alexa_device_id ? alexa_device_id : "";
+    const char *alexa_speaker = c.options["alexa_speaker"] | "";
+    plugin_->alexa_speaker_entity_ = alexa_speaker ? alexa_speaker : "";
     plugin_->cooking_mode_entity_ = c.entity ? c.entity : "";
     std::vector<std::string> configured_exclusions;
     for (JsonVariantConst value : c.options["exclude_categories"].as<JsonArrayConst>()) {
@@ -1048,7 +1048,7 @@ class RecipeDetailCard : public tessera::Card {
                  k == 0 ? "ingredients" : "instructions", static_cast<unsigned>(i),
                  p.x, p.y, col.x, col.x + col.width, hit_y, hit_y + hit_h);
         if (col.items[i].section) return;
-        if (k == 1 && col.items[i].duration_seconds > 0 && !plugin_->alexa_device_id_.empty()) {
+        if (k == 1 && col.items[i].duration_seconds > 0 && !plugin_->alexa_speaker_entity_.empty()) {
           const int timer_w = ui::px(112);
           const int timer_h = ui::px(40);
           const int timer_x = col.x + col.width - timer_w;
@@ -1233,7 +1233,7 @@ class RecipeDetailCard : public tessera::Card {
   }
 
   void start_alexa_timer(uint32_t seconds) {
-    if (seconds == 0 || plugin_->alexa_device_id_.empty()) return;
+    if (seconds == 0 || plugin_->alexa_speaker_entity_.empty()) return;
     char command[96];
     if (seconds % 3600 == 0) {
       const uint32_t hours = seconds / 3600;
@@ -1248,16 +1248,17 @@ class RecipeDetailCard : public tessera::Card {
                static_cast<unsigned long>(seconds), seconds == 1 ? "Sekunde" : "Sekunden");
     }
 
-    JsonDocument request;
-    request["ask"] = "call_service:alexa_devices.send_text_command";
-    request["data"]["device_id"] = plugin_->alexa_device_id_;
-    request["data"]["text_command"] = command;
-    const uint32_t request_id = tessera::send(plugin_, request.as<JsonObjectConst>());
-    if (request_id == 0)
-      ESP_LOGW(TAG, "Could not send Alexa timer command: %s", command);
+    JsonDocument fields;
+    fields["text_command"] = command;
+    const bool sent = tessera::action(
+        "mealie_tessera_bridge.start_alexa_timer",
+        plugin_->alexa_speaker_entity_, fields);
+    if (!sent)
+      ESP_LOGW(TAG, "Could not send Alexa timer action: speaker=%s command=%s",
+               plugin_->alexa_speaker_entity_.c_str(), command);
     else
-      ESP_LOGI(TAG, "Requested Alexa timer: device=%s seconds=%u command=%s",
-               plugin_->alexa_device_id_.c_str(), static_cast<unsigned>(seconds), command);
+      ESP_LOGI(TAG, "Requested Alexa timer: speaker=%s seconds=%u command=%s",
+               plugin_->alexa_speaker_entity_.c_str(), static_cast<unsigned>(seconds), command);
   }
 
   void style_pager_button(lv_obj_t *button, lv_obj_t *icon) {
@@ -1333,7 +1334,7 @@ class RecipeDetailCard : public tessera::Card {
       lv_obj_t *active_label = col.items[i].section ? row.section_label : row.label;
       if (!col.items[i].section) {
         const bool has_timer = k == 1 && col.items[i].duration_seconds > 0 &&
-            !plugin_->alexa_device_id_.empty();
+            !plugin_->alexa_speaker_entity_.empty();
         const int base_width = col.width - check_px_ - ui::px(st::CHECK_GAP_PX);
         const int timer_reserve = has_timer ? ui::px(120) : 0;
         lv_obj_set_width(row.label, std::max(40, base_width - timer_reserve));
@@ -1380,7 +1381,7 @@ class RecipeDetailCard : public tessera::Card {
       set_hidden(row.label, !shown || section);
       set_hidden(row.section_label, !shown || !section);
       const bool has_timer = shown && !section && &col == &columns_[1] &&
-          col.items[i].duration_seconds > 0 && !plugin_->alexa_device_id_.empty();
+          col.items[i].duration_seconds > 0 && !plugin_->alexa_speaker_entity_.empty();
       set_hidden(row.timer_button, !has_timer);
       if (!shown) continue;
       col.ys[i] = y;
