@@ -788,17 +788,19 @@ class RecipeDetailCard : public tessera::Card {
         lv_label_set_long_mode(row.section_label, LV_LABEL_LONG_WRAP);
         lv_obj_add_flag(row.section_label, LV_OBJ_FLAG_HIDDEN);
 
-        row.timer_button = lv_obj_create(parent_);
-        lv_obj_set_size(row.timer_button, ui::px(112), ui::px(40));
-        lv_obj_remove_flag(row.timer_button, LV_OBJ_FLAG_CLICKABLE);
-        lv_obj_clear_flag(row.timer_button, LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_add_flag(row.timer_button, LV_OBJ_FLAG_HIDDEN);
-        row.timer_label = ui::label(row.timer_button, tessera::Font::BODY_LARGE, st::LIST_TITLE_COLOR);
-        lv_obj_set_pos(row.timer_label, 0, 0);
-        lv_obj_set_size(row.timer_label, ui::px(112), ui::px(40));
-        lv_obj_set_style_text_align(row.timer_label, LV_TEXT_ALIGN_CENTER, 0);
-        ui::set_text(row.timer_label, plugin_->text("start_timer"));
-        style_timer_button(row.timer_button, row.timer_label);
+        if (k == 1) {
+          row.timer_button = lv_obj_create(parent_);
+          lv_obj_set_size(row.timer_button, ui::px(112), ui::px(40));
+          lv_obj_remove_flag(row.timer_button, LV_OBJ_FLAG_CLICKABLE);
+          lv_obj_clear_flag(row.timer_button, LV_OBJ_FLAG_SCROLLABLE);
+          lv_obj_add_flag(row.timer_button, LV_OBJ_FLAG_HIDDEN);
+          row.timer_label = ui::label(row.timer_button, tessera::Font::BODY_LARGE, st::LIST_TITLE_COLOR);
+          lv_obj_set_pos(row.timer_label, 0, 0);
+          lv_obj_set_size(row.timer_label, ui::px(112), ui::px(40));
+          lv_obj_set_style_text_align(row.timer_label, LV_TEXT_ALIGN_CENTER, 0);
+          ui::set_text(row.timer_label, plugin_->text("start_timer"));
+          style_timer_button(row.timer_button, row.timer_label);
+        }
       }
 
       // Pager of the column: previous, "1/2", next (only shown when the column has more than one page)
