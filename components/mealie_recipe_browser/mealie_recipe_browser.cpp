@@ -789,6 +789,14 @@ class RecipeDetailCard : public tessera::Card {
         lv_obj_add_flag(row.section_label, LV_OBJ_FLAG_HIDDEN);
 
         if (k == 1) {
+          row.separator = lv_obj_create(parent_);
+          lv_obj_set_size(row.separator, 1, ui::px(st::DETAIL_STEP_SEPARATOR_HEIGHT_PX));
+          lv_obj_set_style_bg_color(row.separator, ui::color(st::DETAIL_STEP_SEPARATOR_COLOR), 0);
+          lv_obj_set_style_bg_opa(row.separator, LV_OPA_COVER, 0);
+          lv_obj_set_style_border_width(row.separator, 0, 0);
+          lv_obj_remove_flag(row.separator, LV_OBJ_FLAG_CLICKABLE);
+          lv_obj_clear_flag(row.separator, LV_OBJ_FLAG_SCROLLABLE);
+          lv_obj_add_flag(row.separator, LV_OBJ_FLAG_HIDDEN);
           row.timer_button = lv_obj_create(parent_);
           lv_obj_set_size(row.timer_button, ui::px(136), ui::px(40));
           lv_obj_remove_flag(row.timer_button, LV_OBJ_FLAG_CLICKABLE);
@@ -979,6 +987,8 @@ class RecipeDetailCard : public tessera::Card {
       for (size_t i = 0; i < col.rows.size(); ++i) {
         style_row(k, i);
         style_timer_button(col.rows[i].timer_button, col.rows[i].timer_label);
+        if (col.rows[i].separator)
+          lv_obj_set_style_bg_color(col.rows[i].separator, ui::color(st::DETAIL_STEP_SEPARATOR_COLOR), 0);
       }
     }
   }
@@ -1081,6 +1091,7 @@ class RecipeDetailCard : public tessera::Card {
     lv_obj_t *section_label = nullptr;
     lv_obj_t *timer_button = nullptr;
     lv_obj_t *timer_label = nullptr;
+    lv_obj_t *separator = nullptr;
   };
   struct Column {
     lv_obj_t *title = nullptr;
@@ -1190,6 +1201,7 @@ class RecipeDetailCard : public tessera::Card {
         set_hidden(row.label, true);
         set_hidden(row.section_label, true);
         set_hidden(row.timer_button, true);
+        set_hidden(row.separator, true);
       }
     }
 
@@ -1383,6 +1395,7 @@ class RecipeDetailCard : public tessera::Card {
       const bool has_timer = shown && !section && &col == &columns_[1] &&
           col.items[i].duration_seconds > 0 && !plugin_->alexa_speaker_entity_.empty();
       set_hidden(row.timer_button, !has_timer);
+      set_hidden(row.separator, true);
       if (!shown) continue;
       col.ys[i] = y;
       if (section) {
@@ -1390,6 +1403,23 @@ class RecipeDetailCard : public tessera::Card {
       } else {
         lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
         lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
+        if (&col == &columns_[1]) {
+          bool has_following_step = false;
+          for (size_t next = i + 1; next < n; ++next) {
+            if (!col.items[next].section) { has_following_step = true; break; }
+          }
+          if (has_following_step) {
+            const int gap = ui::px(st::DETAIL_ROW_GAP_PX);
+            const int separator_h = ui::px(st::DETAIL_STEP_SEPARATOR_HEIGHT_PX);
+            const int divider_half_gap = ui::px((st::DETAIL_COLUMN_GAP_PX - st::DETAIL_DIVIDER_WIDTH_PX) / 2);
+            const int separator_x = col.x - divider_half_gap + ui::px(st::DETAIL_STEP_SEPARATOR_INSET_PX);
+            const int separator_right = col.x + col.width - ui::px(st::DETAIL_STEP_SEPARATOR_INSET_PX);
+            lv_obj_set_pos(row.separator, separator_x,
+                           y + col.heights[i] + std::max(0, (gap - separator_h) / 2));
+            lv_obj_set_size(row.separator, std::max(0, separator_right - separator_x), separator_h);
+            set_hidden(row.separator, false);
+          }
+        }
         if (has_timer) {
           const int timer_w = ui::px(136);
           const int timer_h = ui::px(40);
