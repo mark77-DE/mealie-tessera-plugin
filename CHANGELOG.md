@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.58 - 2026-12-05
+- Add subtle horizontal separators between preparation steps, aligned 10 design pixels beyond the vertical divider and 10 pixels before the right edge; timer buttons remain within each step section.
+
 ## 0.5.57 - 2026-12-05
 - Show each instruction timer's recognized duration directly on its button (for example, “5 Min.” or “1 Std. 30 Min.”).
 - Widen timer buttons slightly to keep longer durations readable.
