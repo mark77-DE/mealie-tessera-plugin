@@ -1,3 +1,7 @@
+## 0.5.60
+- Fix recipe browser header geometry: title and category selector no longer overlap.
+- Move the recipe grid below the full header row to prevent collision with the first row of cards.
+
 # Changelog
 
 ## 0.5.59 - 2026-12-05
