@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.56 - 2026-12-05
+- Alexa-Lautsprecher über eine durchsuchbare Namensauswahl statt Geräte-ID konfigurieren.
+- Timer über die native Home-Assistant-Aktion der Bridge auslösen.
+
+## 0.5.55 - 2026-12-05
+- Alexa-Timer direkt an Zubereitungsschritten starten; strukturierte Mealie-Dauer verwenden und fehlende Zeitangaben aus dem Schritttext ableiten.
+- Alexa-Geräte-ID in den Plugin-Optionen konfigurieren.
+
 ## 0.5.53 - 2026-12-04
 - Touch-Trefferfläche des Kategorienfilters an den sichtbaren Versatz von 40 px anpassen.
 - Versionszusatz aus dem nativen Kartentitel „Mealie-Rezepte“ entfernen.

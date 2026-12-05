@@ -46,7 +46,8 @@
     "cooking_mode": "Kochmodus",
     "cooking_mode_on": "EIN",
     "cooking_mode_off": "AUS",
-    "cooking_mode_missing": "HA fehlt"
+    "cooking_mode_missing": "HA fehlt",
+    "start_timer": "Timer"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
@@ -57,6 +58,8 @@
     "card_browser": "Rezeptauswahl",
     "card_categories": "Kategorien",
     "exclude_categories": "Kategorien ausschließen",
-    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet."
+    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet.",
+    "alexa_speaker": "Alexa-Lautsprecher",
+    "alexa_speaker_hint": "Echo-Gerät anhand seines Namens auswählen. Es muss als Media Player in Home Assistant vorhanden sein."
   }
 }

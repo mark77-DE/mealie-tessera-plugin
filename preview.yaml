@@ -5,6 +5,8 @@ tiles:
   - tile: browser
     name: 01-Rezeptbrowser
     sizes: [full]
+    options:
+      alexa_speaker: media_player.echo_kitchen
 
 commands:
   "call_service:mealie_tessera_bridge.get_recipes":
@@ -51,7 +53,7 @@ commands:
     serv: 4
     base_serv: 4
     more: false
-    # Compact tuples [kind, index, text, last] keep the complete recipe below the simulator's 3.2 KB answer limit.
+    # Compact tuples [kind, index, text, last, optional duration_seconds] keep the recipe below the simulator's 3.2 KB answer limit.
     parts:
       - [i, 0, "10 Blätter Blätterteig", true]
       - [g, 0, "Hackfüllung", true]
@@ -107,4 +109,4 @@ commands:
       - [s, 2, "aufbewahren. Bei 200° Umluft zunächst 30 Min.", false]
       - [s, 2, "backen. Dann mit dem ausgestochenen Teil den", false]
       - [s, 2, "Kamin schließen und weitere 15 Min. bei 150°", false]
-      - [s, 2, "backen.", true]
+      - [s, 2, "backen.", true, 1800]

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.58 - 2026-12-05
+- Add subtle horizontal separators between preparation steps, aligned 10 design pixels beyond the vertical divider and 10 pixels before the right edge; timer buttons remain within each step section.
+
+## 0.5.57 - 2026-12-05
+- Show each instruction timer's recognized duration directly on its button (for example, “5 Min.” or “1 Std. 30 Min.”).
+- Widen timer buttons slightly to keep longer durations readable.
+
+## 0.5.56 - 2026-12-05
+- Choose the Alexa speaker by its searchable Home Assistant entity name instead of entering a device ID.
+- Trigger timers through the bridge's native Home Assistant action.
+
+## 0.5.55 - 2026-12-05
+- Start Alexa timers from individual instruction steps, preferring structured Mealie durations and falling back to explicit times in step text.
+- Configure the Alexa device ID in the plugin options. The preview includes a sample timer-enabled step.
+
 ## 0.5.53 - 2026-12-04
 - Align the category-filter touch hitbox with its 40 px visual top offset.
 - Remove the plugin version suffix from the native “Mealie Recipes” card title.

@@ -46,7 +46,8 @@
     "cooking_mode": "Cooking",
     "cooking_mode_on": "ON",
     "cooking_mode_off": "OFF",
-    "cooking_mode_missing": "No HA"
+    "cooking_mode_missing": "No HA",
+    "start_timer": "Timer"
   },
   "app": {
     "name": "Mealie Recipe Browser",
@@ -57,6 +58,8 @@
     "card_browser": "Recipe selection",
     "card_categories": "Categories",
     "exclude_categories": "Exclude categories",
-    "exclude_categories_hint": "Enter category names; recipes with these categories are hidden."
+    "exclude_categories_hint": "Enter category names; recipes with these categories are hidden.",
+    "alexa_speaker": "Alexa speaker",
+    "alexa_speaker_hint": "Choose the Echo by its name. It must be available as a Home Assistant media player."
   }
 }
