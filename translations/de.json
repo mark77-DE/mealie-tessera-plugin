@@ -47,8 +47,7 @@
     "cooking_mode_on": "EIN",
     "cooking_mode_off": "AUS",
     "cooking_mode_missing": "HA fehlt",
-    "start_timer": "Timer",
-    "alexa_timer_sent": "Alexa-Timer gestartet"
+    "start_timer": "Timer"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
