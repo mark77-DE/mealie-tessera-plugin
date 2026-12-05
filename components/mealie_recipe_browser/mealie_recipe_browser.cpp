@@ -1391,7 +1391,7 @@ class RecipeDetailCard : public tessera::Card {
         lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
         lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
         if (has_timer) {
-          const int timer_w = ui::px(112);
+          const int timer_w = ui::px(136);
           const int timer_h = ui::px(40);
           lv_obj_set_pos(row.timer_button, col.x + col.width - timer_w,
                          y + std::max(0, (col.heights[i] - timer_h) / 2));
