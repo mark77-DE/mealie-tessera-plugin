@@ -1,5 +1,5 @@
 id: mealie_recipe_browser
-version: 0.5.53
+version: 0.5.54
 api: "0.28"
 icon: chef-hat
 maintainer: mark77-DE
@@ -16,6 +16,7 @@ permissions:
     - call_service:mealie_tessera_bridge.get_recipes
     - call_service:mealie_tessera_bridge.get_categories
     - call_service:mealie_tessera_bridge.get_recipe
+    - call_service:alexa_devices.send_text_command
   home_assistant_actions: [switch.turn_on, switch.turn_off]
 
 tiles:
@@ -28,6 +29,7 @@ tiles:
     example: tile_example
     options:
       - { id: exclude_categories, kind: text, multiple: 16, label: exclude_categories, hint: exclude_categories_hint }
+      - { id: alexa_device_id, kind: text, label: alexa_device_id, hint: alexa_device_id_hint }
 
 cards:
   - { id: browser, name: card_browser }
