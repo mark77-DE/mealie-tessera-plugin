@@ -46,7 +46,9 @@
     "cooking_mode": "Kochmodus",
     "cooking_mode_on": "EIN",
     "cooking_mode_off": "AUS",
-    "cooking_mode_missing": "HA fehlt"
+    "cooking_mode_missing": "HA fehlt",
+    "start_timer": "Timer",
+    "alexa_timer_sent": "Alexa-Timer gestartet"
   },
   "app": {
     "name": "Mealie-Rezeptbrowser",
@@ -57,6 +59,8 @@
     "card_browser": "Rezeptauswahl",
     "card_categories": "Kategorien",
     "exclude_categories": "Kategorien ausschließen",
-    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet."
+    "exclude_categories_hint": "Kategorienamen eintragen; Rezepte mit diesen Kategorien werden ausgeblendet.",
+    "alexa_device_id": "Alexa-Geräte-ID",
+    "alexa_device_id_hint": "Die Geräte-ID aus alexa_devices; ein Gerät für alle Rezept-Timer."
   }
 }
