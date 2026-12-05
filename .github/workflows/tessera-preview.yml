@@ -2,7 +2,7 @@ name: Tessera plugin validation and store image
 
 on:
   push:
-    branches: [main, native-ha-services, mealie-tessera-filter]
+    branches: [main, native-ha-services, mealie-tessera-filter, tessera-mealie-timer]
     paths:
       - "CHANGELOG.md"
       - "CHANGELOG.de.md"
