@@ -62,6 +62,7 @@
 ## 0.5.43 - 2026-12-04
 - Add a Home Assistant-backed cooking-mode toggle to the recipe detail card.
 - Read the selected HA switch state so automation-driven changes are reflected on the display.
+- Bind the browser tile to the bridge's switch entity in the Tessera editor.
 
 ## 0.5.42
 - Display category filters in a four-column grid.
@@ -70,48 +71,51 @@
 ## 0.5.41
 - Resize category box
 
-## 0.5.40 - 2026-12-05
+## 0.5.40
 - Use neutral, theme-aware recipe cards in both light and dark modes; reserve the accent colour for active category selection and checked ingredients.
 - Refine card and control outlines and refresh recipe-card surfaces when the theme changes.
 - Extend the ingredient/instruction divider to 4 px from the bottom edge.
 
-## 0.5.39 - 2026-12-05
+## 0.5.39
 - thicker devider.
 
-## 0.5.38 - 2026-12-05
+## 0.5.38
 - Lower the category-filter label slightly within its box.
 - Move the page indicator and recipe count farther down in the footer.
 
-## 0.5.37 - 2026-12-05
+## 0.5.37
 - Put the plugin version in Tessera's native card title and remove the duplicate in-card title.
 - Move the category filter to the upper-left and vertically center its label.
 
-## 0.5.36 - 2026-12-05
+
+## 0.5.36
 - Show the installed plugin version beside the recipe-browser title.
 - Move the result count below the centered page indicator; use singular/plural wording and enlarge the category controls with dark text.
 
-## 0.5.34 - 2026-12-05
+
+## 0.5.34
 - Add the required English category-card translation and category-picker strings.
 
-## 0.5.33 - 2026-12-05
+## 0.5.33
 - Add a dynamic Mealie category picker with an “All recipes” option.
 - Pass the selected category ID to every paged recipe-list request.
 
-## 0.5.32 - 2026-12-05
+## 0.5.32
 - Show only the available previous/next navigation arrow on the recipe overview: no previous arrow on the first page, no next arrow on the last page, and no arrows when there is only one page.
 - Apply the same availability checks to the corresponding touch hit areas.
 
-## 0.5.31 - 2026-12-05
+## 0.5.31
 - Add a subtle one-pixel divider between the ingredients and preparation columns in the recipe detail view.
 - Keep the divider aligned within the existing column gap and update its colour with the active theme.
 
-## 0.5.30 - 2026-12-05
+## 0.5.30
 - Enlarge the ingredients and preparation page-navigation buttons in the recipe detail view from 48 to 72 design pixels.
 - Scale the chevrons proportionally and add tap diagnostics for navigation.
 
 ## 0.5.29 - 2026-12-02
 - Add plus/minus serving controls to the recipe detail view.
 - Recalculate structured ingredient quantities from the recipe's original serving count through the Mealie Tessera Bridge; leave unparsed free-text ingredients unchanged.
+
 
 ## 0.5.28 - 2026-12-01
 - Clarify the style guide introduction and explain fonts, theme colours and design-pixel units.
@@ -128,20 +132,20 @@
 
 ## 0.5.24 - 2026-12-01
 - Accept compact positional recipe fragments as well as the existing named-object format.
-- Store preview fragments as compact tuples so all ingredients, group headings and preparation steps fit within Tessera's 48-byte text-field limit.
+- Store preview fragments as compact tuples so all ingredients, group headings and preparation steps fit within the simulator's 3.2 KB answer limit.
 
 ## 0.5.23 - 2026-12-01
 - Render ingredient-group headings as bold, non-checkable rows in the recipe detail view.
 - Add Hackfüllung and Spinatfüllung group headings to the preview fixture and increase the ingredient row pool.
 
-## 0.5.22 - 2026-12-01
+## 0.5.22 - 2026-11-30
 - Add runtime diagnostics for recipe-detail chunks, fragment sizes, completed instruction steps and final ingredient/instruction counts.
 - Keep preparation-fragment indexes stable within each original Mealie step so Tessera can reassemble the complete instructions.
 
-## 0.5.21 - 2026-12-01
-- Add long sample recipe in preview.yaml
+## 0.5.21 - 2026-11-30
+- Add long sample recipe in previey.yaml
 
-## 0.5.20 - 2026-12-01
+## 0.5.20 - 2026-11-30
 - Raise both navigation chevrons by one pixel for improved visual centering.
 
 ## 0.5.19 - 2026-11-30
@@ -164,6 +168,7 @@
 - Load every ingredient and instruction step in compact sequential chunks; preserve full item text.
 - Read Mealie's actual `ingredients` and `instructions` response fields.
 
+
 ## 0.5.5 - 2026-11-29
 - Add detailed tile-relative tap coordinates, footer bounds, navigation hitboxes and recipe-card geometry to runtime logs.
 - Log explicit PREVIOUS, NEXT, FOOTER_MISS and RECIPE_MISS outcomes for touch diagnosis.
@@ -181,11 +186,13 @@
 ## 0.5.2 - 2026-11-28
 - Display up to 20 recipes per Tessera page and fetch five Mealie pages per view.
 - Tighten recipe card metadata spacing and improve footer pagination arrows.
+- Document layout measurements and spacing in `docs/ui-layout.md` and `mealie_style.h`.
 
 ## 0.5.1 - 2026-11-28
 - Add diagnostics for Home Assistant recipe-service requests and responses.
 - Keep partial recipe results visible while additional pages load.
 - Include hidden preview diagnostics in CI artifacts.
+
 
 ## 0.5.0 - 2026-11-28
 - Replace direct Mealie HTTP access with native Home Assistant response services.
@@ -219,3 +226,4 @@
 
 ## 0.4.0 - 2026-11-18
 - First installable plugin skeleton and recipe search.
+- Show recipe names, total time and servings.
