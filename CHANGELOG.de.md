@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.54
+## 0.5.55
 - Alexa-Timer direkt an Zubereitungsschritten starten; strukturierte Mealie-Dauer verwenden und fehlende Zeitangaben aus dem Schritttext ableiten.
 - Alexa-Geräte-ID in den Plugin-Optionen konfigurieren.
 
