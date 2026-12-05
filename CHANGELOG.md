@@ -2,7 +2,6 @@
 - Fix recipe browser header geometry: title and category selector no longer overlap.
 - Move the recipe grid below the full header row to prevent collision with the first row of cards.
 
-# Changelog
 
 ## 0.5.59 - 2026-12-05
 - Remove native card titles from Tessera's framed header and render screen/recipe titles inside the card content instead.
