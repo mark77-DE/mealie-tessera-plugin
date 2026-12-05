@@ -128,11 +128,13 @@ class RecipeBrowserCard : public tessera::Card {
     // Render the title inside the card; keep the native Tessera header title empty.
     screen_title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
     lv_obj_set_pos(screen_title_, 0, ui::px(st::CATEGORY_TOP_OFFSET_PX));
-    lv_obj_set_size(screen_title_, width_ - ui::px(220), ui::line_height(st::LIST_TITLE_FONT));
-    ui::set_text(screen_title_, plugin_->text("screen_title"));
     category_x_ = width_ - width_ * 20 / 100;
     category_width_ = width_ * 20 / 100;
     category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
+    const int header_gap = ui::px(st::LIST_TOP_GAP_PX);
+    const int title_height = ui::line_height(st::LIST_TITLE_FONT);
+    lv_obj_set_size(screen_title_, std::max(0, category_x_ - ui::px(16)), title_height);
+    ui::set_text(screen_title_, plugin_->text("screen_title"));
     category_box_ = lv_obj_create(c.parent);
     lv_obj_set_pos(category_box_, category_x_, ui::px(st::CATEGORY_TOP_OFFSET_PX));
     lv_obj_set_size(category_box_, category_width_, category_height_);
@@ -156,7 +158,10 @@ class RecipeBrowserCard : public tessera::Card {
 
     footer_height_ = ui::px(FOOTER_HEIGHT_PX);
     footer_y_ = height_ - footer_height_;
-    list_top_ = category_height_ + ui::px(st::LIST_TOP_GAP_PX);
+    // Start the recipe grid below the complete header row, including its top inset.
+    // The title and category selector share one row and never overlap each other or the grid.
+    list_top_ = ui::px(st::CATEGORY_TOP_OFFSET_PX) +
+        std::max(title_height, category_height_) + header_gap;
     list_ = lv_obj_create(c.parent);
     lv_obj_set_pos(list_, 0, list_top_);
     lv_obj_set_size(list_, width_, footer_y_ - list_top_);
