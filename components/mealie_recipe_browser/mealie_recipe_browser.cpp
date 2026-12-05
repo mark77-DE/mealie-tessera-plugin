@@ -790,13 +790,13 @@ class RecipeDetailCard : public tessera::Card {
 
         if (k == 1) {
           row.timer_button = lv_obj_create(parent_);
-          lv_obj_set_size(row.timer_button, ui::px(112), ui::px(40));
+          lv_obj_set_size(row.timer_button, ui::px(136), ui::px(40));
           lv_obj_remove_flag(row.timer_button, LV_OBJ_FLAG_CLICKABLE);
           lv_obj_clear_flag(row.timer_button, LV_OBJ_FLAG_SCROLLABLE);
           lv_obj_add_flag(row.timer_button, LV_OBJ_FLAG_HIDDEN);
           row.timer_label = ui::label(row.timer_button, tessera::Font::BODY_LARGE, st::LIST_TITLE_COLOR);
           lv_obj_set_pos(row.timer_label, 0, 0);
-          lv_obj_set_size(row.timer_label, ui::px(112), ui::px(40));
+          lv_obj_set_size(row.timer_label, ui::px(136), ui::px(40));
           lv_obj_set_style_text_align(row.timer_label, LV_TEXT_ALIGN_CENTER, 0);
           ui::set_text(row.timer_label, plugin_->text("start_timer"));
           style_timer_button(row.timer_button, row.timer_label);
@@ -1049,7 +1049,7 @@ class RecipeDetailCard : public tessera::Card {
                  p.x, p.y, col.x, col.x + col.width, hit_y, hit_y + hit_h);
         if (col.items[i].section) return;
         if (k == 1 && col.items[i].duration_seconds > 0 && !plugin_->alexa_speaker_entity_.empty()) {
-          const int timer_w = ui::px(112);
+          const int timer_w = ui::px(136);
           const int timer_h = ui::px(40);
           const int timer_x = col.x + col.width - timer_w;
           const int timer_y = col.ys[i] + std::max(0, (col.heights[i] - timer_h) / 2);
@@ -1336,7 +1336,7 @@ class RecipeDetailCard : public tessera::Card {
         const bool has_timer = k == 1 && col.items[i].duration_seconds > 0 &&
             !plugin_->alexa_speaker_entity_.empty();
         const int base_width = col.width - check_px_ - ui::px(st::CHECK_GAP_PX);
-        const int timer_reserve = has_timer ? ui::px(120) : 0;
+        const int timer_reserve = has_timer ? ui::px(144) : 0;
         lv_obj_set_width(row.label, std::max(40, base_width - timer_reserve));
         set_hidden(row.timer_button, !has_timer);
       }
@@ -1397,6 +1397,9 @@ class RecipeDetailCard : public tessera::Card {
                          y + std::max(0, (col.heights[i] - timer_h) / 2));
           lv_obj_set_size(row.timer_button, timer_w, timer_h);
           lv_obj_set_size(row.timer_label, timer_w, timer_h);
+          char timer_text[48];
+          format_compact_duration(col.items[i].duration_seconds, plugin_, timer_text, sizeof(timer_text));
+          ui::set_text(row.timer_label, timer_text);
         }
       }
       y += col.heights[i] + ui::px(st::DETAIL_ROW_GAP_PX);
