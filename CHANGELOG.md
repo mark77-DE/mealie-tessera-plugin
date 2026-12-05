@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.59 - 2026-12-05
+- Remove native card titles from Tessera's framed header and render screen/recipe titles inside the card content instead.
+- Keep native back navigation while avoiding the title/back-button overlap reported by preview validation.
+
+
 ## 0.5.58 - 2026-12-05
 - Add subtle horizontal separators between preparation steps, aligned 10 design pixels beyond the vertical divider and 10 pixels before the right edge; timer buttons remain within each step section.
 
