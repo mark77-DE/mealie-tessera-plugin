@@ -72,6 +72,8 @@ class RecipeBrowserTile : public tessera::Tile {
 
   void create(const tessera::TileContext &c) override {
     tile_ = c.tile;
+    const char *alexa_device_id = c.options["alexa_device_id"] | "";
+    plugin_->alexa_device_id_ = alexa_device_id ? alexa_device_id : "";
     plugin_->cooking_mode_entity_ = c.entity ? c.entity : "";
     std::vector<std::string> configured_exclusions;
     for (JsonVariantConst value : c.options["exclude_categories"].as<JsonArrayConst>()) {
@@ -785,6 +787,18 @@ class RecipeDetailCard : public tessera::Card {
         lv_obj_set_size(row.section_label, col.width, LV_SIZE_CONTENT);
         lv_label_set_long_mode(row.section_label, LV_LABEL_LONG_WRAP);
         lv_obj_add_flag(row.section_label, LV_OBJ_FLAG_HIDDEN);
+
+        row.timer_button = lv_obj_create(parent_);
+        lv_obj_set_size(row.timer_button, ui::px(112), ui::px(40));
+        lv_obj_remove_flag(row.timer_button, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_clear_flag(row.timer_button, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_add_flag(row.timer_button, LV_OBJ_FLAG_HIDDEN);
+        row.timer_label = ui::label(row.timer_button, tessera::Font::BODY_LARGE, st::LIST_TITLE_COLOR);
+        lv_obj_set_pos(row.timer_label, 0, 0);
+        lv_obj_set_size(row.timer_label, ui::px(112), ui::px(40));
+        lv_obj_set_style_text_align(row.timer_label, LV_TEXT_ALIGN_CENTER, 0);
+        ui::set_text(row.timer_label, plugin_->text("start_timer"));
+        style_timer_button(row.timer_button, row.timer_label);
       }
 
       // Pager of the column: previous, "1/2", next (only shown when the column has more than one page)
@@ -859,17 +873,20 @@ class RecipeDetailCard : public tessera::Card {
       unsigned index = 0;
       const char *fragment = "";
       bool last = false;
+      uint32_t duration_seconds = 0;
       if (!tuple.isNull()) {
         if (tuple.size() < 4) continue;
         kind = tuple[0] | "";
         index = tuple[1] | 0u;
         fragment = tuple[2] | "";
         last = tuple[3] | false;
+        if (tuple.size() > 4) duration_seconds = tuple[4] | 0u;
       } else {
         kind = part["kind"] | "";
         index = part["index"] | 0u;
         fragment = part["text"] | "";
         last = part["last"] | false;
+        duration_seconds = part["duration_seconds"] | 0u;
       }
       const size_t fragment_bytes = strlen(fragment);
       if (fragment_bytes > max_fragment_bytes) max_fragment_bytes = fragment_bytes;
@@ -893,7 +910,7 @@ class RecipeDetailCard : public tessera::Card {
       else if (pending_kind_ == "g") add_item(0, pending_text_, true);
       else if (pending_kind_ == "h") add_item(1, pending_text_, true);
       else if (pending_kind_ == "s") {
-        add_item(1, pending_text_);
+        add_item(1, pending_text_, false, duration_seconds);
         ++instruction_completed;
       }
       pending_text_.clear();
@@ -957,7 +974,10 @@ class RecipeDetailCard : public tessera::Card {
       ui::set_color(col.page_label, st::DETAIL_META_COLOR);
       style_pager_button(col.prev, col.prev_icon);
       style_pager_button(col.next, col.next_icon);
-      for (size_t i = 0; i < col.rows.size(); ++i) style_row(k, i);
+      for (size_t i = 0; i < col.rows.size(); ++i) {
+        style_row(k, i);
+        style_timer_button(col.rows[i].timer_button, col.rows[i].timer_label);
+      }
     }
   }
 
@@ -1026,6 +1046,16 @@ class RecipeDetailCard : public tessera::Card {
                  k == 0 ? "ingredients" : "instructions", static_cast<unsigned>(i),
                  p.x, p.y, col.x, col.x + col.width, hit_y, hit_y + hit_h);
         if (col.items[i].section) return;
+        if (k == 1 && col.items[i].duration_seconds > 0 && !plugin_->alexa_device_id_.empty()) {
+          const int timer_w = ui::px(112);
+          const int timer_h = ui::px(40);
+          const int timer_x = col.x + col.width - timer_w;
+          const int timer_y = col.ys[i] + std::max(0, (col.heights[i] - timer_h) / 2);
+          if (inside(p, timer_x, timer_y, timer_w, timer_h)) {
+            start_alexa_timer(col.items[i].duration_seconds);
+            return;
+          }
+        }
         toggle(k, i);
         return;
       }
@@ -1040,12 +1070,15 @@ class RecipeDetailCard : public tessera::Card {
   struct DetailItem {
     std::string text;
     bool section = false;
+    uint32_t duration_seconds = 0;
   };
   struct Row {
     lv_obj_t *box = nullptr;
     lv_obj_t *mark = nullptr;
     lv_obj_t *label = nullptr;
     lv_obj_t *section_label = nullptr;
+    lv_obj_t *timer_button = nullptr;
+    lv_obj_t *timer_label = nullptr;
   };
   struct Column {
     lv_obj_t *title = nullptr;
@@ -1154,6 +1187,7 @@ class RecipeDetailCard : public tessera::Card {
         set_hidden(row.mark, true);
         set_hidden(row.label, true);
         set_hidden(row.section_label, true);
+        set_hidden(row.timer_button, true);
       }
     }
 
@@ -1183,6 +1217,45 @@ class RecipeDetailCard : public tessera::Card {
     style_pager_button(button, *icon);
     lv_obj_add_flag(button, LV_OBJ_FLAG_HIDDEN);
     return button;
+  }
+
+  void style_timer_button(lv_obj_t *button, lv_obj_t *label) {
+    if (!button) return;
+    lv_obj_set_style_radius(button, ui::px(st::NAV_BUTTON_RADIUS_PX), 0);
+    lv_obj_set_style_bg_color(button, ui::color(st::CARD_BG_COLOR), 0);
+    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(button, st::CARD_BORDER_WIDTH, 0);
+    lv_obj_set_style_border_color(button, ui::color(st::CARD_BORDER_COLOR), 0);
+    lv_obj_set_style_pad_all(button, 0, 0);
+    ui::set_color(label, st::LIST_TITLE_COLOR);
+  }
+
+  void start_alexa_timer(uint32_t seconds) {
+    if (seconds == 0 || plugin_->alexa_device_id_.empty()) return;
+    char command[96];
+    if (seconds % 3600 == 0) {
+      const uint32_t hours = seconds / 3600;
+      snprintf(command, sizeof(command), "starte Timer %lu %s",
+               static_cast<unsigned long>(hours), hours == 1 ? "Stunde" : "Stunden");
+    } else if (seconds % 60 == 0) {
+      const uint32_t minutes = seconds / 60;
+      snprintf(command, sizeof(command), "starte Timer %lu %s",
+               static_cast<unsigned long>(minutes), minutes == 1 ? "Minute" : "Minuten");
+    } else {
+      snprintf(command, sizeof(command), "starte Timer %lu %s",
+               static_cast<unsigned long>(seconds), seconds == 1 ? "Sekunde" : "Sekunden");
+    }
+
+    JsonDocument request;
+    request["ask"] = "call_service:alexa_devices.send_text_command";
+    request["data"]["device_id"] = plugin_->alexa_device_id_;
+    request["data"]["text_command"] = command;
+    const uint32_t request_id = tessera::send(plugin_, request.as<JsonObjectConst>());
+    if (request_id == 0)
+      ESP_LOGW(TAG, "Could not send Alexa timer command: %s", command);
+    else
+      ESP_LOGI(TAG, "Requested Alexa timer: device=%s seconds=%u command=%s",
+               plugin_->alexa_device_id_.c_str(), static_cast<unsigned>(seconds), command);
   }
 
   void style_pager_button(lv_obj_t *button, lv_obj_t *icon) {
@@ -1229,11 +1302,12 @@ class RecipeDetailCard : public tessera::Card {
     style_row(k, i);
   }
 
-  void add_item(int k, const std::string &text, bool section = false) {
+  void add_item(int k, const std::string &text, bool section = false, uint32_t duration_seconds = 0) {
     Column &col = columns_[k];
     if (text.empty() || col.items.size() >= col.rows.size()) return;
     DetailItem item;
     item.section = section;
+    item.duration_seconds = section ? 0 : duration_seconds;
     if (k == 1 && !section) {
       size_t step_number = 1;
       for (const auto &existing : col.items)
@@ -1255,6 +1329,14 @@ class RecipeDetailCard : public tessera::Card {
     for (size_t i = 0; i < n; ++i) {
       Row &row = col.rows[i];
       lv_obj_t *active_label = col.items[i].section ? row.section_label : row.label;
+      if (!col.items[i].section) {
+        const bool has_timer = k == 1 && col.items[i].duration_seconds > 0 &&
+            !plugin_->alexa_device_id_.empty();
+        const int base_width = col.width - check_px_ - ui::px(st::CHECK_GAP_PX);
+        const int timer_reserve = has_timer ? ui::px(120) : 0;
+        lv_obj_set_width(row.label, std::max(40, base_width - timer_reserve));
+        set_hidden(row.timer_button, !has_timer);
+      }
       ui::set_text(active_label, col.items[i].text);
       set_hidden(active_label, false);  // a hidden label may not be measured; place() hides it again
       lv_obj_update_layout(active_label);
@@ -1295,6 +1377,9 @@ class RecipeDetailCard : public tessera::Card {
       set_hidden(row.mark, !shown || section || !is_done(&col == &columns_[0] ? 0 : 1, i));
       set_hidden(row.label, !shown || section);
       set_hidden(row.section_label, !shown || !section);
+      const bool has_timer = shown && !section && &col == &columns_[1] &&
+          col.items[i].duration_seconds > 0 && !plugin_->alexa_device_id_.empty();
+      set_hidden(row.timer_button, !has_timer);
       if (!shown) continue;
       col.ys[i] = y;
       if (section) {
@@ -1302,6 +1387,14 @@ class RecipeDetailCard : public tessera::Card {
       } else {
         lv_obj_set_pos(row.box, col.x, y + (lead - check_px_) / 2);
         lv_obj_set_pos(row.label, text_x, y + (lead - line) / 2);
+        if (has_timer) {
+          const int timer_w = ui::px(112);
+          const int timer_h = ui::px(40);
+          lv_obj_set_pos(row.timer_button, col.x + col.width - timer_w,
+                         y + std::max(0, (col.heights[i] - timer_h) / 2));
+          lv_obj_set_size(row.timer_button, timer_w, timer_h);
+          lv_obj_set_size(row.timer_label, timer_w, timer_h);
+        }
       }
       y += col.heights[i] + ui::px(st::DETAIL_ROW_GAP_PX);
     }
