@@ -6,7 +6,7 @@ tiles:
     name: 01-Rezeptbrowser
     sizes: [full]
     options:
-      alexa_device_id: preview-alexa-device
+      alexa_speaker: media_player.echo_kitchen
 
 commands:
   "call_service:mealie_tessera_bridge.get_recipes":
