@@ -1,3 +1,6 @@
+## 0.5.61 - 2026-12-05
+- Reduce the gap below the browser header so all five recipe rows fit above the footer without covering the page indicator.
+
 ## 0.5.60 - 2026-12-05
 - Fix recipe browser header geometry: title and category selector no longer overlap.
 - Move the recipe grid below the full header row to prevent collision with the first row of cards.
