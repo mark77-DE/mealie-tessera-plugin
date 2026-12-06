@@ -1,3 +1,6 @@
+## 0.5.63 - 2026-12-06
+- Pass the overview and selected recipe titles in the documented fifth `open_card` argument; leave the entity argument empty so Tessera no longer falls back to the Kochmodus tile name.
+
 ## 0.5.62 - 2026-12-06
 - Set the native overview title to “Mealie Rezepte” and the detail title to the selected recipe name.
 - Remove the duplicate in-card headings so each screen title appears only in Tessera's native header.
