@@ -37,7 +37,7 @@ static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugi
 }
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
-  tessera::open_card(plugin->plugin_id(), "browser", "", tile, "");
+  tessera::open_card(plugin->plugin_id(), "browser", "Mealie Rezepte", tile, "");
 }
 
 // Tessera's fonts hold a fixed set of glyphs (packages/core.yaml); anything else is drawn as a box.
@@ -125,16 +125,11 @@ class RecipeBrowserCard : public tessera::Card {
     tile_ = c.tile;
     parent_ = c.parent;
 
-    // Render the title inside the card; keep the native Tessera header title empty.
-    screen_title_ = ui::label(c.parent, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(screen_title_, 0, ui::px(st::CATEGORY_TOP_OFFSET_PX));
     category_x_ = width_ - width_ * 20 / 100;
     category_width_ = width_ * 20 / 100;
     category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
     const int header_gap = ui::px(st::LIST_TOP_GAP_PX);
     const int title_height = ui::line_height(st::LIST_TITLE_FONT);
-    lv_obj_set_size(screen_title_, std::max(0, category_x_ - ui::px(16)), title_height);
-    ui::set_text(screen_title_, plugin_->text("screen_title"));
     category_box_ = lv_obj_create(c.parent);
     lv_obj_set_pos(category_box_, category_x_, ui::px(st::CATEGORY_TOP_OFFSET_PX));
     lv_obj_set_size(category_box_, category_width_, category_height_);
@@ -266,7 +261,6 @@ class RecipeBrowserCard : public tessera::Card {
   void on_tick(uint32_t) override { update_cards(); }
 
   void on_theme() override {
-    ui::set_color(screen_title_, st::LIST_TITLE_COLOR);
     ui::set_color(category_label_, theme::INK);
     if (category_box_) {
       lv_obj_set_style_bg_color(category_box_, ui::color(st::CARD_BG_COLOR), 0);
@@ -341,7 +335,7 @@ class RecipeBrowserCard : public tessera::Card {
       if (recipes[i].id.empty()) return;
       plugin_->selected_recipe_id_ = recipes[i].id;
       plugin_->selected_recipe_name_ = recipes[i].name;
-      tessera::open_card(plugin_->plugin_id(), "recipe", "", tile_, "");
+      tessera::open_card(plugin_->plugin_id(), "recipe", plugin_->selected_recipe_name_.c_str(), tile_, "");
       return;
     }
     ESP_LOGI(TAG, "Tap result: RECIPE_MISS at card=(%d,%d), list_top=%d card=%dx%d gap=%d",
@@ -466,7 +460,6 @@ class RecipeBrowserCard : public tessera::Card {
   int category_x_ = 0;
   int category_width_ = 0;
   int category_height_ = 0;
-  lv_obj_t *screen_title_ = nullptr;
   lv_obj_t *category_box_ = nullptr;
   lv_obj_t *category_label_ = nullptr;
   lv_obj_t *count_label_ = nullptr;
@@ -652,13 +645,7 @@ class RecipeDetailCard : public tessera::Card {
       mark_points_[i].y = check_px_ * mark[i][1] / 100;
     }
 
-    const int title_line_height = ui::line_height(st::LIST_TITLE_FONT);
-    title_ = ui::label(parent_, st::LIST_TITLE_FONT, st::LIST_TITLE_COLOR);
-    lv_obj_set_pos(title_, 0, 0);
-    lv_obj_set_size(title_, width_, title_line_height);
-    ui::set_text(title_, plugin_->selected_recipe_name_);
-
-    const int header_offset = title_line_height + ui::px(st::DETAIL_META_GAP_PX);
+    const int header_offset = ui::px(st::DETAIL_META_GAP_PX);
     const int meta_line_height = ui::line_height(st::DETAIL_META_FONT);
     portion_button_size_ = std::min(ui::px(st::PORTION_BUTTON_SIZE_PX), std::max(28, width_ / 10));
     portion_label_width_ = std::min(ui::px(st::PORTION_LABEL_WIDTH_PX), width_ / 3);
@@ -986,7 +973,6 @@ class RecipeDetailCard : public tessera::Card {
   }
 
   void on_theme() override {
-    ui::set_color(title_, st::LIST_TITLE_COLOR);
     ui::set_color(meta_, st::DETAIL_META_COLOR);
     ui::set_color(cooking_mode_label_, st::COOKING_MODE_TEXT_COLOR);
     update_cooking_mode_control();
@@ -1464,7 +1450,6 @@ class RecipeDetailCard : public tessera::Card {
 
   MealieRecipeBrowser *plugin_;
   lv_obj_t *parent_ = nullptr;
-  lv_obj_t *title_ = nullptr;
   lv_obj_t *meta_ = nullptr;
   lv_obj_t *divider_ = nullptr;
   lv_obj_t *cooking_mode_label_ = nullptr;
