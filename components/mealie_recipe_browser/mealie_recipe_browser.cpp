@@ -37,7 +37,7 @@ static void format_compact_duration(uint32_t seconds, MealieRecipeBrowser *plugi
 }
 
 static void open_browser_card(MealieRecipeBrowser *plugin, int tile) {
-  tessera::open_card(plugin->plugin_id(), "browser", "Mealie Rezepte", tile, "");
+  tessera::open_card(plugin->plugin_id(), "browser", "", tile, "Mealie Rezepte");
 }
 
 // Tessera's fonts hold a fixed set of glyphs (packages/core.yaml); anything else is drawn as a box.
@@ -335,7 +335,7 @@ class RecipeBrowserCard : public tessera::Card {
       if (recipes[i].id.empty()) return;
       plugin_->selected_recipe_id_ = recipes[i].id;
       plugin_->selected_recipe_name_ = recipes[i].name;
-      tessera::open_card(plugin_->plugin_id(), "recipe", plugin_->selected_recipe_name_.c_str(), tile_, "");
+      tessera::open_card(plugin_->plugin_id(), "recipe", "", tile_, plugin_->selected_recipe_name_.c_str());
       return;
     }
     ESP_LOGI(TAG, "Tap result: RECIPE_MISS at card=(%d,%d), list_top=%d card=%dx%d gap=%d",
