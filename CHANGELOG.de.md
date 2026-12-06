@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.62 - 2026-12-06
+- Nativen Übersichtstitel auf „Mealie Rezepte“ und Detailtitel auf den Namen des ausgewählten Rezepts setzen.
+- Doppelte Überschriften im Karteninhalt entfernen, damit jeder Seitentitel nur einmal in Tesseras Kopfzeile erscheint.
+
 ## 0.5.56 - 2026-12-05
 - Alexa-Lautsprecher über eine durchsuchbare Namensauswahl statt Geräte-ID konfigurieren.
 - Timer über die native Home-Assistant-Aktion der Bridge auslösen.
