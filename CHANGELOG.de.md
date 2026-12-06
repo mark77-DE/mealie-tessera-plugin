@@ -1,3 +1,6 @@
+## 0.5.63 - 2026-12-06
+- Übersichtstitel und ausgewählten Rezeptnamen im fünften `open_card`-Parameter übergeben; Entity-Parameter leer lassen, damit Tessera nicht mehr den Namen des Kochmodus-Tiles als Titel übernimmt.
+
 # Changelog
 
 ## 0.5.62 - 2026-12-06
