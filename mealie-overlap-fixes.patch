@@ -1,0 +1,96 @@
+diff --git a/components/mealie_recipe_browser/mealie_recipe_browser.cpp b/components/mealie_recipe_browser/mealie_recipe_browser.cpp
+--- a/components/mealie_recipe_browser/mealie_recipe_browser.cpp
++++ b/components/mealie_recipe_browser/mealie_recipe_browser.cpp
+@@ -127,7 +127,7 @@
+ 
+     category_x_ = width_ - width_ * 20 / 100;
+     category_width_ = width_ * 20 / 100;
+-    category_height_ = ui::px(CATEGORY_BUTTON_HEIGHT_PX);
++    category_height_ = ui::px(FILTER_BOX_HEIGHT_PX);
+     const int header_gap = ui::px(st::LIST_TOP_GAP_PX);
+     const int title_height = ui::line_height(st::LIST_TITLE_FONT);
+     category_box_ = lv_obj_create(c.parent);
+@@ -196,9 +196,11 @@
+ 
+       cards_[i].name = ui::label(cards_[i].panel, st::CARD_NAME_FONT, st::CARD_NAME_COLOR);
+       lv_obj_set_pos(cards_[i].name, 0, 0);
+-      lv_obj_set_size(cards_[i].name, card_width_ - 2 * ui::px(st::CARD_PADDING_PX),
+-                      ui::px(st::CARD_NAME_HEIGHT_PX));
+-      lv_label_set_long_mode(cards_[i].name, LV_LABEL_LONG_WRAP);
++      // Exactly two text lines; the fixed CARD_NAME_HEIGHT_PX clipped the descenders of line 2.
++      const int name_h = 2 * ui::line_height(st::CARD_NAME_FONT);
++      lv_obj_set_size(cards_[i].name, card_width_ - 2 * ui::px(st::CARD_PADDING_PX), name_h);
++      // Ellipsis instead of a hard cut when a name needs more than two lines.
++      lv_label_set_long_mode(cards_[i].name, LV_LABEL_LONG_DOT);
+ 
+       const int meta_width = (card_width_ - 2 * ui::px(st::CARD_PADDING_PX) - ui::px(st::CARD_META_COLUMN_GAP_PX)) / 2;
+       cards_[i].prep_meta = ui::label(cards_[i].panel, st::CARD_META_FONT, st::CARD_META_COLOR);
+@@ -446,7 +448,7 @@
+   }
+ 
+   static constexpr size_t MAX_VISIBLE_RECIPES = 20;
+-  static constexpr int CATEGORY_BUTTON_HEIGHT_PX = 48;
++  static constexpr int FILTER_BOX_HEIGHT_PX = 48;
+   static constexpr int FOOTER_HEIGHT_PX = 96;
+   MealieRecipeBrowser *plugin_;
+   int width_ = 0;
+@@ -651,6 +653,8 @@
+     portion_label_width_ = std::min(ui::px(st::PORTION_LABEL_WIDTH_PX), width_ / 3);
+     portion_gap_ = ui::px(st::PORTION_BUTTON_GAP_PX);
+     const int header_height = std::max(meta_line_height, portion_button_size_);
++    header_offset_ = header_offset;
++    header_height_ = header_height;
+     portion_y_ = (header_height - portion_button_size_) / 2;
+     const int controls_width = 2 * portion_button_size_ + portion_label_width_ + 2 * portion_gap_;
+     portion_minus_x_ = std::max(0, width_ - controls_width);
+@@ -1014,7 +1018,7 @@
+   void on_tap() override {
+     const tessera::Point p = tessera::tap_point();
+     if (p.x < 0 || p.y < 0) return;
+-    if (inside(p, cooking_x_, 0, cooking_group_width_, portion_button_size_)) {
++    if (inside(p, cooking_x_, header_offset_, cooking_group_width_, header_height_)) {
+       if (!plugin_->cooking_mode_available_ || plugin_->cooking_mode_entity_.empty()) return;
+       const char *desired = plugin_->cooking_mode_on_ ? "off" : "on";
+       if (!tessera::wish(plugin_->cooking_mode_entity_, tessera::Wish::ON_OFF, desired))
+@@ -1022,11 +1026,11 @@
+       return;
+     }
+     if (plugin_->base_servings_ > 0.0f) {
+-      if (inside(p, portion_minus_x_, portion_y_, portion_button_size_, portion_button_size_)) {
++      if (inside(p, portion_minus_x_, header_offset_ + portion_y_, portion_button_size_, portion_button_size_)) {
+         change_portions(-1.0f);
+         return;
+       }
+-      if (inside(p, portion_plus_x_, portion_y_, portion_button_size_, portion_button_size_)) {
++      if (inside(p, portion_plus_x_, header_offset_ + portion_y_, portion_button_size_, portion_button_size_)) {
+         change_portions(1.0f);
+         return;
+       }
+@@ -1347,8 +1351,9 @@
+     for (size_t i = 0; i < n; ++i) {
+       Row &row = col.rows[i];
+       lv_obj_t *active_label = col.items[i].section ? row.section_label : row.label;
++      bool has_timer = false;
+       if (!col.items[i].section) {
+-        const bool has_timer = k == 1 && col.items[i].duration_seconds > 0 &&
++        has_timer = k == 1 && col.items[i].duration_seconds > 0 &&
+             !plugin_->alexa_speaker_entity_.empty();
+         const int base_width = col.width - check_px_ - ui::px(st::CHECK_GAP_PX);
+         const int timer_reserve = has_timer ? ui::px(144) : 0;
+@@ -1362,6 +1367,8 @@
+       const int item_line = col.items[i].section ? ui::line_height(tessera::Font::TITLE) : line;
+       const int item_lead = col.items[i].section ? item_line : lead;
+       col.heights[i] = std::max(item_lead, (item_lead - item_line) / 2 + text_h);
++      // A timer button (40 px) must fit inside its row, otherwise it reaches into the step separator.
++      if (has_timer) col.heights[i] = std::max(col.heights[i], ui::px(40));
+       style_row(k, i);
+     }
+     col.starts.assign(1, 0);
+@@ -1458,6 +1465,7 @@
+   lv_obj_t *cooking_mode_status_ = nullptr;
+   int cooking_x_ = 0, cooking_y_ = 0, cooking_group_width_ = 0, cooking_gap_ = 0;
+   int cooking_track_x_ = 0, cooking_status_x_ = 0;
++  int header_offset_ = 0, header_height_ = 0;  // header geometry, needed by on_tap()
+   lv_obj_t *portion_minus_ = nullptr;
+   lv_obj_t *portion_minus_label_ = nullptr;
+   lv_obj_t *portion_label_ = nullptr;

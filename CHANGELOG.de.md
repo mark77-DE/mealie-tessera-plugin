@@ -1,3 +1,8 @@
+## 0.5.64 - 2026-12-06
+- Abgeschnittene zweite Zeile bei zweizeiligen Rezeptnamen behoben; Namen werden auf zwei Zeilen begrenzt und mit „…“ gekürzt.
+- Touch-Bereiche von Kochmodus-Schalter und Portionstasten in der Rezeptdetail-Kopfzeile korrigiert (vertikaler Versatz fehlte).
+- Schritte mit Timer sind mindestens so hoch wie der Timer-Button, damit er den Trennstrich nicht mehr berührt.
+
 ## 0.5.63 - 2026-12-06
 - Übersichtstitel und ausgewählten Rezeptnamen im fünften `open_card`-Parameter übergeben; Entity-Parameter leer lassen, damit Tessera nicht mehr den Namen des Kochmodus-Tiles als Titel übernimmt.
 

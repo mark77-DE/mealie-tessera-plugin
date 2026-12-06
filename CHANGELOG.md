@@ -1,3 +1,8 @@
+## 0.5.64 - 2026-12-06
+- Fix clipped second line of two-line recipe names; names are limited to two lines with an ellipsis.
+- Fix touch areas of the Kochmodus switch and the portion buttons in the recipe detail header (vertical offset was missing).
+- Keep step rows with a timer at least as tall as the timer button so it no longer touches the step separator.
+
 ## 0.5.63 - 2026-12-06
 - Pass the overview and selected recipe titles in the documented fifth `open_card` argument; leave the entity argument empty so Tessera no longer falls back to the Kochmodus tile name.
 
