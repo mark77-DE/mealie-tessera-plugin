@@ -1,3 +1,7 @@
+## 0.5.62 - 2026-12-06
+- Set the native overview title to “Mealie Rezepte” and the detail title to the selected recipe name.
+- Remove the duplicate in-card headings so each screen title appears only in Tessera's native header.
+
 ## 0.5.61 - 2026-12-05
 - Reduce the gap below the browser header so all five recipe rows fit above the footer without covering the page indicator.
 
